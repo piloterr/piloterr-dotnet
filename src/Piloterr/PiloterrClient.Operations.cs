@@ -9,7 +9,27 @@ namespace Piloterr;
 public sealed partial class PiloterrClient
 {
     /// <summary>
-    /// About You Product. Read one About You product from a product URL or a keyword. A keyword opens the first search hit. Set region when the query does not already name the shop. Credit cost: 2 credits per call.
+    /// ABC News Australia Article. Read one ABC News Australia story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/abcnetau/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AbcnetauArticleAsync(AbcnetauArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("abcnetau_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// ABC News Australia Search. List ABC News Australia stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/abcnetau/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AbcnetauSearchAsync(AbcnetauSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("abcnetau_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// About You Product. Read one About You product from a product URL or a keyword. A keyword opens the first search hit. Set region when the query does not already name the shop. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/aboutyou/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -19,7 +39,7 @@ public sealed partial class PiloterrClient
         CallAsync("aboutyou_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// About You Search. Search an About You shop with a keyword or a search URL. Pick the country with region, or let a full link choose the shop. Cards include brand, price, and the product link. Credit cost: 2 credits per call.
+    /// About You Search. Search an About You shop with a keyword or a search URL. Pick the country with region, or let a full link choose the shop. Cards include brand, price, and the product link. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/aboutyou/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -29,7 +49,7 @@ public sealed partial class PiloterrClient
         CallAsync("aboutyou_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Action Product. Action Product API: fetch full product page data from a product ID or URL on Action.com. Returns pricing, specs, images, breadcrumbs and availability via browser rendering. Credit cost: 2 credits per call.
+    /// Action Product. Action Product API: fetch full product page data from a product ID or URL on Action.com. Returns pricing, specs, images, breadcrumbs and availability via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/action/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -39,7 +59,7 @@ public sealed partial class PiloterrClient
         CallAsync("action_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Action Search. Action Search API: search product listings by keyword or URL on Action.com across European locales. Returns prices, images, locale, currency and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Action Search. Action Search API: search product listings by keyword or URL on Action.com across European locales. Returns prices, images, locale, currency and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/action/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -49,7 +69,77 @@ public sealed partial class PiloterrClient
         CallAsync("action_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Aldi Product. Aldi Product API: fetch full product page data from an Aldi URL or path slug. Returns pricing, images, description, category and cooling flags. Credit cost: 1 credit per call.
+    /// Actu-Environnement Article. Read one Actu-Environnement story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/actuenvironnement/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ActuenvironnementArticleAsync(ActuenvironnementArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("actuenvironnement_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Actu-Environnement Search. List Actu-Environnement stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/actuenvironnement/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ActuenvironnementSearchAsync(ActuenvironnementSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("actuenvironnement_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Adidas Product. Read an adidas.fr product, including the selling price and the sizes shown on the page. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/adidas/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AdidasProductAsync(AdidasProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("adidas_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Adidas Search. Search adidas.fr by keyword and return product cards with the current selling price. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/adidas/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AdidasSearchAsync(AdidasSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("adidas_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Aeromotors Product. One car part from aeromotors.fi. query is the full product URL. Prices stay in euros. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/aeromotors/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AeromotorsProductAsync(AeromotorsProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("aeromotors_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Aeromotors Search. Car parts and accessories on aeromotors.fi. query is a parts keyword such as bosch, or a full search URL. page starts at 1. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/aeromotors/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AeromotorsSearchAsync(AeromotorsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("aeromotors_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// AIDA Cruise Search. Search AIDA cruises on aida.de. Returns dated departures with ship, ports, price in EUR, and pagination. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/aida/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AidaSearchAsync(AidaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("aida_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Aldi Product. Aldi Product API: fetch full product page data from an Aldi URL or path slug. Returns pricing, images, description, category and cooling flags. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/aldi/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -59,7 +149,7 @@ public sealed partial class PiloterrClient
         CallAsync("aldi_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Aldi Search. Aldi Search API: list products from an Aldi category page URL or path across FR, DE, NL and Canarias shops. Returns prices, thumbnails and pagination. Credit cost: 1 credit per call.
+    /// Aldi Search. Aldi Search API: list products from an Aldi category page URL or path across FR, DE, NL and Canarias shops. Returns prices, thumbnails and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/aldi/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -69,7 +159,7 @@ public sealed partial class PiloterrClient
         CallAsync("aldi_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Alibaba Product. Alibaba Product API. Fetch a full B2B product page by URL or product ID with optional locale subdomain. Browser rendering returns tiered pricing, seller profile and lead times. Credit cost: 2 credits per call.
+    /// Alibaba Product. Alibaba Product API. Fetch a full B2B product page by URL or product ID with optional locale subdomain. Browser rendering returns tiered pricing, seller profile and lead times. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/alibaba/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -79,7 +169,7 @@ public sealed partial class PiloterrClient
         CallAsync("alibaba_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Alibaba Search. Alibaba Search API. Query B2B product listings by keyword or search URL across 17 locale subdomains. Request mode returns prices, MOQ, seller data and pagination. Credit cost: 1 credit per call.
+    /// Alibaba Search. Alibaba Search API. Query B2B product listings by keyword or search URL across 17 locale subdomains. Request mode returns prices, MOQ, seller data and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/alibaba/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -89,7 +179,7 @@ public sealed partial class PiloterrClient
         CallAsync("alibaba_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// AliExpress Product. AliExpress Product API: scrape live /item/ product pages from a full URL. Get title, images, seller identity, pricing, specs, delivery, and FAQs as JSON via browser rendering. Credit cost: 2 credits per call.
+    /// AliExpress Product. AliExpress Product API: scrape live /item/ product pages from a full URL. Get title, images, seller identity, pricing, specs, delivery, and FAQs as JSON via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/aliexpress/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -99,7 +189,7 @@ public sealed partial class PiloterrClient
         CallAsync("aliexpress_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// AliExpress Reviews. AliExpress Reviews API: list buyer reviews for a product id or item URL. Each review includes author, star rating, text, date, and photos when the buyer attached them. Credit cost: 1 credit per call.
+    /// AliExpress Reviews. AliExpress Reviews API: list buyer reviews for a product id or item URL. Each review includes author, star rating, text, date, and photos when the buyer attached them. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/aliexpress/product/reviews</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -109,7 +199,7 @@ public sealed partial class PiloterrClient
         CallAsync("aliexpress_product_reviews", parameters, options, cancellationToken);
 
     /// <summary>
-    /// AliExpress Search. AliExpress Search API: search by keyword or wholesale URL and get product listings with prices, ratings, sold counts, and pagination as JSON via browser rendering. Credit cost: 2 credits per call.
+    /// AliExpress Search. AliExpress Search API: search by keyword or wholesale URL and get product listings with prices, ratings, sold counts, and pagination as JSON via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/aliexpress/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -119,7 +209,7 @@ public sealed partial class PiloterrClient
         CallAsync("aliexpress_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// AliExpress Store Product. AliExpress Store Product API: list products from an AliExpress seller store by URL or store ID. Returns store metadata and product cards (~40 SSR items) as JSON via browser rendering. Pagination is not supported. Credit cost: 2 credits per call.
+    /// AliExpress Store Product. AliExpress Store Product API: list products from an AliExpress seller store by URL or store ID. Returns store metadata and product cards (~40 SSR items) as JSON via browser rendering. Pagination is not supported. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/aliexpress/store/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -129,7 +219,27 @@ public sealed partial class PiloterrClient
         CallAsync("aliexpress_store_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Allegro Product. Allegro Product API. Extract full product page data from allegro.pl by URL (/produkt/, /oferta/, /ogloszenie/). Browser rendering, 3 credits per call. Pair with Allegro Search (3 credits) for listing discovery. Credit cost: 3 credits per call.
+    /// Al Jazeera Article. Read one Al Jazeera story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/aljazeera/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AljazeeraArticleAsync(AljazeeraArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("aljazeera_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Al Jazeera Search. List Al Jazeera stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/aljazeera/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AljazeeraSearchAsync(AljazeeraSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("aljazeera_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Allegro Product. Allegro Product API. Extract full product page data from allegro.pl by URL (/produkt/, /oferta/, /ogloszenie/). Browser rendering, 300 credits per call. Pair with Allegro Search (300 credits) for listing discovery. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/allegro/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -139,7 +249,7 @@ public sealed partial class PiloterrClient
         CallAsync("allegro_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Allegro Search. Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination. 3 credits per call. Credit cost: 3 credits per call.
+    /// Allegro Search. Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/allegro/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -149,7 +259,27 @@ public sealed partial class PiloterrClient
         CallAsync("allegro_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Amazon Product. Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data. Credit cost: 1 credit per call.
+    /// Al-Monitor Article. Read one Al-Monitor story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/almonitor/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AlmonitorArticleAsync(AlmonitorArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("almonitor_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Al-Monitor Search. List Al-Monitor stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/almonitor/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AlmonitorSearchAsync(AlmonitorSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("almonitor_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Amazon Product. Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/amazon/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -159,7 +289,7 @@ public sealed partial class PiloterrClient
         CallAsync("amazon_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Amazon Product Offer. Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces. Credit cost: 1 credit per call.
+    /// Amazon Product Offer. Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/amazon/product/offer</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -169,7 +299,7 @@ public sealed partial class PiloterrClient
         CallAsync("amazon_product_offer", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Amazon Search. Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces. Credit cost: 1 credit per call.
+    /// Amazon Search. Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/amazon/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -179,7 +309,7 @@ public sealed partial class PiloterrClient
         CallAsync("amazon_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Apartments Property. Extract a full Apartments.com rental listing from a property URL, including amenities, gallery, description, geolocation, and unit details via browser rendering. Credit cost: 2 credits per call.
+    /// Apartments Property. Extract a full Apartments.com rental listing from a property URL, including amenities, gallery, description, geolocation, and unit details via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/apartments/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -189,7 +319,7 @@ public sealed partial class PiloterrClient
         CallAsync("apartments_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Apartments Search. Search Apartments.com rentals from a full city or browse URL and retrieve prices, photos, addresses, phone numbers, and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Apartments Search. Search Apartments.com rentals from a full city or browse URL and retrieve prices, photos, addresses, phone numbers, and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/apartments/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -199,7 +329,27 @@ public sealed partial class PiloterrClient
         CallAsync("apartments_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Argenprop Property. Read one Argenprop listing from its URL or id. You get price, address, rooms, expenses, and the agent when the page shows them. Credit cost: 1 credit per call.
+    /// Apotea Product. One product on apotea.se. query is the full product URL. Prices stay in SEK. Alvedon 500 mg 20 tablets is 34 kr, brand Alvedon, sku 5212, availability Fler än 100 st i lager. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/apotea/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ApoteaProductAsync(ApoteaProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("apotea_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Apotea Search. Search apotea.se. query is a keyword such as alvedon, or a full search URL. Prices stay in SEK. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/apotea/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ApoteaSearchAsync(ApoteaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("apotea_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Argenprop Property. Read one Argenprop listing from its URL or id. You get price, address, rooms, expenses, and the agent when the page shows them. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/argenprop/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -209,7 +359,7 @@ public sealed partial class PiloterrClient
         CallAsync("argenprop_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Argenprop Search. Search Argenprop by neighbourhood or city. Set operation to venta or alquiler, and property_type such as departamentos or casas. Page with pagina. Credit cost: 1 credit per call.
+    /// Argenprop Search. Search Argenprop by neighbourhood or city. Set operation to venta or alquiler, and property_type such as departamentos or casas. Page with pagina. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/argenprop/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -219,7 +369,7 @@ public sealed partial class PiloterrClient
         CallAsync("argenprop_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Argos Product. Argos Product API: one UK product by id or URL. Browser rendering (2 credits). Credit cost: 2 credits per call.
+    /// Argos Product. Read one Argos UK product. Pass the numeric product id in query, or the product URL. You get the price in pounds, brand, rating, and images. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/argos/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -229,7 +379,7 @@ public sealed partial class PiloterrClient
         CallAsync("argos_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Argos Search. Search the Argos UK catalogue by keyword and page the results. Prices are in pounds. A one-word query that Argos turns into a brand page with no product cards returns no results. Credit cost: 2 credits per call.
+    /// Argos Search. Search the Argos UK catalogue by keyword and page the results. Prices are in pounds. A one-word query that Argos turns into a brand page with no product cards returns no results. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/argos/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -239,7 +389,27 @@ public sealed partial class PiloterrClient
         CallAsync("argos_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// arXiv Paper. Fetch one arXiv paper by id or by an abs, pdf, or html URL. Credit cost: 1 credit per call.
+    /// Ars Technica Article. Read one Ars Technica story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/arstechnica/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ArstechnicaArticleAsync(ArstechnicaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("arstechnica_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Ars Technica Search. List Ars Technica stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/arstechnica/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ArstechnicaSearchAsync(ArstechnicaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("arstechnica_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// arXiv Paper. Fetch one arXiv paper by id or by an abs, pdf, or html URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/arxiv/paper</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -249,7 +419,7 @@ public sealed partial class PiloterrClient
         CallAsync("arxiv_paper", parameters, options, cancellationToken);
 
     /// <summary>
-    /// arXiv Search. Search arXiv papers by keyword, author query such as au:einstein, or arXiv id. A paper URL returns 400. Page through results when the match count is large. Credit cost: 1 credit per call.
+    /// arXiv Search. Search arXiv papers by keyword, author query such as au:einstein, or arXiv id. A paper URL returns 400. Page through results when the match count is large. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/arxiv/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -259,7 +429,47 @@ public sealed partial class PiloterrClient
         CallAsync("arxiv_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Auchan Product. Effortlessly extract product details from Auchan for dynamic business insights, including nutritional information, ingredients, ratings, and reviews. Credit cost: 2 credits per call.
+    /// The Asahi Shimbun Article. Read one The Asahi Shimbun story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/asahi/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AsahiArticleAsync(AsahiArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("asahi_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Asahi Shimbun Search. List The Asahi Shimbun stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/asahi/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AsahiSearchAsync(AsahiSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("asahi_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// ASOS Product. Read an ASOS product, including the selling price and sizes in stock. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/asos/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AsosProductAsync(AsosProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("asos_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// ASOS Search. Search ASOS by keyword and return product cards with the current selling price. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/asos/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AsosSearchAsync(AsosSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("asos_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Auchan Product. Effortlessly extract product details from Auchan for dynamic business insights, including nutritional information, ingredients, ratings, and reviews. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/auchan/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -269,7 +479,7 @@ public sealed partial class PiloterrClient
         CallAsync("auchan_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Auchan Search. Extract Auchan product listings from keyword searches for insightful market analysis and competitive edge. Credit cost: 2 credits per call.
+    /// Auchan Search. Extract Auchan product listings from keyword searches for insightful market analysis and competitive edge. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/auchan/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -279,7 +489,27 @@ public sealed partial class PiloterrClient
         CallAsync("auchan_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Autodoc Product. Scrape Autodoc product pages: price, specs, EAN, images, compatibility, and TecDoc-related vehicle data via the Related endpoint. Credit cost: 2 credits per call.
+    /// Autoblog Article. Read one Autoblog story: headline, byline, timestamps, and paragraphs. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/autoblog/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AutoblogArticleAsync(AutoblogArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("autoblog_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Autoblog Search. List Autoblog stories from the front page or a keyword. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/autoblog/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> AutoblogSearchAsync(AutoblogSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("autoblog_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Autodoc Product. Scrape Autodoc product pages: price, specs, EAN, images, compatibility, and TecDoc-related vehicle data via the Related endpoint. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/autodoc/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -289,7 +519,7 @@ public sealed partial class PiloterrClient
         CallAsync("autodoc_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Autodoc Product Related. Vehicle fitment lines per maker for an Autodoc product. All parameters from Product fetch.params are required. Credit cost: 2 credits per call.
+    /// Autodoc Product Related. Vehicle fitment lines per maker for an Autodoc product. All parameters from Product fetch.params are required. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/autodoc/product/related</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -299,7 +529,7 @@ public sealed partial class PiloterrClient
         CallAsync("autodoc_product_related", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Autodoc Search. Search Autodoc by URL: keyword pages use /search?keyword=… (e.g. frein on auto-doc.fr). Extract product cards, prices, and pagination. Credit cost: 2 credits per call.
+    /// Autodoc Search. Search Autodoc by URL: keyword pages use /search?keyword=… (e.g. frein on auto-doc.fr). Extract product cards, prices, and pagination. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/autodoc/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -309,7 +539,7 @@ public sealed partial class PiloterrClient
         CallAsync("autodoc_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Auto Europe Result. Read one vehicle from an Auto Europe quote. Pass the offer id from Search, with the same pickup and dates. You get the supplier, the SIPP code, and the package prices. Credit cost: 1 credit per call.
+    /// Auto Europe Result. Read one vehicle from an Auto Europe quote. Pass the offer id from Search, with the same pickup and dates. You get the supplier, the SIPP code, and the package prices. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/autoeurope/result</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -319,7 +549,7 @@ public sealed partial class PiloterrClient
         CallAsync("autoeurope_result", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Auto Europe Search. Quote a rental car on Auto Europe. Pass pickup, pickup date, and dropoff date. Region chooses the country site and its currency. The whole quote comes back on one page. Credit cost: 1 credit per call.
+    /// Auto Europe Search. Quote a rental car on Auto Europe. Pass pickup, pickup date, and dropoff date. Region chooses the country site and its currency. The whole quote comes back on one page. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/autoeurope/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -329,7 +559,7 @@ public sealed partial class PiloterrClient
         CallAsync("autoeurope_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// AutoScout24 Ad. Read one AutoScout24 listing, including an inactive ad that still exposes the listing. Price, vehicle, seller, and location. (1 credit) Credit cost: 1 credit per call.
+    /// AutoScout24 Ad. Read one AutoScout24 listing, including an inactive ad that still exposes the listing. Price, vehicle, seller, and location. (100 credits) Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/autoscout24/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -339,7 +569,7 @@ public sealed partial class PiloterrClient
         CallAsync("autoscout24_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// AutoScout24 Search. Search AutoScout24 listings from a search URL. Each card has make, model, numeric price, mileage, and the listing URL. (1 credit) Credit cost: 1 credit per call.
+    /// AutoScout24 Search. Search AutoScout24 listings from a search URL. Each card has make, model, numeric price, mileage, and the listing URL. (100 credits) Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/autoscout24/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -349,7 +579,7 @@ public sealed partial class PiloterrClient
         CallAsync("autoscout24_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Autotrader Ad. Extract full vehicle details from an AutoTrader UK car-details URL, including price, specs, gallery, seller, and description via browser rendering. Credit cost: 2 credits per call.
+    /// Autotrader Ad. Extract full vehicle details from an AutoTrader UK car-details URL, including price, specs, gallery, seller, and description via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/autotrader/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -359,7 +589,7 @@ public sealed partial class PiloterrClient
         CallAsync("autotrader_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Autotrader Search. Search AutoTrader UK listings from a car-search URL and retrieve prices, specs, photos, seller info, and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Autotrader Search. Search AutoTrader UK listings from a car-search URL and retrieve prices, specs, photos, seller info, and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/autotrader/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -369,7 +599,67 @@ public sealed partial class PiloterrClient
         CallAsync("autotrader_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Best Buy Product. Get a Best Buy US or Canada product page: title, price, brand, stock, images, categories and specs via browser rendering. Credit cost: 2 credits per call.
+    /// BBC Article. Read one BBC story: headline, byline, timestamps, topics, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bbc/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BbcArticleAsync(BbcArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bbc_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// BBC Search. List BBC News stories from the front page, a section URL, or a keyword search. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bbc/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BbcSearchAsync(BbcSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bbc_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Bellingcat Article. Read one Bellingcat story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bellingcat/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BellingcatArticleAsync(BellingcatArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bellingcat_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Bellingcat Search. List Bellingcat stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bellingcat/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BellingcatSearchAsync(BellingcatSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bellingcat_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Benzinga Article. Read one Benzinga story: headline, byline, timestamps, and paragraphs. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/benzinga/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BenzingaArticleAsync(BenzingaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("benzinga_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Benzinga Search. List Benzinga stories from the front page or a keyword. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/benzinga/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BenzingaSearchAsync(BenzingaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("benzinga_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Best Buy Product. Get a Best Buy US or Canada product page: title, price, brand, stock, images, categories and specs via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bestbuy/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -379,7 +669,7 @@ public sealed partial class PiloterrClient
         CallAsync("bestbuy_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Best Buy Reviews. Get customer reviews for a Best Buy product URL: rating, review text, author, photos and pagination. Credit cost: 2 credits per call.
+    /// Best Buy Reviews. Get customer reviews for a Best Buy product URL: rating, review text, author, photos and pagination. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bestbuy/product/reviews</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -389,7 +679,7 @@ public sealed partial class PiloterrClient
         CallAsync("bestbuy_product_reviews", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Best Buy Search. Search Best Buy US or Canada by keyword or search URL. Returns product listings with price, rating and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Best Buy Search. Search Best Buy US or Canada by keyword or search URL. Returns product listings with price, rating and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bestbuy/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -399,7 +689,47 @@ public sealed partial class PiloterrClient
         CallAsync("bestbuy_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// B&amp;H Photo Video Product. Read a B&amp;H Photo Video product from its URL or id. Returns price, rating, specifications, and box contents. Credit cost: 1 credit per call.
+    /// BetaList Search. Search BetaList startups by keyword or open a listing page. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/betalist/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BetalistSearchAsync(BetalistSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("betalist_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// BetaList Startup. Get one BetaList startup, including its pitch, makers, and topics. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/betalist/startup</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BetalistStartupAsync(BetalistStartupParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("betalist_startup", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// BFM Économie Article. Read one BFM Économie story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bfmtv/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BfmtvArticleAsync(BfmtvArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bfmtv_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// BFM Économie Search. List BFM Économie stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bfmtv/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BfmtvSearchAsync(BfmtvSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bfmtv_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// B&amp;H Photo Video Product. Read a B&amp;H Photo Video product from its URL or id. Returns price, rating, specifications, and box contents. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bhphotovideo/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -409,7 +739,7 @@ public sealed partial class PiloterrClient
         CallAsync("bhphotovideo_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// B&amp;H Photo Video Search. Search B&amp;H Photo Video by keyword or search URL. Returns BH numbers, dollar prices, and a next page URL. Credit cost: 1 credit per call.
+    /// B&amp;H Photo Video Search. Search B&amp;H Photo Video by keyword or search URL. Returns BH numbers, dollar prices, and a next page URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bhphotovideo/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -419,7 +749,67 @@ public sealed partial class PiloterrClient
         CallAsync("bhphotovideo_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Bing Search. Scrape real-time Bing search results with full control over location, language, and pagination. Credit cost: 1 credit per call.
+    /// BigMat Product. One BigMat product. query is the full product URL. The country is read from the host. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bigmat/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BigmatProductAsync(BigmatProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bigmat_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// BigMat Search. Product search on the BigMat country sites. query is the keyword. region is fr, be, it, es, pt, or cz. page starts at 1. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bigmat/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BigmatSearchAsync(BigmatSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bigmat_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Bild Article. Read one Bild story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bild/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BildArticleAsync(BildArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bild_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Bild Search. List Bild stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bild/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BildSearchAsync(BildSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bild_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Billboard Article. Read one Billboard story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/billboard/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BillboardArticleAsync(BillboardArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("billboard_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Billboard Search. List Billboard stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/billboard/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BillboardSearchAsync(BillboardSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("billboard_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Bing Search. Scrape real-time Bing search results with full control over location, language, and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bing/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -429,7 +819,27 @@ public sealed partial class PiloterrClient
         CallAsync("bing_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Bitiba Product. Read one product from a live Bitiba shop, including the selected variant price and the pack list. Credit cost: 1 credit per call.
+    /// BioPharma Dive Article. Read one BioPharma Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/biopharmadive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BiopharmadiveArticleAsync(BiopharmadiveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("biopharmadive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// BioPharma Dive Search. List BioPharma Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/biopharmadive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BiopharmadiveSearchAsync(BiopharmadiveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("biopharmadive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Bitiba Product. Read one product from a live Bitiba shop, including the selected variant price and the pack list. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bitiba/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -439,7 +849,7 @@ public sealed partial class PiloterrClient
         CallAsync("bitiba_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Bitiba Search. Search a live Bitiba country shop. Germany is the default. www.bitiba.com is closed and returns 400. Credit cost: 1 credit per call.
+    /// Bitiba Search. Search a live Bitiba country shop. Germany is the default. www.bitiba.com is closed and returns 400. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bitiba/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -449,7 +859,87 @@ public sealed partial class PiloterrClient
         CallAsync("bitiba_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Bol Product. Read one bol.com product by URL or product id, in nl, be-nl, or be-fr. You get the selling price, the list price, and the seller. Credit cost: 2 credits per call.
+    /// Bland Ad. One Bland ad. query is the full /til-solu/ URL from search. Prices stay in ISK. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bland/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BlandAdAsync(BlandAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bland_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Bland Search. Classified ads on bland.is. query is a keyword such as iphone, or a full search URL. page starts at 1. Prices stay in ISK. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bland/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BlandSearchAsync(BlandSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bland_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Bleacher Report Article. Read one Bleacher Report story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bleacherreport/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BleacherreportArticleAsync(BleacherreportArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bleacherreport_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Bleacher Report Search. List Bleacher Report stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bleacherreport/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BleacherreportSearchAsync(BleacherreportSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bleacherreport_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// BleepingComputer Article. Read one BleepingComputer story: headline, byline, timestamps, and paragraphs. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bleepingcomputer/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BleepingcomputerArticleAsync(BleepingcomputerArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bleepingcomputer_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// BleepingComputer Search. List BleepingComputer stories from the front page or a keyword. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bleepingcomputer/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BleepingcomputerSearchAsync(BleepingcomputerSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bleepingcomputer_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Blocket Ad. One Blocket classified. query is the full ad URL from a search result. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/blocket/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BlocketAdAsync(BlocketAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("blocket_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Blocket Search. Blocket classifieds search. query is a keyword such as cykel, or a results URL. page starts at 1. Blocket Till salu, the general for-sale marketplace at /recommerce/forsale. Mobility, including cars, is not searched. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/blocket/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BlocketSearchAsync(BlocketSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("blocket_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Bol Product. Read one bol.com product by URL or product id, in nl, be-nl, or be-fr. You get the selling price, the list price, and the seller. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bol/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -459,7 +949,7 @@ public sealed partial class PiloterrClient
         CallAsync("bol_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Bol Search. Search bol.com by keyword. Region is nl, be-nl, or be-fr. Page the product cards. Sponsored ads can repeat across pages. Credit cost: 2 credits per call.
+    /// Bol Search. Search bol.com by keyword. Region is nl, be-nl, or be-fr. Page the product cards. Sponsored ads can repeat across pages. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bol/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -469,7 +959,107 @@ public sealed partial class PiloterrClient
         CallAsync("bol_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Boulanger Product. Read one Boulanger product from its URL or product id. You get price, brand, rating, seller, and specifications. Credit cost: 2 credits per call.
+    /// Booking Attraction Info. One Booking.com attraction page. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/booking/attraction/info</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BookingAttractionInfoAsync(BookingAttractionInfoParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("booking_attraction_info", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Booking Attraction Search. Things to do on Booking.com for a city or an attractions search URL. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/booking/attraction/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BookingAttractionSearchAsync(BookingAttractionSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("booking_attraction_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Booking Car Search. Car rental city rates and suppliers from Booking.com cars pages. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/booking/car/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BookingCarSearchAsync(BookingCarSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("booking_car_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Booking Countries. Booking.com country index with hotel counts. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/booking/destination/countries</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BookingDestinationCountriesAsync(BookingDestinationCountriesParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("booking_destination_countries", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Booking Destination. Booking hub for a country, region, city, district, landmark or airport URL. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/booking/destination/info</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BookingDestinationInfoAsync(BookingDestinationInfoParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("booking_destination_info", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Booking Flight Search. Flight offers for an IATA pair such as PAR-LON, or a Booking flights URL. On an IATA pair, dates are optional. A flights URL is fetched as-is and dates are not applied. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/booking/flight/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BookingFlightSearchAsync(BookingFlightSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("booking_flight_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Booking Hotel Info. Property page: description, facilities, coordinates and photos for a Booking hotel URL. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/booking/hotel/info</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BookingHotelInfoAsync(BookingHotelInfoParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("booking_hotel_info", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Booking Hotel Reviews. Guest comments for a Booking hotel URL. Featured reviews on the property page are used when the review list is not rendered. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/booking/hotel/reviews</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BookingHotelReviewsAsync(BookingHotelReviewsParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("booking_hotel_reviews", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Booking Hotel Search. Search Booking.com stays by city name, or by a city, region, district, landmark, airport or search URL. A hotel page URL belongs on hotel info. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/booking/hotel/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BookingHotelSearchAsync(BookingHotelSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("booking_hotel_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Booking Location Search. Autocomplete a place name, or a Booking city URL such as https://www.booking.com/city/fr/paris.fr.html. The URL is read as the place name. return_page_source is not supported and returns 400. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/booking/location/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BookingLocationSearchAsync(BookingLocationSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("booking_location_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Boulanger Product. Read one Boulanger product from its URL or product id. You get price, brand, rating, seller, and specifications. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/boulanger/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -479,7 +1069,7 @@ public sealed partial class PiloterrClient
         CallAsync("boulanger_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Boulanger Search. Search Boulanger by keyword and page the product grid. Cards include price, brand, seller, and the product URL. Credit cost: 2 credits per call.
+    /// Boulanger Search. Search Boulanger by keyword and page the product grid. Cards include price, brand, seller, and the product URL. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/boulanger/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -489,7 +1079,47 @@ public sealed partial class PiloterrClient
         CallAsync("boulanger_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Brave Search. Access the Brave search engine results directly through our efficient Piloterr service for reliable data scraping. Credit cost: 1 credit per call.
+    /// Boursier.com Article. Read one Boursier.com story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/boursier/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BoursierArticleAsync(BoursierArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("boursier_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Boursier.com Search. List Boursier.com stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/boursier/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BoursierSearchAsync(BoursierSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("boursier_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Boursorama Article. Read one Boursorama story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/boursorama/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BoursoramaArticleAsync(BoursoramaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("boursorama_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Boursorama Search. List Boursorama stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/boursorama/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BoursoramaSearchAsync(BoursoramaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("boursorama_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Brave Search. Access the Brave search engine results directly through our efficient Piloterr service for reliable data scraping. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/brave/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -499,7 +1129,67 @@ public sealed partial class PiloterrClient
         CallAsync("brave_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Brico Dépôt Product. Read one Brico Dépôt product from its product URL. You get price, brand, SKU, and availability. Credit cost: 1 credit per call.
+    /// Breaking Defense Article. Read one Breaking Defense story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/breakingdefense/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BreakingdefenseArticleAsync(BreakingdefenseArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("breakingdefense_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Breaking Defense Search. List Breaking Defense stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/breakingdefense/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BreakingdefenseSearchAsync(BreakingdefenseSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("breakingdefense_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// BrickLink Product. Read one BrickLink catalog item. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bricklink/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BricklinkProductAsync(BricklinkProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bricklink_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// BrickLink Search. Search the BrickLink catalog. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/bricklink/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BricklinkSearchAsync(BricklinkSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("bricklink_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Brickwatch Search. Search Brickwatch France in English and return set cards with the current price. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/brickwatch/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BrickwatchSearchAsync(BrickwatchSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("brickwatch_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Brickwatch Set. Read a Brickwatch set, including the current price, the Lego retail price, and retailer offers. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/brickwatch/set</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BrickwatchSetAsync(BrickwatchSetParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("brickwatch_set", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Brico Dépôt Product. Read one Brico Dépôt product from its product URL. You get price, brand, SKU, and availability. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bricodepot/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -509,7 +1199,7 @@ public sealed partial class PiloterrClient
         CallAsync("bricodepot_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Brico Dépôt Search. Search Brico Dépôt with a /produits/ listing URL, not a keyword box. Page 2 is the same path with /2 at the end. Credit cost: 1 credit per call.
+    /// Brico Dépôt Search. Search Brico Dépôt with a /produits/ listing URL, not a keyword box. Page 2 is the same path with /2 at the end. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bricodepot/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -519,7 +1209,7 @@ public sealed partial class PiloterrClient
         CallAsync("bricodepot_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Bricorama Product. Read one Bricorama product from its URL. You get price, brand, and the product details. Credit cost: 1 credit per call.
+    /// Bricorama Product. Read one Bricorama product from its URL. You get price, brand, and the product details. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bricorama/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -529,7 +1219,7 @@ public sealed partial class PiloterrClient
         CallAsync("bricorama_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Bricorama Search. Search Bricorama by keyword or search URL and page the home-improvement grid. Credit cost: 1 credit per call.
+    /// Bricorama Search. Search Bricorama by keyword or search URL and page the home-improvement grid. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/bricorama/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -539,7 +1229,97 @@ public sealed partial class PiloterrClient
         CallAsync("bricorama_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Carrefour Product. Read one Carrefour.fr product from its page URL. Every product returns the same keys: price, brand, pack size, Nutriscore, categories, unit price, and customer reviews. Credit cost: 2 credits per call.
+    /// Business Insider Article. Read one Business Insider story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/businessinsider/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BusinessinsiderArticleAsync(BusinessinsiderArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("businessinsider_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Business Insider Search. List Business Insider stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/businessinsider/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> BusinessinsiderSearchAsync(BusinessinsiderSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("businessinsider_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Canary Media Article. Read one Canary Media story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/canarymedia/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CanarymediaArticleAsync(CanarymediaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("canarymedia_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Canary Media Search. List Canary Media stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/canarymedia/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CanarymediaSearchAsync(CanarymediaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("canarymedia_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Capital Article. Read one Capital story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/capital/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CapitalArticleAsync(CapitalArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("capital_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Capital Search. List Capital stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/capital/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CapitalSearchAsync(CapitalSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("capital_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Capterra Reviews. Reviews for one Capterra product. query is the product URL, for example https://www.capterra.com/p/211559/Trello/, or the numeric product id. page starts at 1. Each result has title, date, reviewer_name, reviewer_role, reviewer_usage_durat… Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/capterra/reviews</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CapterraReviewsAsync(CapterraReviewsParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("capterra_reviews", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Capterra Search. Products listed in one Capterra category. query is the category slug, for example project-management-software, or the category URL. page starts at 1. Each result has product_id, name, url, reviews_url, logo, rating, review_count, rating_br… Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/capterra/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CapterraSearchAsync(CapterraSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("capterra_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Carnival Search. List Carnival cruise itineraries from the cruise search page: ship, ports, starting fare, and duration. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/carnival/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CarnivalSearchAsync(CarnivalSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("carnival_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Carrefour Product. Read one Carrefour.fr product from its page URL. Every product returns the same keys: price, brand, pack size, Nutriscore, categories, unit price, and customer reviews. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/carrefour/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -549,7 +1329,7 @@ public sealed partial class PiloterrClient
         CallAsync("carrefour_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Carrefour Search. Search for products on Carrefour by keyword or URL, returning structured listings with prices, ratings, and pagination. Credit cost: 2 credits per call.
+    /// Carrefour Search. Search for products on Carrefour by keyword or URL, returning structured listings with prices, ratings, and pagination. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/carrefour/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -559,7 +1339,7 @@ public sealed partial class PiloterrClient
         CallAsync("carrefour_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Carrefour Suggest. Get product suggestions from Carrefour by keyword or EAN, returning matching products with pricing, availability, and product details. Credit cost: 1 credit per call.
+    /// Carrefour Suggest. Get product suggestions from Carrefour by keyword or EAN, returning matching products with pricing, availability, and product details. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/carrefour/suggest</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -569,7 +1349,7 @@ public sealed partial class PiloterrClient
         CallAsync("carrefour_suggest", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Castorama Product. Read one Castorama product from its URL. You get price, brand, and specifications. Credit cost: 1 credit per call.
+    /// Castorama Product. Read one Castorama product from its URL. You get price, brand, and specifications. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/castorama/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -579,7 +1359,7 @@ public sealed partial class PiloterrClient
         CallAsync("castorama_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Castorama Search. Search Castorama by keyword or search URL and page the DIY listings. Cards include title, price, and product link. Credit cost: 1 credit per call.
+    /// Castorama Search. Search Castorama by keyword or search URL and page the DIY listings. Cards include title, price, and product link. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/castorama/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -589,7 +1369,47 @@ public sealed partial class PiloterrClient
         CallAsync("castorama_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Cdiscount Product. Extract full product details from a Cdiscount product page, including price, seller, ratings, specifications, and offers. Credit cost: 2 credits per call.
+    /// CBS News Article. Read one CBS News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cbsnews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CbsnewsArticleAsync(CbsnewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cbsnews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CBS News Search. List CBS News stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cbsnews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CbsnewsSearchAsync(CbsnewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cbsnews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CBS Sports Article. Read one CBS Sports story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cbssports/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CbssportsArticleAsync(CbssportsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cbssports_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CBS Sports Search. List CBS Sports stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cbssports/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CbssportsSearchAsync(CbssportsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cbssports_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Cdiscount Product. Extract full product details from a Cdiscount product page, including price, seller, ratings, specifications, and offers. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/cdiscount/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -599,7 +1419,7 @@ public sealed partial class PiloterrClient
         CallAsync("cdiscount_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Cdiscount Product Offer. Retrieve all marketplace seller offers for a Cdiscount product, including prices, seller ratings, shipping costs, and availability. Credit cost: 2 credits per call.
+    /// Cdiscount Product Offer. Retrieve all marketplace seller offers for a Cdiscount product, including prices, seller ratings, shipping costs, and availability. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/cdiscount/product/offer</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -609,7 +1429,7 @@ public sealed partial class PiloterrClient
         CallAsync("cdiscount_product_offer", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Cdiscount Search. Extract product listings from Cdiscount search results or category pages for market intelligence and competitive analysis. Credit cost: 2 credits per call.
+    /// Cdiscount Search. Extract product listings from Cdiscount search results or category pages for market intelligence and competitive analysis. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/cdiscount/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -619,7 +1439,17 @@ public sealed partial class PiloterrClient
         CallAsync("cdiscount_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Centris Property. Read one Centris property from its URL or listing id. You get price, address, rooms, and the broker. Credit cost: 1 credit per call.
+    /// Celebrity Cruises Search. Search Celebrity Cruises sailings from a listing URL or a search filter. locale selects the market. Each sailing includes the ship, nights, departure port, ports of call, and the average price per person. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/celebritycruises/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CelebritycruisesSearchAsync(CelebritycruisesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("celebritycruises_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Centris Property. Read one Centris property from its URL or listing id. You get price, address, rooms, and the broker. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/centris/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -629,7 +1459,7 @@ public sealed partial class PiloterrClient
         CallAsync("centris_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Centris Search. Search Centris listings by city or by a full results URL. Use the English or French path. Page through properties for sale. Credit cost: 1 credit per call.
+    /// Centris Search. Search Centris listings by city or by a full results URL. Use the English or French path. Page through properties for sale. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/centris/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -639,7 +1469,67 @@ public sealed partial class PiloterrClient
         CallAsync("centris_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Chewy Product. Read one Chewy product by URL or numeric id. The default mode is expert and returns the historical product cache. simple returns one snake_case product. Credit cost: 3 credits per call.
+    /// CFNEWS Immo Article. Read one CFNEWS Immo story: headline, section, byline, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cfnewsimmo/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CfnewsimmoArticleAsync(CfnewsimmoArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cfnewsimmo_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CFNEWS Immo Search. List CFNEWS Immo stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cfnewsimmo/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CfnewsimmoSearchAsync(CfnewsimmoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cfnewsimmo_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CFO Dive Article. Read one CFO Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cfodive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CfodiveArticleAsync(CfodiveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cfodive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CFO Dive Search. List CFO Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cfodive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CfodiveSearchAsync(CfodiveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cfodive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Challenges Article. Read one Challenges story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/challenges/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ChallengesArticleAsync(ChallengesArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("challenges_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Challenges Search. List Challenges stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/challenges/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ChallengesSearchAsync(ChallengesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("challenges_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Chewy Product. Read one Chewy product by URL or numeric id. The default mode is expert and returns the historical product cache. simple returns one snake_case product. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/chewy/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -649,7 +1539,7 @@ public sealed partial class PiloterrClient
         CallAsync("chewy_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Chewy Search. Search Chewy by keyword or listing URL. The default mode is expert and returns the historical listing objects. simple returns short snake_case cards. Credit cost: 3 credits per call.
+    /// Chewy Search. Search Chewy by keyword or listing URL. The default mode is expert and returns the historical listing objects. simple returns short snake_case cards. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/chewy/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -659,7 +1549,47 @@ public sealed partial class PiloterrClient
         CallAsync("chewy_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ClearedJobs Job. Fetch one cleared job by its URL or by a slug that ends in the numeric id. Credit cost: 1 credit per call.
+    /// Chrono24 Product. Read a Chrono24 listing. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/chrono24/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> Chrono24ProductAsync(Chrono24ProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("chrono24_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Chrono24 Search. Search Chrono24 listings by keyword and watch filters. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/chrono24/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> Chrono24SearchAsync(Chrono24SearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("chrono24_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Clarín Article. Read one Clarín story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/clarin/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ClarinArticleAsync(ClarinArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("clarin_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Clarín Search. List Clarín stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/clarin/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ClarinSearchAsync(ClarinSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("clarin_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// ClearedJobs Job. Fetch one cleared job by its URL or by a slug that ends in the numeric id. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/clearedjobs/job</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -669,7 +1599,7 @@ public sealed partial class PiloterrClient
         CallAsync("clearedjobs_job", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ClearedJobs Search. Search cleared jobs by keyword. Only the first HTML page is available, so pagination.next is null and page 2 returns 404. Credit cost: 1 credit per call.
+    /// ClearedJobs Search. Search cleared jobs by keyword. Only the first HTML page is available, so pagination.next is null and page 2 returns 404. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/clearedjobs/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -679,7 +1609,107 @@ public sealed partial class PiloterrClient
         CallAsync("clearedjobs_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Company Database. Retrieve comprehensive company data including financials, technologies, social profiles, and location by domain name. Credit cost: 1 credit per call.
+    /// Climate Home News Article. Read one Climate Home News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/climatehome/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ClimatehomeArticleAsync(ClimatehomeArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("climatehome_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Climate Home News Search. List Climate Home News stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/climatehome/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ClimatehomeSearchAsync(ClimatehomeSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("climatehome_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CNA Article. Read one CNA story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cna/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CnaArticleAsync(CnaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cna_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CNA Search. List CNA stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cna/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CnaSearchAsync(CnaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cna_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CNBC Article. Read one CNBC story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cnbc/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CnbcArticleAsync(CnbcArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cnbc_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CNBC Search. List CNBC stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cnbc/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CnbcSearchAsync(CnbcSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cnbc_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CNN Article. Read one CNN story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cnn/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CnnArticleAsync(CnnArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cnn_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CNN Search. List CNN stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cnn/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CnnSearchAsync(CnnSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cnn_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Cointelegraph Article. Read one Cointelegraph story. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cointelegraph/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CointelegraphArticleAsync(CointelegraphArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cointelegraph_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Cointelegraph Search. List Cointelegraph stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cointelegraph/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CointelegraphSearchAsync(CointelegraphSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cointelegraph_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Company Database. Retrieve comprehensive company data including financials, technologies, social profiles, and location by domain name. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/company</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -689,7 +1719,7 @@ public sealed partial class PiloterrClient
         CallAsync("company", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Coolblue Product. Read one Coolblue product by article id or product URL, in the region of that shop. Credit cost: 1 credit per call.
+    /// Coolblue Product. Read one Coolblue product by article id or product URL, in the region of that shop. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/coolblue/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -699,7 +1729,7 @@ public sealed partial class PiloterrClient
         CallAsync("coolblue_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Coolblue Search. Search Coolblue with a product keyword. Region defaults to Belgium. Also use nl or de. Page through product cards. Credit cost: 1 credit per call.
+    /// Coolblue Search. Search Coolblue with a product keyword. Region defaults to Belgium. Also use nl or de. Page through product cards. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/coolblue/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -709,7 +1739,27 @@ public sealed partial class PiloterrClient
         CallAsync("coolblue_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Copart Lot. Copart Lot API: retrieve structured auction lot data by lot number or URL. Specs, damage, bids, photos, yard location and sale status across regional Copart sites. Credit cost: 2 credits per call.
+    /// Coolshop Product. One product on www.coolshop.is, the Iceland shop. query is the full product URL. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/coolshop/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CoolshopProductAsync(CoolshopProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("coolshop_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Coolshop Search. Product search on www.coolshop.is, the Iceland shop. query is keywords such as lego, or a full search URL. page starts at 1. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/coolshop/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CoolshopSearchAsync(CoolshopSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("coolshop_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Copart Lot. Copart Lot API: retrieve structured auction lot data by lot number or URL. Specs, damage, bids, photos, yard location and sale status across regional Copart sites. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/copart/lot</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -719,7 +1769,7 @@ public sealed partial class PiloterrClient
         CallAsync("copart_lot", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Copart Search. Copart Search API: search auction lots by keyword or URL across Copart regional sites. Returns lot listings and pagination. Credit cost: 2 credits per call.
+    /// Copart Search. Copart Search API: search auction lots by keyword or URL across Copart regional sites. Returns lot listings and pagination. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/copart/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -729,7 +1779,37 @@ public sealed partial class PiloterrClient
         CallAsync("copart_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Costco Product. Costco Product API: fetch full product page data from a product ID or URL across regional Costco sites. Returns pricing, availability, ratings, images and breadcrumbs via browser rendering. Credit cost: 2 credits per call.
+    /// Corriere della Sera Article. Read one Corriere della Sera story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/corriere/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CorriereArticleAsync(CorriereArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("corriere_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Corriere della Sera Search. List Corriere della Sera stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/corriere/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CorriereSearchAsync(CorriereSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("corriere_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Costa Crociere Search. Search Costa Crociere sailings for one market. A port keyword prefers the embark port. Each sailing includes the ship, dates, ports, and the public per-person price in that market's currency. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/costacrociere/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CostacrociereSearchAsync(CostacrociereSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("costacrociere_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Costco Product. Costco Product API: fetch full product page data from a product ID or URL across regional Costco sites. Returns pricing, availability, ratings, images and breadcrumbs via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/costco/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -739,7 +1819,7 @@ public sealed partial class PiloterrClient
         CallAsync("costco_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Costco Search. Costco Search API: search product listings by keyword or URL across 13 regional Costco sites. Returns prices, availability, review counts and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Costco Search. Costco Search API: search product listings by keyword or URL across 13 regional Costco sites. Returns prices, availability, review counts and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/costco/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -749,7 +1829,47 @@ public sealed partial class PiloterrClient
         CallAsync("costco_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Crunchbase Company Info. Convert URLs into detailed Crunchbase profiles for immediate company insights. Credit cost: 2 credits per call.
+    /// Courthouse News Article. Read one Courthouse News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/courthousenews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CourthousenewsArticleAsync(CourthousenewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("courthousenews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Courthouse News Search. List Courthouse News stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/courthousenews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CourthousenewsSearchAsync(CourthousenewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("courthousenews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Craigslist Ad. Read one Craigslist ad, including its price, location, posted time, description, and images. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/craigslist/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CraigslistAdAsync(CraigslistAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("craigslist_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Craigslist Search. List Craigslist ads on a city board. A keyword opens the New York for-sale board. A full Craigslist URL is used as given. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/craigslist/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CraigslistSearchAsync(CraigslistSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("craigslist_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Crunchbase Company Info. Convert URLs into detailed Crunchbase profiles for immediate company insights. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/crunchbase/company/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -759,7 +1879,7 @@ public sealed partial class PiloterrClient
         CallAsync("crunchbase_company_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Crunchbase Event. Retrieve detailed Crunchbase event profiles with speakers, sponsors, exhibitors, and press timelines. Credit cost: 2 credits per call.
+    /// Crunchbase Event. Retrieve detailed Crunchbase event profiles with speakers, sponsors, exhibitors, and press timelines. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/crunchbase/event</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -769,7 +1889,7 @@ public sealed partial class PiloterrClient
         CallAsync("crunchbase_event", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Crunchbase Funding Round. Retrieve full details of a specific Crunchbase funding round including investors and press timeline. Credit cost: 2 credits per call.
+    /// Crunchbase Funding Round. Retrieve full details of a specific Crunchbase funding round including investors and press timeline. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/crunchbase/funding_round</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -779,7 +1899,7 @@ public sealed partial class PiloterrClient
         CallAsync("crunchbase_funding_round", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Crunchbase Funding Rounds. Monitor funding history and financial milestones of companies with Crunchbase data. Credit cost: 2 credits per call.
+    /// Crunchbase Funding Rounds. Monitor funding history and financial milestones of companies with Crunchbase data. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/crunchbase/funding_rounds</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -789,7 +1909,7 @@ public sealed partial class PiloterrClient
         CallAsync("crunchbase_funding_rounds", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Crunchbase People Info. Retrieve detailed Crunchbase profiles for individuals including career history, investments, and board positions. Credit cost: 2 credits per call.
+    /// Crunchbase People Info. Retrieve detailed Crunchbase profiles for individuals including career history, investments, and board positions. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/crunchbase/people/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -799,7 +1919,7 @@ public sealed partial class PiloterrClient
         CallAsync("crunchbase_people_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Crunchbase Search. Search Crunchbase for companies and people by keyword and retrieve their profiles and Crunchbase identifiers. Credit cost: 2 credits per call.
+    /// Crunchbase Search. Search Crunchbase for companies and people by keyword and retrieve their profiles and Crunchbase identifiers. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/crunchbase/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -809,7 +1929,7 @@ public sealed partial class PiloterrClient
         CallAsync("crunchbase_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Cultura Product. Read one Cultura product from its URL or SKU. You get price, EAN, seller, condition, and stock wording. Credit cost: 2 credits per call.
+    /// Cultura Product. Read one Cultura product from its URL or SKU. You get price, EAN, seller, condition, and stock wording. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/cultura/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -819,7 +1939,7 @@ public sealed partial class PiloterrClient
         CallAsync("cultura_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Cultura Search. Search Cultura by keyword and page through books, games, and culture products. Cards include title, price, availability, and the product link. Credit cost: 2 credits per call.
+    /// Cultura Search. Search Cultura by keyword and page through books, games, and culture products. Cards include title, price, availability, and the product link. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/cultura/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -829,7 +1949,127 @@ public sealed partial class PiloterrClient
         CallAsync("cultura_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Darty Product. Read one Darty product sheet from a product URL or a Darty product id. You get price, brand, availability, rating, and specifications. Credit cost: 2 credits per call.
+    /// CyberScoop Article. Read one CyberScoop story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cyberscoop/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CyberscoopArticleAsync(CyberscoopArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cyberscoop_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// CyberScoop Search. List CyberScoop stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cyberscoop/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CyberscoopSearchAsync(CyberscoopSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cyberscoop_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Cybersecurity Dive Article. Read one Cybersecurity Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cybersecuritydive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CybersecuritydiveArticleAsync(CybersecuritydiveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cybersecuritydive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Cybersecurity Dive Search. List Cybersecurity Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/cybersecuritydive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> CybersecuritydiveSearchAsync(CybersecuritydiveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("cybersecuritydive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Daft Property. One daft.ie property. query is the full property URL, the url field from a search result. The object adds description, images, seller_phone, shortcode, and state to the search card. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/daft/property</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DaftPropertyAsync(DaftPropertyParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("daft_property", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Daft Search. Property listings on daft.ie. query is a location slug such as ireland or dublin, or a full results URL. section is sale, rent, share, new, commercial_sale, or commercial_rent. page starts at 1. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/daft/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DaftSearchAsync(DaftSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("daft_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// daily.dev Post. Fetch one public daily.dev post by URL, slug, or id. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/dailydev/post</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DailydevPostAsync(DailydevPostParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("dailydev_post", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// daily.dev Search. Search public daily.dev posts by keyword or by a tag, source, or squad URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/dailydev/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DailydevSearchAsync(DailydevSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("dailydev_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Daily Maverick Article. Read one Daily Maverick story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/dailymaverick/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DailymaverickArticleAsync(DailymaverickArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("dailymaverick_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Daily Maverick Search. List Daily Maverick stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/dailymaverick/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DailymaverickSearchAsync(DailymaverickSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("dailymaverick_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Dark Reading Article. Read one Dark Reading story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/darkreading/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DarkreadingArticleAsync(DarkreadingArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("darkreading_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Dark Reading Search. List Dark Reading stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/darkreading/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DarkreadingSearchAsync(DarkreadingSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("darkreading_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Darty Product. Read one Darty product sheet from a product URL or a Darty product id. You get price, brand, availability, rating, and specifications. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/darty/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -839,7 +2079,7 @@ public sealed partial class PiloterrClient
         CallAsync("darty_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Darty Search. Search Darty by keyword or search URL and page through the listing. Each card has title, price, brand, seller, and product link. Credit cost: 2 credits per call.
+    /// Darty Search. Search Darty by keyword or search URL and page through the listing. Each card has title, price, brand, seller, and product link. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/darty/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -849,7 +2089,7 @@ public sealed partial class PiloterrClient
         CallAsync("darty_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Dataset Linkedin Company. Query the LinkedIn company dataset with Elasticsearch Query DSL. Filter by name, domain, industry, headcount, and country. POST-only, 1 credit per row returned. Credit cost: 1 credit per row.
+    /// Dataset Linkedin Company. Query the LinkedIn company dataset with Elasticsearch Query DSL. Filter by name, domain, industry, headcount, and country. POST-only, 100 credits per row returned. Credit cost: 100 credits per row.
     /// </summary>
     /// <remarks><c>POST /v2/datasets/linkedin/company</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -859,7 +2099,67 @@ public sealed partial class PiloterrClient
         CallAsync("datasets_linkedin_company", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Decathlon Product. Read one Decathlon product from a product URL, a product path, or a keyword. A keyword uses the first search hit. Set region when the query does not already name the shop. Credit cost: 1 credit per call.
+    /// DBA Ad. One DBA classified. query is the full ad URL from a search result. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/dba/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DbaAdAsync(DbaAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("dba_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// DBA Search. DBA classifieds search. query is a keyword such as cykel, or a results URL. page starts at 1. DBA Markedspladsen, the general classifieds marketplace. Vehicle sections under /mobility are not searched. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/dba/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DbaSearchAsync(DbaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("dba_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Deadline Article. Read one Deadline story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/deadline/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DeadlineArticleAsync(DeadlineArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("deadline_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Deadline Search. List Deadline stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/deadline/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DeadlineSearchAsync(DeadlineSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("deadline_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// DealSeek Deal. Fetch one DealSeek deal as a flat object, with the current price and the date the offer stays valid when the page publishes it. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/dealseek/deal</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DealseekDealAsync(DealseekDealParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("dealseek_deal", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// DealSeek Search. List current DealSeek deals for a keyword or a listing URL, with the price printed on each card. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/dealseek/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DealseekSearchAsync(DealseekSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("dealseek_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Decathlon Product. Read one Decathlon product from a product URL, a product path, or a keyword. A keyword uses the first search hit. Set region when the query does not already name the shop. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/decathlon/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -869,7 +2169,7 @@ public sealed partial class PiloterrClient
         CallAsync("decathlon_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Decathlon Search. Search a Decathlon shop with a keyword or a search URL. Choose the country with region, or let a full link pick the shop, then page through titles, prices, and product links. Credit cost: 1 credit per call.
+    /// Decathlon Search. Search a Decathlon shop with a keyword or a search URL. Choose the country with region, or let a full link pick the shop, then page through titles, prices, and product links. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/decathlon/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -879,7 +2179,157 @@ public sealed partial class PiloterrClient
         CallAsync("decathlon_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// DigiKey Product. Get a DigiKey product page: part numbers, manufacturer, price tiers, stock, images, datasheet and specs via browser rendering. Credit cost: 2 credits per call.
+    /// Decrypt Article. Read one Decrypt story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/decrypt/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DecryptArticleAsync(DecryptArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("decrypt_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Decrypt Search. List Decrypt stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/decrypt/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DecryptSearchAsync(DecryptSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("decrypt_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Defense News Article. Read one Defense News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/defensenews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DefensenewsArticleAsync(DefensenewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("defensenews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Defense News Search. List Defense News stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/defensenews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DefensenewsSearchAsync(DefensenewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("defensenews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Democracy Now Article. Read one Democracy Now story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/democracynow/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DemocracynowArticleAsync(DemocracynowArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("democracynow_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Democracy Now Search. List Democracy Now stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/democracynow/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DemocracynowSearchAsync(DemocracynowSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("democracynow_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Depop Product. Read a Depop listing: price, condition, and seller. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/depop/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DepopProductAsync(DepopProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("depop_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Depop Search. Search Depop listings. country selects the page location and the card currency. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/depop/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DepopSearchAsync(DepopSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("depop_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Despegar Hotel Ad. One Despegar hotel from its detail URL. review_score and review_count come from the hotel record. Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/despegar/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DespegarAdAsync(DespegarAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("despegar_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Despegar Flight Search. Route fares from Despegar. query is BUE-MAD, Buenos Aires - Madrid, or a flights URL such as https://www.despegar.com.ar/vuelos/bue/mad/. Dates are checked but do not change the route page. A URL in query is fetched as-is. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/despegar/flight/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DespegarFlightSearchAsync(DespegarFlightSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("despegar_flight_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Despegar Room Offers. Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned and no_availability when Despegar marks th… Credit cost: 300 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/despegar/hotel/rooms</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DespegarHotelRoomsAsync(DespegarHotelRoomsParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("despegar_hotel_rooms", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Despegar Location Search. Resolve a city, airport or hotel name, or a Despegar results URL, to a destination id. A results URL is reduced to the place id in the path, such as CIT_982. A detail URL that only contains a hotel number returns 400. return_page_source is… Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/despegar/location/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DespegarLocationSearchAsync(DespegarLocationSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("despegar_location_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Despegar Hotel Search. Search Despegar hotels by city name or by an accommodations URL. Dates are optional. If both are omitted, the stay is 3 nights starting 21 days from today. One date without the other, or a past date, returns 400. One call is one page of up… Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/despegar/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DespegarSearchAsync(DespegarSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("despegar_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Devhunt Product. Fetch one DevHunt tool from its URL or slug. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/devhunt/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DevhuntProductAsync(DevhuntProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("devhunt_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Devhunt Search. List DevHunt tools from the homepage, a category URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/devhunt/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DevhuntSearchAsync(DevhuntSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("devhunt_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// DigiKey Product. Get a DigiKey product page: part numbers, manufacturer, price tiers, stock, images, datasheet and specs via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/digikey/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -889,7 +2339,7 @@ public sealed partial class PiloterrClient
         CallAsync("digikey_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// DigiKey Search. Search DigiKey country sites by keyword or result/filter URL. Returns category branches or product listings with pagination via browser rendering. Credit cost: 2 credits per call.
+    /// DigiKey Search. Search DigiKey country sites by keyword or result/filter URL. Returns category branches or product listings with pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/digikey/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -899,7 +2349,17 @@ public sealed partial class PiloterrClient
         CallAsync("digikey_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// DOAJ Article. Fetch one DOAJ article by its id or by a doaj.org article URL. Credit cost: 1 credit per call.
+    /// Dior Product. Read a Dior product page. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/dior/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DiorProductAsync(DiorProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("dior_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// DOAJ Article. Fetch one DOAJ article by its id or by a doaj.org article URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/doaj/article</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -909,7 +2369,7 @@ public sealed partial class PiloterrClient
         CallAsync("doaj_article", parameters, options, cancellationToken);
 
     /// <summary>
-    /// DOAJ Journal. Fetch one DOAJ journal by ISSN, journal id, or a doaj.org toc URL. Credit cost: 1 credit per call.
+    /// DOAJ Journal. Fetch one DOAJ journal by ISSN, journal id, or a doaj.org toc URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/doaj/journal</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -919,7 +2379,7 @@ public sealed partial class PiloterrClient
         CallAsync("doaj_journal", parameters, options, cancellationToken);
 
     /// <summary>
-    /// DOAJ Search. Search DOAJ articles or journals. kind is article (default) or journal. Article ids and journal ISSNs are the detail keys. Credit cost: 1 credit per call.
+    /// DOAJ Search. Search DOAJ articles or journals. kind is article (default) or journal. Article ids and journal ISSNs are the detail keys. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/doaj/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -929,7 +2389,7 @@ public sealed partial class PiloterrClient
         CallAsync("doaj_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Domain DNSBL. Check if a domain or IP address is listed in DNS-based blacklists (DNSBL), with detailed provider-level detection and category information. Credit cost: 1 credit per call.
+    /// Domain DNSBL. Check if a domain or IP address is listed in DNS-based blacklists (DNSBL), with detailed provider-level detection and category information. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/domain/dnsbl</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -939,7 +2399,7 @@ public sealed partial class PiloterrClient
         CallAsync("domain_dnsbl", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Domain Malicious. Check if a domain or IP address has been flagged as malicious across multiple threat intelligence feeds, with source attribution. Credit cost: 1 credit per call.
+    /// Domain Malicious. Check if a domain or IP address has been flagged as malicious across multiple threat intelligence feeds, with source attribution. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/domain/malicious</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -949,7 +2409,7 @@ public sealed partial class PiloterrClient
         CallAsync("domain_malicious", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Domain Whois. Retrieve WHOIS registration data for any domain, including registration dates, registrar details, name servers, and contact information. Credit cost: 1 credit per call.
+    /// Domain Whois. Retrieve WHOIS registration data for any domain, including registration dates, registrar details, name servers, and contact information. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/domain/whois</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -959,7 +2419,7 @@ public sealed partial class PiloterrClient
         CallAsync("domain_whois", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Domain.com.au Property. Read one Domain.com.au listing from its URL. The response is a flat object with price, address, agency, and photos. Credit cost: 2 credits per call.
+    /// Domain.com.au Property. Read one Domain.com.au listing from its URL. The response is a flat object with price, address, agency, and photos. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/domaincomau/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -969,7 +2429,7 @@ public sealed partial class PiloterrClient
         CallAsync("domaincomau_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Domain.com.au Search. Search Domain.com.au by suburb. mode is sale, rent, or sold. page starts at 1. Each card has a dollar price and a price label rebuilt from that amount. Credit cost: 2 credits per call.
+    /// Domain.com.au Search. Search Domain.com.au by suburb. mode is sale, rent, or sold. page starts at 1. Each card has a dollar price and a price label rebuilt from that amount. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/domaincomau/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -979,7 +2439,27 @@ public sealed partial class PiloterrClient
         CallAsync("domaincomau_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// DuckDuckGo Search. Query DuckDuckGo via API and retrieve structured organic results with region and language. Credit cost: 1 credit per call.
+    /// DoneDeal Ad. Read one DoneDeal ad, including its price, location, date, description, images, and seller. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/donedeal/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DonedealAdAsync(DonedealAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("donedeal_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// DoneDeal Search. List DoneDeal classifieds for a keyword or a search URL, with price, location, and the date the page publishes. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/donedeal/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> DonedealSearchAsync(DonedealSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("donedeal_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// DuckDuckGo Search. Query DuckDuckGo via API and retrieve structured organic results with region and language. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/duckduckgo/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -989,7 +2469,27 @@ public sealed partial class PiloterrClient
         CallAsync("duckduckgo_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// eBay Product. eBay Product API: one listing on a supported eBay site, by URL or item id (3 credits). Credit cost: 3 credits per call.
+    /// Yale Environment 360 Article. Read one Yale Environment 360 story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/e360/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> E360ArticleAsync(E360ArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("e360_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Yale Environment 360 Search. List Yale Environment 360 stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/e360/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> E360SearchAsync(E360SearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("e360_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// eBay Product. eBay Product API: one listing on a supported eBay site, by URL or item id (300 credits). Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ebay/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -999,7 +2499,7 @@ public sealed partial class PiloterrClient
         CallAsync("ebay_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// eBay Search. eBay Search API: search listings on supported eBay sites. Returns price, seller, and pagination (3 credits). Credit cost: 3 credits per call.
+    /// eBay Search. eBay Search API: search listings on supported eBay sites. Returns price, seller, and pagination (300 credits). Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ebay/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1009,7 +2509,7 @@ public sealed partial class PiloterrClient
         CallAsync("ebay_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// El Corte Inglés Product. El Corte Inglés Product API. Fetch a full product page from elcorteingles.es by URL or product id. Returns pricing, stock, images and identifiers via browser rendering. Credit cost: 3 credits per call.
+    /// El Corte Inglés Product. El Corte Inglés Product API. Fetch a full product page from elcorteingles.es by URL or product id. Returns pricing, stock, images and identifiers via browser rendering. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/elcorteingles/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1019,7 +2519,7 @@ public sealed partial class PiloterrClient
         CallAsync("elcorteingles_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// El Corte Inglés Search. El Corte Inglés Search API. Search product listings on elcorteingles.es by keyword or URL. Returns prices, brands, images and pagination via webunlocker. Credit cost: 3 credits per call.
+    /// El Corte Inglés Search. El Corte Inglés Search API. Search product listings on elcorteingles.es by keyword or URL. Returns prices, brands, images and pagination via webunlocker. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/elcorteingles/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1029,7 +2529,7 @@ public sealed partial class PiloterrClient
         CallAsync("elcorteingles_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// E.Leclerc Product. Read one E.Leclerc product by EAN or product URL. Pass store_id to get that store's price and stock. Another store returns a different price and stock. Credit cost: 1 credit per call.
+    /// E.Leclerc Product. Read one E.Leclerc product by EAN or product URL. Pass store_id for that store's drive and click-and-collect price. A store with no row for that EAN returns 404. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/eleclerc/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1039,7 +2539,7 @@ public sealed partial class PiloterrClient
         CallAsync("eleclerc_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// E.Leclerc Search. Search for products on E.Leclerc by keyword with optional store-specific filtering and pagination. Credit cost: 1 credit per call.
+    /// E.Leclerc Search. Search E.Leclerc products by keyword, with pagination. store_id biases the list, and national offers stay mixed in. Compare one EAN across stores with the product endpoint. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/eleclerc/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1049,7 +2549,7 @@ public sealed partial class PiloterrClient
         CallAsync("eleclerc_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// E.Leclerc Suggest. Get instant product autocomplete suggestions from E.Leclerc for a given keyword or EAN. Credit cost: 1 credit per call.
+    /// E.Leclerc Suggest. Get instant product autocomplete suggestions from E.Leclerc for a given keyword or EAN. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/eleclerc/suggest</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1059,7 +2559,107 @@ public sealed partial class PiloterrClient
         CallAsync("eleclerc_suggest", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Email Analyzes. Analyze a domain to retrieve its email infrastructure. Microsoft 365 and Google Workspace domains, SPF records, and DNS configurations. Credit cost: 1 credit per call.
+    /// Electrek Article. Read one Electrek story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/electrek/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ElectrekArticleAsync(ElectrekArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("electrek_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Electrek Search. List Electrek stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/electrek/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ElectrekSearchAsync(ElectrekSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("electrek_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Elkjop Product. Product detail from Elgiganten Denmark, Elgiganten Sweden, or Elkjøp Norway. query is the full product URL. The price stays in DKK, SEK, or NOK. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/elkjop/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ElkjopProductAsync(ElkjopProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("elkjop_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Elkjop Search. Search Elgiganten Denmark, Elgiganten Sweden, or Elkjøp Norway. query is a product keyword such as hovedtelefoner, or a full search URL. region is dk, se, or no and defaults to dk. page starts at 1. Prices stay in DKK, SEK, or NOK. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/elkjop/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ElkjopSearchAsync(ElkjopSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("elkjop_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Elko Product. One product on elko.is. query is the full product URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/elko/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ElkoProductAsync(ElkoProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("elko_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Elko Search. Product search on elko.is. query is keywords such as iphone, or a full search URL. page starts at 1. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/elko/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ElkoSearchAsync(ElkoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("elko_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// El Mundo Article. Read one El Mundo story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/elmundo/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ElmundoArticleAsync(ElmundoArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("elmundo_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// El Mundo Search. List El Mundo stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/elmundo/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ElmundoSearchAsync(ElmundoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("elmundo_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// El País Article. Read one El País story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/elpais/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ElpaisArticleAsync(ElpaisArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("elpais_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// El País Search. List El País stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/elpais/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ElpaisSearchAsync(ElpaisSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("elpais_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Email Analyzes. Analyze a domain to retrieve its email infrastructure. Microsoft 365 and Google Workspace domains, SPF records, and DNS configurations. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/email/analyzes</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1069,7 +2669,7 @@ public sealed partial class PiloterrClient
         CallAsync("email_analyzes", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Email Finder. Find verified professional email addresses by combining a person's full name with their company domain or company name. Credit cost: 1 credit per call.
+    /// Email Finder. Find verified professional email addresses by combining a person's full name with their company domain or company name. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/email/finder</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1079,7 +2679,7 @@ public sealed partial class PiloterrClient
         CallAsync("email_finder", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Email Verify. Verify whether an email address is valid and deliverable, returning a clear status to prevent bounces and maintain list hygiene. Credit cost: 1 credit per call.
+    /// Email Verify. Verify whether an email address is valid and deliverable, returning a clear status to prevent bounces and maintain list hygiene. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/email/verify</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1089,7 +2689,127 @@ public sealed partial class PiloterrClient
         CallAsync("email_verify", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Europages Company. Europages company profile with address, supplier type and the products listed on the page (1 credit). Credit cost: 1 credit per call.
+    /// END. Clothing Product. Read an END. Clothing product, including the selling price shown on the page. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/endclothing/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EndclothingProductAsync(EndclothingProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("endclothing_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// END. Clothing Search. Search END. Clothing and return product cards with the shelf price. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/endclothing/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EndclothingSearchAsync(EndclothingSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("endclothing_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Endpoints News Article. Read one Endpoints News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/endpoints/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EndpointsArticleAsync(EndpointsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("endpoints_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Endpoints News Search. List Endpoints News stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/endpoints/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EndpointsSearchAsync(EndpointsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("endpoints_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Epic Games Product. Get an Epic Games Store game from its URL or slug, including the price shown on the page. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/epicgames/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EpicgamesProductAsync(EpicgamesProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("epicgames_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Epic Games Search. Search the Epic Games Store by keyword and return game cards with the price shown on the page. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/epicgames/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EpicgamesSearchAsync(EpicgamesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("epicgames_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Etsy Listing. Retrieve one Etsy listing by URL or listing id. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/etsy/listing</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EtsyListingAsync(EtsyListingParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("etsy_listing", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Etsy Search. Search Etsy listings by keyword, search URL, or shop URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/etsy/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EtsySearchAsync(EtsySearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("etsy_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Eurogamer Article. Read one Eurogamer story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/eurogamer/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EurogamerArticleAsync(EurogamerArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("eurogamer_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Eurogamer Search. List Eurogamer stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/eurogamer/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EurogamerSearchAsync(EurogamerSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("eurogamer_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Euronews Article. Read one Euronews story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/euronews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EuronewsArticleAsync(EuronewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("euronews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Euronews Search. List Euronews stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/euronews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> EuronewsSearchAsync(EuronewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("euronews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Europages Company. Europages company profile with address, supplier type and the products listed on the page (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/europages/company</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1099,7 +2819,7 @@ public sealed partial class PiloterrClient
         CallAsync("europages_company", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Europages Search. Search Europages suppliers by keyword or category URL. Returns company cards and pagination (1 credit). Credit cost: 1 credit per call.
+    /// Europages Search. Search Europages suppliers by keyword or category URL. Returns company cards and pagination (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/europages/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1109,7 +2829,7 @@ public sealed partial class PiloterrClient
         CallAsync("europages_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Eventbrite Event. Get one Eventbrite event by detail URL or numeric id: venue, organizer, schedule, and description (1 credit). Credit cost: 1 credit per call.
+    /// Eventbrite Event. Get one Eventbrite event by detail URL or numeric id: venue, organizer, schedule, and description (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/eventbrite/event</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1119,7 +2839,7 @@ public sealed partial class PiloterrClient
         CallAsync("eventbrite_event", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Eventbrite Search. Search Eventbrite events by keyword or paste a city/category URL. Returns event cards and pagination (1 credit). Credit cost: 1 credit per call.
+    /// Eventbrite Search. Search Eventbrite events by keyword or paste a city/category URL. Returns event cards and pagination (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/eventbrite/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1129,7 +2849,7 @@ public sealed partial class PiloterrClient
         CallAsync("eventbrite_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Expedia Ad. Fetch one Expedia hotel from its information URL: name, postal address, and amenity groups. Credit cost: 2 credits per call.
+    /// Expedia Ad. Fetch one Expedia hotel from its information URL: name, postal address, and amenity groups. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/expedia/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1139,7 +2859,7 @@ public sealed partial class PiloterrClient
         CallAsync("expedia_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Expedia Flight. Search Expedia flights by airport route and dates, or by a flight search URL. Each offer includes the airline, times, stops, and displayed price. Credit cost: 2 credits per call.
+    /// Expedia Flight. Search Expedia flights by airport route and dates, or by a flight search URL. Each offer includes the airline, times, stops, and displayed price. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/expedia/flight</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1149,7 +2869,7 @@ public sealed partial class PiloterrClient
         CallAsync("expedia_flight", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Expedia Search. Execute a hotel search on Expedia using a direct search URL and receive structured hotel listings with prices, ratings, and availability. Credit cost: 2 credits per call.
+    /// Expedia Search. Execute a hotel search on Expedia using a direct search URL and receive structured hotel listings with prices, ratings, and availability. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/expedia/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1159,7 +2879,7 @@ public sealed partial class PiloterrClient
         CallAsync("expedia_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Fashionphile Product. Load one Fashionphile product from a handle or a product URL. Keywords and search URLs belong on the search endpoint. Credit cost: 1 credit per call.
+    /// Fashionphile Product. Load one Fashionphile product from a handle or a product URL. Keywords and search URLs belong on the search endpoint. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/fashionphile/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1169,7 +2889,7 @@ public sealed partial class PiloterrClient
         CallAsync("fashionphile_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Fashionphile Search. Search Fashionphile by keywords, a search URL, a collection URL, or a products.json URL. A product handle or product URL belongs on the product endpoint. Credit cost: 1 credit per call.
+    /// Fashionphile Search. Search Fashionphile by keywords, a search URL, a collection URL, or a products.json URL. A product handle or product URL belongs on the product endpoint. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/fashionphile/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1179,9 +2899,99 @@ public sealed partial class PiloterrClient
         CallAsync("fashionphile_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Chewy Products Finder. Find Chewy product URLs by product name, ID, or any combination of filters to use in product detail and rendering API calls.
+    /// Fast Company Article. Read one Fast Company story: headline, byline, timestamps, and paragraphs. Credit cost: 200 credits per call.
     /// </summary>
-    /// <remarks><c>GET / POST /v2/finder/chewy-products</c></remarks>
+    /// <remarks><c>GET / POST /v2/fastcompany/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FastcompanyArticleAsync(FastcompanyArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("fastcompany_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fast Company Search. List Fast Company stories from the front page or a keyword. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/fastcompany/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FastcompanySearchAsync(FastcompanySearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("fastcompany_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Frankfurter Allgemeine Article. Read one Frankfurter Allgemeine story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/faz/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FazArticleAsync(FazArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("faz_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Frankfurter Allgemeine Search. List Frankfurter Allgemeine stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/faz/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FazSearchAsync(FazSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("faz_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fazier Product. Get one Fazier launch, including its pitch, makers, and product URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/fazier/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FazierProductAsync(FazierProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("fazier_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fazier Search. List Fazier product launches for a day, a week, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/fazier/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FazierSearchAsync(FazierSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("fazier_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Send feedback. Tell the Piloterr team about a problem or a need you met with this API: an error, wrong or missing data, docs that do not match the API, friction, or a missing feature. Credit cost: 0 credits per call (free of charge), and it does not count against your key's quotas. The team reads every report. Give endpoint and request_id when you have them, and leave secrets out. Sending the same report again adds an occurrence.
+    /// </summary>
+    /// <remarks><c>POST /v2/feedback</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FeedbackAsync(FeedbackParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("feedback", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fierce Pharma Article. Read one Fierce Pharma story: headline, byline, timestamps, and paragraphs. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/fiercepharma/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FiercepharmaArticleAsync(FiercepharmaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("fiercepharma_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fierce Pharma Search. List Fierce Pharma stories from the front page or a keyword. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/fiercepharma/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FiercepharmaSearchAsync(FiercepharmaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("fiercepharma_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Chewy Products Finder. Find Chewy product URLs by product name, ID, or any combination of filters to use in product detail and rendering API calls. Credit cost: 0 credits per call (free of charge).
+    /// </summary>
+    /// <remarks><c>GET /v2/finder/chewy-products</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
     /// <param name="options">Per-request options.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -1189,9 +2999,9 @@ public sealed partial class PiloterrClient
         CallAsync("finder_chewy_products", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Eleclerc Stores Finder. Search Eleclerc stores by name or city to retrieve contact details, opening hours, and geolocation.
+    /// Eleclerc Stores Finder. Search Eleclerc stores by name or city to retrieve contact details, opening hours, and geolocation. Credit cost: 0 credits per call (free of charge).
     /// </summary>
-    /// <remarks><c>GET / POST /v2/finder/eleclerc-stores</c></remarks>
+    /// <remarks><c>GET /v2/finder/eleclerc-stores</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
     /// <param name="options">Per-request options.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -1199,9 +3009,9 @@ public sealed partial class PiloterrClient
         CallAsync("finder_eleclerc_stores", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Countries Finder. Search the list of Google-supported countries by name or country code to use in Google Search API requests.
+    /// Google Countries Finder. Search the list of Google-supported countries by name or country code to use in Google Search API requests. Credit cost: 0 credits per call (free of charge).
     /// </summary>
-    /// <remarks><c>GET / POST /v2/finder/google-countries</c></remarks>
+    /// <remarks><c>GET /v2/finder/google-countries</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
     /// <param name="options">Per-request options.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -1209,9 +3019,9 @@ public sealed partial class PiloterrClient
         CallAsync("finder_google_countries", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Languages Finder. Search the list of Google-supported languages by name to retrieve language codes for use in Google Search API requests.
+    /// Google Languages Finder. Search the list of Google-supported languages by name to retrieve language codes for use in Google Search API requests. Credit cost: 0 credits per call (free of charge).
     /// </summary>
-    /// <remarks><c>GET / POST /v2/finder/google-languages</c></remarks>
+    /// <remarks><c>GET /v2/finder/google-languages</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
     /// <param name="options">Per-request options.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -1219,9 +3029,9 @@ public sealed partial class PiloterrClient
         CallAsync("finder_google_languages", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Locations Finder. Search Google-supported locations by name to retrieve location IDs and GPS coordinates for geo-targeted search API calls.
+    /// Google Locations Finder. Search Google-supported locations by name to retrieve location IDs and GPS coordinates for geo-targeted search API calls. Credit cost: 0 credits per call (free of charge).
     /// </summary>
-    /// <remarks><c>GET / POST /v2/finder/google-locations</c></remarks>
+    /// <remarks><c>GET /v2/finder/google-locations</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
     /// <param name="options">Per-request options.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -1229,9 +3039,9 @@ public sealed partial class PiloterrClient
         CallAsync("finder_google_locations", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Leroy Merlin Products Finder. Find Leroy Merlin product URLs by product name, ID, or any combination of filters to use in product detail and rendering API calls.
+    /// Leroy Merlin Products Finder. Find Leroy Merlin product URLs by product name, ID, or any combination of filters to use in product detail and rendering API calls. Credit cost: 0 credits per call (free of charge).
     /// </summary>
-    /// <remarks><c>GET / POST /v2/finder/leroymerlin-products</c></remarks>
+    /// <remarks><c>GET /v2/finder/leroymerlin-products</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
     /// <param name="options">Per-request options.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -1239,9 +3049,9 @@ public sealed partial class PiloterrClient
         CallAsync("finder_leroymerlin_products", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Leroy Merlin Stores Finder. Search Leroy Merlin stores by name, city or postal code to retrieve their store ID, slug, address and store locator URL.
+    /// Leroy Merlin Stores Finder. Search Leroy Merlin stores by name, city or postal code to retrieve their store ID, slug, address and store locator URL. Credit cost: 0 credits per call (free of charge).
     /// </summary>
-    /// <remarks><c>GET / POST /v2/finder/leroymerlin-stores</c></remarks>
+    /// <remarks><c>GET /v2/finder/leroymerlin-stores</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
     /// <param name="options">Per-request options.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -1249,9 +3059,9 @@ public sealed partial class PiloterrClient
         CallAsync("finder_leroymerlin_stores", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Industries Finder. Search LinkedIn industry taxonomy to retrieve industry IDs and hierarchies for use in LinkedIn API calls and data enrichment.
+    /// LinkedIn Industries Finder. Search LinkedIn industry taxonomy to retrieve industry IDs and hierarchies for use in LinkedIn API calls and data enrichment. Credit cost: 0 credits per call (free of charge).
     /// </summary>
-    /// <remarks><c>GET / POST /v2/finder/linkedin-industries</c></remarks>
+    /// <remarks><c>GET /v2/finder/linkedin-industries</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
     /// <param name="options">Per-request options.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -1259,9 +3069,9 @@ public sealed partial class PiloterrClient
         CallAsync("finder_linkedin_industries", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Mr.Bricolage Stores Finder. Search Mr.Bricolage stores by name, city or postal code to retrieve their store ID, slug, contact information and geolocation.
+    /// Mr.Bricolage Stores Finder. Search Mr.Bricolage stores by name, city or postal code to retrieve their store ID, slug, contact information and geolocation. Credit cost: 0 credits per call (free of charge).
     /// </summary>
-    /// <remarks><c>GET / POST /v2/finder/mrbricolage-stores</c></remarks>
+    /// <remarks><c>GET /v2/finder/mrbricolage-stores</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
     /// <param name="options">Per-request options.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -1269,7 +3079,27 @@ public sealed partial class PiloterrClient
         CallAsync("finder_mrbricolage_stores", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Fiverr Profile Info. Extract complete public profile data from any Fiverr seller, including gigs, ratings, reviews, skills, portfolio, and consultation pricing. Credit cost: 1 credit per call.
+    /// FINN Torget Ad. One FINN Torget classified. query is the full ad URL from a search result. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/finn/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FinnAdAsync(FinnAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("finn_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// FINN Torget Search. FINN Torget classifieds search. query is a keyword such as sykkel, or a results URL. page starts at 1. FINN Torget only, the marketplace of private ads at /recommerce/forsale. FINN Bil, jobs, and real estate are not searched. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/finn/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FinnSearchAsync(FinnSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("finn_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fiverr Profile Info. Extract complete public profile data from any Fiverr seller, including gigs, ratings, reviews, skills, portfolio, and consultation pricing. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/fiverr/profile/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1279,7 +3109,7 @@ public sealed partial class PiloterrClient
         CallAsync("fiverr_profile_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Fiverr Search. Search Fiverr gigs using a direct search URL and receive paginated listings with seller information, gig titles, images, and seller levels. Credit cost: 1 credit per call.
+    /// Fiverr Search. Search Fiverr gigs using a direct search URL and receive paginated listings with seller information, gig titles, images, and seller levels. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/fiverr/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1289,7 +3119,27 @@ public sealed partial class PiloterrClient
         CallAsync("fiverr_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Fnac Product. Read one Fnac product from its URL or product id. You get the price, brand, EAN, seller, and rating. Credit cost: 2 credits per call.
+    /// Flipkart Product. Read one Flipkart product page, including price, highlights, and reviews. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/flipkart/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FlipkartProductAsync(FlipkartProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("flipkart_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Flipkart Search. List Flipkart products from a keyword or a search URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/flipkart/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FlipkartSearchAsync(FlipkartSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("flipkart_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fnac Product. Read one Fnac product from its URL or product id. You get the price, brand, EAN, seller, and rating. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/fnac/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1299,7 +3149,7 @@ public sealed partial class PiloterrClient
         CallAsync("fnac_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Fnac Search. Search Fnac for a keyword or a SearchResult URL. Each card has the product id, name, price, seller, and stock. Credit cost: 2 credits per call.
+    /// Fnac Search. Search Fnac for a keyword or a SearchResult URL. Each card has the product id, name, price, seller, and stock. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/fnac/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1309,7 +3159,97 @@ public sealed partial class PiloterrClient
         CallAsync("fnac_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Fotocasa Property Ad. Get a full Fotocasa listing by URL: price, features, coordinates, energy certificate, images, and agency (browser rendering, 2 credits). Credit cost: 2 credits per call.
+    /// Folha de S.Paulo Article. Read one Folha de S.Paulo story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/folha/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FolhaArticleAsync(FolhaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("folha_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Folha de S.Paulo Search. List Folha de S.Paulo stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/folha/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FolhaSearchAsync(FolhaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("folha_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Forbes Article. Read one Forbes story: headline, byline, timestamps, and paragraphs. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/forbes/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ForbesArticleAsync(ForbesArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("forbes_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Forbes Search. List Forbes stories from the front page or a keyword. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/forbes/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ForbesSearchAsync(ForbesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("forbes_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Foreign Policy Article. Read one Foreign Policy story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/foreignpolicy/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ForeignpolicyArticleAsync(ForeignpolicyArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("foreignpolicy_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Foreign Policy Search. List Foreign Policy stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/foreignpolicy/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ForeignpolicySearchAsync(ForeignpolicySearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("foreignpolicy_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Forever 21 Product. Read a Forever 21 product by handle or URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/forever21/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> Forever21ProductAsync(Forever21ProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("forever21_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fortune Article. Read one Fortune story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/fortune/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FortuneArticleAsync(FortuneArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("fortune_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fortune Search. List Fortune stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/fortune/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FortuneSearchAsync(FortuneSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("fortune_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fotocasa Property Ad. Get a full Fotocasa listing by URL: price, features, coordinates, energy certificate, images, and agency (browser rendering, 200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/fotocasa/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1319,7 +3259,7 @@ public sealed partial class PiloterrClient
         CallAsync("fotocasa_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Fotocasa Property Search. Search Fotocasa listings by city or search URL. Returns prices, rooms, area, coordinates, and agency data via browser rendering (2 credits). Credit cost: 2 credits per call.
+    /// Fotocasa Property Search. Search Fotocasa listings by city or search URL. Returns prices, rooms, area, coordinates, and agency data via browser rendering (200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/fotocasa/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1329,7 +3269,67 @@ public sealed partial class PiloterrClient
         CallAsync("fotocasa_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Franchise Direct Franchise. Read one Franchise Direct profile: cash requirement, franchise fee, investment range, and training. Credit cost: 1 credit per call.
+    /// Fox News Article. Read one Fox News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/foxnews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FoxnewsArticleAsync(FoxnewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("foxnews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fox News Search. List Fox News stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/foxnews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FoxnewsSearchAsync(FoxnewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("foxnews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// France 24 Article. Read one France 24 story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/france24/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> France24ArticleAsync(France24ArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("france24_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// France 24 Search. List France 24 stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/france24/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> France24SearchAsync(France24SearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("france24_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// France Info Article. Read one France Info story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/franceinfo/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FranceinfoArticleAsync(FranceinfoArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("franceinfo_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// France Info Search. List France Info stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/franceinfo/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FranceinfoSearchAsync(FranceinfoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("franceinfo_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Franchise Direct Franchise. Read one Franchise Direct profile: cash requirement, franchise fee, investment range, and training. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/franchisedirect/franchise</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1339,7 +3339,7 @@ public sealed partial class PiloterrClient
         CallAsync("franchisedirect_franchise", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Franchise Direct Search. Search Franchise Direct listings by keyword or listing URL. Each card includes a USD cash figure and a numeric minimum. Credit cost: 1 credit per call.
+    /// Franchise Direct Search. Search Franchise Direct listings by keyword or listing URL. Each card includes a USD cash figure and a numeric minimum. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/franchisedirect/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1349,7 +3349,27 @@ public sealed partial class PiloterrClient
         CallAsync("franchisedirect_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Fressnapf Product. Read a Fressnapf Germany product sheet from its URL. Returns sku, GTIN, euro price, unit price, and pack variants. Credit cost: 1 credit per call.
+    /// FreightWaves Article. Read one FreightWaves story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/freightwaves/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FreightwavesArticleAsync(FreightwavesArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("freightwaves_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// FreightWaves Search. List FreightWaves stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/freightwaves/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FreightwavesSearchAsync(FreightwavesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("freightwaves_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Fressnapf Product. Read a Fressnapf Germany product sheet from its URL. Returns sku, GTIN, euro price, unit price, and pack variants. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/fressnapf/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1359,7 +3379,7 @@ public sealed partial class PiloterrClient
         CallAsync("fressnapf_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Fressnapf Search. Search Fressnapf Germany by keyword or category URL. Returns product cards with euro prices and pagination. Credit cost: 1 credit per call.
+    /// Fressnapf Search. Search Fressnapf Germany by keyword or category URL. Returns product cards with euro prices and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/fressnapf/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1369,7 +3389,27 @@ public sealed partial class PiloterrClient
         CallAsync("fressnapf_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Funda Property. Read one Funda listing from its URL. You get the asking price, living area, and the feature groups. Credit cost: 2 credits per call.
+    /// From Japan Auction. Retrieve one From Japan Yahoo auction, including the yen price, photos, and the translated title for the selected language. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/fromjapan/auction</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FromjapanAuctionAsync(FromjapanAuctionParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("fromjapan_auction", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// From Japan Search. Search From Japan across Yahoo auctions and Japanese shops, and return titles, yen prices, and the language of the storefront. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/fromjapan/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> FromjapanSearchAsync(FromjapanSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("fromjapan_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Funda Property. Read one Funda listing from its URL. You get the asking price, living area, and the feature groups. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/funda/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1379,7 +3419,7 @@ public sealed partial class PiloterrClient
         CallAsync("funda_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Funda Search. Search Funda by place. Set offering to koop for sale or huur for rent, then page the listings. Credit cost: 2 credits per call.
+    /// Funda Search. Search Funda by place. Set offering to koop for sale or huur for rent, then page the listings. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/funda/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1389,7 +3429,7 @@ public sealed partial class PiloterrClient
         CallAsync("funda_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// G2 Product Info. Read a G2 product reviews page: rating, pricing, categories, alternatives, screenshots, and the reviews shown on the page. Credit cost: 2 credits per call.
+    /// G2 Product Info. Read a G2 product reviews page: rating, pricing, categories, alternatives, screenshots, and the reviews shown on the page. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/g2/product/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1399,7 +3439,27 @@ public sealed partial class PiloterrClient
         CallAsync("g2_product_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// GitHub User Info. Retrieve public GitHub user profile data including bio, company, location, follower count, repositories, and associated email addresses. Credit cost: 1 credit per call.
+    /// Gamekult Article. Read one Gamekult story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/gamekult/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GamekultArticleAsync(GamekultArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("gamekult_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Gamekult Search. List Gamekult stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/gamekult/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GamekultSearchAsync(GamekultSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("gamekult_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// GitHub User Info. Retrieve public GitHub user profile data including bio, company, location, follower count, repositories, and associated email addresses. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/github/user/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1409,7 +3469,7 @@ public sealed partial class PiloterrClient
         CallAsync("github_user_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Glassdoor Company Info. Get one Glassdoor company profile by URL or employer id (2 credits). Credit cost: 2 credits per call.
+    /// Glassdoor Company Info. Get one Glassdoor company profile by URL or employer id (200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/glassdoor/company/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1419,7 +3479,7 @@ public sealed partial class PiloterrClient
         CallAsync("glassdoor_company_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Glassdoor Company Search. Search Glassdoor employers by keyword across country sites (2 credits). Credit cost: 2 credits per call.
+    /// Glassdoor Company Search. Search Glassdoor employers by keyword across country sites (200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/glassdoor/company/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1429,7 +3489,7 @@ public sealed partial class PiloterrClient
         CallAsync("glassdoor_company_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Glassdoor Job Info. Get one Glassdoor job listing by URL or jl id (2 credits). Credit cost: 2 credits per call.
+    /// Glassdoor Job Info. Get one Glassdoor job listing by URL or jl id. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/glassdoor/job/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1439,7 +3499,7 @@ public sealed partial class PiloterrClient
         CallAsync("glassdoor_job_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Glassdoor Job Search. Search Glassdoor jobs by keyword or SEO URL, with domain and filters (2 credits). Credit cost: 2 credits per call.
+    /// Glassdoor Job Search. Search Glassdoor jobs by keyword or SEO URL, with domain and filters (200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/glassdoor/job/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1449,7 +3509,87 @@ public sealed partial class PiloterrClient
         CallAsync("glassdoor_job_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Goodreads Book. Read one Goodreads book by the numeric id from search, such as 44767458 for Dune. Credit cost: 2 credits per call.
+    /// The Globe and Mail Article. Read one The Globe and Mail story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/globeandmail/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GlobeandmailArticleAsync(GlobeandmailArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("globeandmail_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Globe and Mail Search. List The Globe and Mail stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/globeandmail/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GlobeandmailSearchAsync(GlobeandmailSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("globeandmail_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// GlobeSt Article. Read one GlobeSt story: headline, byline, timestamps, and paragraphs. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/globest/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GlobestArticleAsync(GlobestArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("globest_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// GlobeSt Search. List GlobeSt stories from the front page or a keyword. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/globest/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GlobestSearchAsync(GlobestSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("globest_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// GOAT Prices. Read GOAT size prices for US, France, or the UK. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/goat/prices</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GoatPricesAsync(GoatPricesParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("goat_prices", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// GOAT Product. Read a GOAT product. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/goat/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GoatProductAsync(GoatProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("goat_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// GOAT Search. Search GOAT products. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/goat/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GoatSearchAsync(GoatSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("goat_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// GOAT Trends. List trending GOAT products. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/goat/trends</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GoatTrendsAsync(GoatTrendsParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("goat_trends", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Goodreads Book. Read one Goodreads book by the numeric id from search, such as 44767458 for Dune. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/goodreads/book</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1459,7 +3599,7 @@ public sealed partial class PiloterrClient
         CallAsync("goodreads_book", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Goodreads Search. Search Goodreads books by keyword. pagination.next is a Goodreads search URL for the following page. Credit cost: 2 credits per call.
+    /// Goodreads Search. Search Goodreads books by keyword. pagination.next is a Goodreads search URL for the following page. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/goodreads/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1469,7 +3609,7 @@ public sealed partial class PiloterrClient
         CallAsync("goodreads_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Images. Google Images Scraper API – bringing the power of visual search to your fingertips. Credit cost: 1 credit per call.
+    /// Google Images. Google Images Scraper API – bringing the power of visual search to your fingertips. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/google/images</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1479,7 +3619,7 @@ public sealed partial class PiloterrClient
         CallAsync("google_images", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Jobs. Extract job listings from Google Careers for enhanced recruitment and market analysis. Credit cost: 1 credit per call.
+    /// Google Jobs. Extract job listings from Google Careers for enhanced recruitment and market analysis. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/google/jobs</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1489,7 +3629,7 @@ public sealed partial class PiloterrClient
         CallAsync("google_jobs", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Maps. Extract comprehensive company data from Google Maps for enhanced business insights. Credit cost: 3 credits per call.
+    /// Google Maps. Extract comprehensive company data from Google Maps for enhanced business insights. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/google/maps</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1499,7 +3639,7 @@ public sealed partial class PiloterrClient
         CallAsync("google_maps", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google News. Extract real-time news articles from Google News with advanced filtering by topic, location, language, and pagination. Credit cost: 1 credit per call.
+    /// Google News. Extract real-time news articles from Google News with advanced filtering by topic, location, language, and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/google/news</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1509,7 +3649,7 @@ public sealed partial class PiloterrClient
         CallAsync("google_news", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Search. Scrape real-time Google search results with organic listings, knowledge graph, related searches, and advanced filters. Credit cost: 1 credit per call.
+    /// Google Search. Scrape real-time Google search results with organic listings, knowledge graph, related searches, and advanced filters. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/google/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1519,7 +3659,7 @@ public sealed partial class PiloterrClient
         CallAsync("google_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google AI Mode. Scrape real-time Google AI Mode answers: text_blocks, references, and shopping_results. Credit cost: 3 credits per call.
+    /// Google AI Mode. Scrape real-time Google AI Mode answers: text_blocks, references, and shopping_results. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/google/search/ai</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1529,7 +3669,7 @@ public sealed partial class PiloterrClient
         CallAsync("google_search_ai", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Search Autocomplete. Retrieve real-time Google Search autocomplete suggestions for any query, with support for language and country localization. Credit cost: 1 credit per call.
+    /// Google Search Autocomplete. Retrieve real-time Google Search autocomplete suggestions for any query, with support for language and country localization. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/google/search/autocomplete</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1539,7 +3679,7 @@ public sealed partial class PiloterrClient
         CallAsync("google_search_autocomplete", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Shopping. Search Google Shopping and retrieve structured product listings with prices, ratings, merchants, and product IDs. Credit cost: 1 credit per call.
+    /// Google Shopping. Search Google Shopping and retrieve structured product listings with prices, ratings, merchants, and product IDs. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/google/shopping</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1549,7 +3689,7 @@ public sealed partial class PiloterrClient
         CallAsync("google_shopping", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Videos. Scrape video results from Google Videos search including YouTube, Reddit, and other video platforms, with location and language support. Credit cost: 1 credit per call.
+    /// Google Videos. Scrape video results from Google Videos search including YouTube, Reddit, and other video platforms, with location and language support. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/google/videos</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1559,7 +3699,7 @@ public sealed partial class PiloterrClient
         CallAsync("google_videos", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Ads Transparency Ad. Get one Google Ads Transparency creative by URL: dates, impressions, platforms, regions, and the text read from the preview image (2 credits). Credit cost: 2 credits per call.
+    /// Google Ads Transparency Ad. Get one Google Ads Transparency creative by URL: dates, impressions, platforms, regions, and the text read from the preview image (200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/googleadstransparency/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1569,7 +3709,7 @@ public sealed partial class PiloterrClient
         CallAsync("googleadstransparency_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Google Ads Transparency Search. Search the Google Ads Transparency Center by domain, advertiser, region, format, platform, and date. Returns creative cards and pagination (2 credits). Credit cost: 2 credits per call.
+    /// Google Ads Transparency Search. Search the Google Ads Transparency Center by domain, advertiser, region, format, platform, and date. Returns creative cards and pagination (200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/googleadstransparency/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1579,7 +3719,7 @@ public sealed partial class PiloterrClient
         CallAsync("googleadstransparency_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Grainger Product. Get a Grainger US or Canada product page: SKU, brand, price, images, description and specs via browser rendering. Credit cost: 2 credits per call.
+    /// Grainger Product. Get a Grainger US or Canada product page: SKU, brand, price, images, description and specs via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/grainger/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1589,7 +3729,7 @@ public sealed partial class PiloterrClient
         CallAsync("grainger_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Grainger Search. Search Grainger US or Canada by keyword, category URL or SKU. Returns product listings, category branches and suggestions via browser rendering. Credit cost: 2 credits per call.
+    /// Grainger Search. Search Grainger US or Canada by keyword, category URL or SKU. Returns product listings, category branches and suggestions via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/grainger/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1599,7 +3739,7 @@ public sealed partial class PiloterrClient
         CallAsync("grainger_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Greenhouse Job. Fetch one Greenhouse job by board/id, such as discord/8806482002, or by a job-boards.greenhouse.io job URL. Credit cost: 1 credit per call.
+    /// Greenhouse Job. Fetch one Greenhouse job by board/id, such as discord/8806482002, or by a job-boards.greenhouse.io job URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/greenhouse/job</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1609,7 +3749,7 @@ public sealed partial class PiloterrClient
         CallAsync("greenhouse_job", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Greenhouse Search. List jobs on a Greenhouse board. query is the board token, such as discord. keyword filters title and location. Credit cost: 1 credit per call.
+    /// Greenhouse Search. List jobs on a Greenhouse board. query is the board token, such as discord. keyword filters title and location. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/greenhouse/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1619,7 +3759,47 @@ public sealed partial class PiloterrClient
         CallAsync("greenhouse_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// GSA eLibrary Contract. Read one GSA eLibrary contractor record from the contract URL returned by search. Credit cost: 1 credit per call.
+    /// Grist Article. Read one Grist story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/grist/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GristArticleAsync(GristArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("grist_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Grist Search. List Grist stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/grist/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GristSearchAsync(GristSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("grist_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Grocery Dive Article. Read one Grocery Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/grocerydive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GrocerydiveArticleAsync(GrocerydiveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("grocerydive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Grocery Dive Search. List Grocery Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/grocerydive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GrocerydiveSearchAsync(GrocerydiveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("grocerydive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// GSA eLibrary Contract. Read one GSA eLibrary contractor record from the contract URL returned by search. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/gsaelibrary/contract</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1629,7 +3809,7 @@ public sealed partial class PiloterrClient
         CallAsync("gsaelibrary_contract", parameters, options, cancellationToken);
 
     /// <summary>
-    /// GSA eLibrary Search. Search GSA eLibrary for schedule, SIN, and contract rows by keyword or by a full search URL. Credit cost: 1 credit per call.
+    /// GSA eLibrary Search. Search GSA eLibrary for schedule, SIN, and contract rows by keyword or by a full search URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/gsaelibrary/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1639,7 +3819,187 @@ public sealed partial class PiloterrClient
         CallAsync("gsaelibrary_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Homestra Ad. Retrieve detailed property listing data from Homestra, including price, size, location, features, photos, and nearby properties. Credit cost: 1 credit per call.
+    /// Guloggratis Ad. One Guloggratis classified. query is the full ad URL from a search result. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/guloggratis/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GuloggratisAdAsync(GuloggratisAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("guloggratis_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Guloggratis Search. Guloggratis classifieds search. query is a keyword such as cykel, or a results URL. page starts at 1. Guloggratis, the Danish classifieds board. A keyword opens /s/q-{keyword}/. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/guloggratis/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GuloggratisSearchAsync(GuloggratisSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("guloggratis_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Gumtree Ad. Read one Gumtree ad, including price, location, condition, and the published time. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/gumtree/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GumtreeAdAsync(GumtreeAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("gumtree_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Gumtree Search. List Gumtree classifieds for a keyword or a search URL, with price and location. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/gumtree/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> GumtreeSearchAsync(GumtreeSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("gumtree_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Haaretz Article. Read one Haaretz story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/haaretz/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HaaretzArticleAsync(HaaretzArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("haaretz_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Haaretz Search. List Haaretz stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/haaretz/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HaaretzSearchAsync(HaaretzSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("haaretz_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Hacker News Item. Fetch one Hacker News story or comment by numeric id or item URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hackernews/item</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HackernewsItemAsync(HackernewsItemParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hackernews_item", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Hacker News Search. Search Hacker News stories by keyword, or read the front page at news.ycombinator.com. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hackernews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HackernewsSearchAsync(HackernewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hackernews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Hacker News User. Fetch one Hacker News profile by username or profile URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hackernews/user</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HackernewsUserAsync(HackernewsUserParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hackernews_user", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Healthcare Dive Article. Read one Healthcare Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/healthcaredive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HealthcarediveArticleAsync(HealthcarediveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("healthcaredive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Healthcare Dive Search. List Healthcare Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/healthcaredive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HealthcarediveSearchAsync(HealthcarediveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("healthcaredive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Hermès Product. Read a Hermès product page. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hermes/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HermesProductAsync(HermesProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hermes_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Hindustan Times Article. Read one Hindustan Times story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hindustantimes/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HindustantimesArticleAsync(HindustantimesArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hindustantimes_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Hindustan Times Search. List Hindustan Times stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hindustantimes/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HindustantimesSearchAsync(HindustantimesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hindustantimes_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// H&amp;M Product. Read an H&amp;M product, including the selling price, colors, and sizes in stock. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hm/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HmProductAsync(HmProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hm_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// H&amp;M Search. Search H&amp;M by keyword and return product cards with the current selling price. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hm/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HmSearchAsync(HmSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hm_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Hollywood Reporter Article. Read one The Hollywood Reporter story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hollywoodreporter/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HollywoodreporterArticleAsync(HollywoodreporterArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hollywoodreporter_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Hollywood Reporter Search. List The Hollywood Reporter stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hollywoodreporter/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HollywoodreporterSearchAsync(HollywoodreporterSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hollywoodreporter_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Homestra Ad. Retrieve detailed property listing data from Homestra, including price, size, location, features, photos, and nearby properties. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/homestra/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1649,7 +4009,7 @@ public sealed partial class PiloterrClient
         CallAsync("homestra_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Homestra Search. Search Homestra property listings using a direct search URL with filters, returning structured results with prices, sizes, locations, and photos. Credit cost: 1 credit per call.
+    /// Homestra Search. Search Homestra property listings using a direct search URL with filters, returning structured results with prices, sizes, locations, and photos. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/homestra/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1659,7 +4019,67 @@ public sealed partial class PiloterrClient
         CallAsync("homestra_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Hugging Face Model. Read one public Hugging Face model by an id such as google-bert/bert-base-uncased. Credit cost: 1 credit per call.
+    /// HousingWire Article. Read one HousingWire story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/housingwire/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HousingwireArticleAsync(HousingwireArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("housingwire_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// HousingWire Search. List HousingWire stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/housingwire/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HousingwireSearchAsync(HousingwireSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("housingwire_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// HR Dive Article. Read one HR Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hrdive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HrdiveArticleAsync(HrdiveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hrdive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// HR Dive Search. List HR Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/hrdive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HrdiveSearchAsync(HrdiveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("hrdive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// HuffPost Article. Read one HuffPost story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/huffpost/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HuffpostArticleAsync(HuffpostArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("huffpost_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// HuffPost Search. List HuffPost stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/huffpost/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HuffpostSearchAsync(HuffpostSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("huffpost_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Hugging Face Model. Read one public Hugging Face model by an id such as google-bert/bert-base-uncased. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/huggingface/model</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1669,7 +4089,7 @@ public sealed partial class PiloterrClient
         CallAsync("huggingface_model", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Hugging Face Search. Search the public Hugging Face models API by keyword and follow pagination.next to the next cursor page. Credit cost: 1 credit per call.
+    /// Hugging Face Search. Search the public Hugging Face models API by keyword and follow pagination.next to the next cursor page. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/huggingface/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1679,7 +4099,27 @@ public sealed partial class PiloterrClient
         CallAsync("huggingface_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Idealista Property. Extract full property details from an Idealista listing URL, including price, specs, photos by room, features, energy rating, and advertiser data. Credit cost: 3 credits per call.
+    /// Huuto Ad. One Huuto ad. query is the full /kohteet/ URL from search. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/huuto/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HuutoAdAsync(HuutoAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("huuto_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Huuto Search. Auctions and buy-now ads on huuto.net. query is a keyword such as kirja, or a full search URL. page starts at 1. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/huuto/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> HuutoSearchAsync(HuutoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("huuto_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Idealista Property. Extract full property details from an Idealista listing URL, including price, specs, photos by room, features, energy rating, and advertiser data. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/idealista/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1689,7 +4129,7 @@ public sealed partial class PiloterrClient
         CallAsync("idealista_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Idealista Provinces. List the 50 Spanish provinces Idealista shows for homes for sale. Each row includes the sale search URL to pass as query to Idealista Search. Madrid is madrid-provincia. Credit cost: 3 credits per call.
+    /// Idealista Provinces. List the 50 Spanish provinces Idealista shows for homes for sale. Each row includes the sale search URL to pass as query to Idealista Search. Madrid is madrid-provincia. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/idealista/provinces</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1699,7 +4139,7 @@ public sealed partial class PiloterrClient
         CallAsync("idealista_provinces", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Idealista Search. Search Idealista listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Pass a province URL from /v2/idealista/provinces (results[].url) as query. Madrid is `https://www.idealista.com/venta-vivien… Credit cost: 3 credits per call.
+    /// Idealista Search. Search Idealista listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Pass a province URL from /v2/idealista/provinces (results[].url) as query. Madrid is `https://www.idealista.com/venta-vivien… Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/idealista/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1709,7 +4149,7 @@ public sealed partial class PiloterrClient
         CallAsync("idealista_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Idealo Product. Get an Idealo product from Spain, France, or Germany. URL or product id. Offers, shipping, specs, and images via WebUnlocker (3 credits). Credit cost: 3 credits per call.
+    /// Idealo Product. Get an Idealo product from Spain, France, or Germany. URL or product id. Offers, shipping, specs, and images via WebUnlocker (300 credits). Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/idealo/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1719,7 +4159,7 @@ public sealed partial class PiloterrClient
         CallAsync("idealo_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Idealo Search. Search Idealo Spain, France, and Germany. Keyword or search URL. Prices, shipping, ratings, and pagination via WebUnlocker (3 credits). Credit cost: 3 credits per call.
+    /// Idealo Search. Search Idealo Spain, France, and Germany. Keyword or search URL. Prices, shipping, ratings, and pagination via WebUnlocker (300 credits). Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/idealo/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1729,7 +4169,27 @@ public sealed partial class PiloterrClient
         CallAsync("idealo_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// IKEA Product. Extract full IKEA product details from a product URL, including price, gallery, variants, dimensions, and breadcrumb. Credit cost: 1 credit per call.
+    /// IGN Article. Read one IGN story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/ign/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> IgnArticleAsync(IgnArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("ign_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// IGN Search. List IGN stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/ign/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> IgnSearchAsync(IgnSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("ign_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// IKEA Product. Extract full IKEA product details from a product URL, including price, gallery, variants, dimensions, and breadcrumb. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ikea/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1739,7 +4199,7 @@ public sealed partial class PiloterrClient
         CallAsync("ikea_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// IKEA Search. Search IKEA products from a search URL and retrieve prices, ratings, dimensions, images, and pagination. Credit cost: 1 credit per call.
+    /// IKEA Search. Search IKEA products from a search URL and retrieve prices, ratings, dimensions, images, and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ikea/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1749,7 +4209,7 @@ public sealed partial class PiloterrClient
         CallAsync("ikea_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ImmobilienScout24 Property. Read one ImmobilienScout24 expose by URL or numeric id. You get cold rent or purchase price, address, and area. Credit cost: 2 credits per call.
+    /// ImmobilienScout24 Property. Read one ImmobilienScout24 expose by URL or numeric id. You get cold rent or purchase price, address, and area. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/immobilienscout24/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1759,7 +4219,7 @@ public sealed partial class PiloterrClient
         CallAsync("immobilienscout24_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ImmobilienScout24 Search. Search ImmobilienScout24 by region and property type. real_estate_type covers rent, buy, house, and land. Page with pagenumber. Credit cost: 2 credits per call.
+    /// ImmobilienScout24 Search. Search ImmobilienScout24 by region and property type. real_estate_type covers rent, buy, house, and land. Page with pagenumber. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/immobilienscout24/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1769,7 +4229,7 @@ public sealed partial class PiloterrClient
         CallAsync("immobilienscout24_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ImmoScout24 Switzerland Search. Search ImmoScout24.ch listings by city or search URL and retrieve the CHF price, rooms, living area, and address. Property pages are not available. Credit cost: 2 credits per call.
+    /// ImmoScout24 Switzerland Search. Search ImmoScout24.ch listings by city or search URL and retrieve the CHF price, rooms, living area, and address. Property pages are not available. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/immoscout24ch/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1779,7 +4239,7 @@ public sealed partial class PiloterrClient
         CallAsync("immoscout24ch_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Immowelt Property. Extract full property details from an Immowelt listing URL, including price, specs, photo gallery, energy certificate, location, and contact data. Credit cost: 1 credit per call.
+    /// Immowelt Property. Extract full property details from an Immowelt listing URL, including price, specs, photo gallery, energy certificate, location, and contact data. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/immowelt/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1789,7 +4249,7 @@ public sealed partial class PiloterrClient
         CallAsync("immowelt_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Immowelt Search. Search Immowelt listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Credit cost: 1 credit per call.
+    /// Immowelt Search. Search Immowelt listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/immowelt/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1799,7 +4259,7 @@ public sealed partial class PiloterrClient
         CallAsync("immowelt_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ImoveisWeb Property. Read one Imobiliária Aquários listing from its imoveisweb.com.br URL. price_display is rebuilt from the asking amount. Credit cost: 1 credit per call.
+    /// ImoveisWeb Property. Read one Imobiliária Aquários listing from its imoveisweb.com.br URL. price_display is rebuilt from the asking amount. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/imoveisweb/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1809,7 +4269,7 @@ public sealed partial class PiloterrClient
         CallAsync("imoveisweb_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ImoveisWeb Search. Search the Imobiliária Aquários catalog on imoveisweb.com.br. Pass a catalog name such as casas. price_display is rebuilt from the asking amount. Credit cost: 1 credit per call.
+    /// ImoveisWeb Search. Search the Imobiliária Aquários catalog on imoveisweb.com.br. Pass a catalog name such as casas. price_display is rebuilt from the asking amount. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/imoveisweb/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1819,7 +4279,7 @@ public sealed partial class PiloterrClient
         CallAsync("imoveisweb_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Indeed Company Info. Indeed Company Info API. Full employer profile by slug or URL. Browser rendering returns headcount, revenue, industry and FAQ or review blocks. Credit cost: 2 credits per call.
+    /// Indeed Company Info. Indeed Company Info API. Full employer profile by slug or URL. Browser rendering returns headcount, revenue, industry and FAQ or review blocks. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/indeed/company/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1829,7 +4289,7 @@ public sealed partial class PiloterrClient
         CallAsync("indeed_company_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Indeed Company Search. Indeed Company Search API. Search fr.indeed.com employer profiles by keyword or URL. Browser rendering returns ratings, industry and profile links. Credit cost: 2 credits per call.
+    /// Indeed Company Search. Indeed Company Search API. Search fr.indeed.com employer profiles by keyword or URL. Browser rendering returns ratings, industry and profile links. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/indeed/company/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1839,7 +4299,7 @@ public sealed partial class PiloterrClient
         CallAsync("indeed_company_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Indeed Job Info. Indeed Job Info API. Fetch a full job posting by viewjob URL, sponsored click URL or job key. Browser rendering returns description and structured salary. Credit cost: 2 credits per call.
+    /// Indeed Job Info. Indeed Job Info API. Fetch a full job posting by viewjob URL, sponsored click URL or job key. Browser rendering returns description and structured salary. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/indeed/job/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1849,7 +4309,7 @@ public sealed partial class PiloterrClient
         CallAsync("indeed_job_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Indeed Job Salary. Indeed Job Salary API. Career salary aggregates by job title slug or URL. Browser rendering returns median, percentiles and top paying cities. Credit cost: 2 credits per call.
+    /// Indeed Job Salary. Indeed Job Salary API. Career salary aggregates by job title slug or URL. Browser rendering returns median, percentiles and top paying cities. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/indeed/job/salary</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1859,7 +4319,7 @@ public sealed partial class PiloterrClient
         CallAsync("indeed_job_salary", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Indeed Job Search. Indeed Job Search API. Search fr.indeed.com job listings by keyword or URL. Browser rendering returns cards with salary snippets and pagination. Credit cost: 2 credits per call.
+    /// Indeed Job Search. Indeed Job Search API. Search fr.indeed.com job listings by keyword or URL. Browser rendering returns cards with salary snippets and pagination. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/indeed/job/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1869,7 +4329,47 @@ public sealed partial class PiloterrClient
         CallAsync("indeed_job_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Inet Product. Read one Inet.se product by article number or URL, including SEK price, specs, and warehouse stock. Credit cost: 1 credit per call.
+    /// The Independent Article. Read one The Independent story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/independent/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> IndependentArticleAsync(IndependentArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("independent_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Independent Search. List The Independent stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/independent/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> IndependentSearchAsync(IndependentSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("independent_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Indie Hackers Product. Fetch one Indie Hackers product, including tagline, website, revenue, founders, and milestones. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/indiehackers/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> IndiehackersProductAsync(IndiehackersProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("indiehackers_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Indie Hackers Search. Search Indie Hackers products by keyword or slug, or list the public product directory. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/indiehackers/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> IndiehackersSearchAsync(IndiehackersSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("indiehackers_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Inet Product. Read one Inet.se product by article number or URL, including SEK price, specs, and warehouse stock. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/inet/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1879,7 +4379,7 @@ public sealed partial class PiloterrClient
         CallAsync("inet_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Inet Search. Search Inet.se by keyword or category. Prices are inc-VAT SEK, with the next page URL when more results exist. Credit cost: 1 credit per call.
+    /// Inet Search. Search Inet.se by keyword or category. Prices are inc-VAT SEK, with the next page URL when more results exist. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/inet/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1889,7 +4389,87 @@ public sealed partial class PiloterrClient
         CallAsync("inet_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Instagram Post Info. Monitor competitors and market trends by scraping Instagram posts for valuable data. Credit cost: 1 credit per call.
+    /// Inkstick Article. Read one Inkstick story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/inkstick/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> InkstickArticleAsync(InkstickArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("inkstick_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Inkstick Search. List Inkstick stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/inkstick/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> InkstickSearchAsync(InkstickSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("inkstick_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Inman Article. Read one Inman story: headline, byline, timestamps, and paragraphs. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/inman/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> InmanArticleAsync(InmanArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("inman_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Inman Search. List Inman stories from the front page or a keyword. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/inman/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> InmanSearchAsync(InmanSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("inman_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Inmuebles24 Ad. Read one Inmuebles24 listing from its URL. Returns the price, the covered area, the address and the full listing text. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/inmuebles24/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> Inmuebles24AdAsync(Inmuebles24AdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("inmuebles24_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Inmuebles24 Search. Search Inmuebles24 listings by place or results URL. Returns price, location, area and pagination. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/inmuebles24/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> Inmuebles24SearchAsync(Inmuebles24SearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("inmuebles24_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Inside Climate News Article. Read one Inside Climate News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/insideclimatenews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> InsideclimatenewsArticleAsync(InsideclimatenewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("insideclimatenews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Inside Climate News Search. List Inside Climate News stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/insideclimatenews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> InsideclimatenewsSearchAsync(InsideclimatenewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("insideclimatenews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Instagram Post Info. Monitor competitors and market trends by scraping Instagram posts for valuable data. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/instagram/post/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1899,7 +4479,7 @@ public sealed partial class PiloterrClient
         CallAsync("instagram_post_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Instagram User Info. Gather user insights efficiently from Instagram for targeted marketing strategies. Credit cost: 1 credit per call.
+    /// Instagram User Info. Gather user insights efficiently from Instagram for targeted marketing strategies. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/instagram/user/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1909,7 +4489,7 @@ public sealed partial class PiloterrClient
         CallAsync("instagram_user_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Intermarché Product. Get an Intermarché product sheet for a store (shop_id). Try an EAN or product URL with shop_id=11301. 3 credits per call. Credit cost: 3 credits per call.
+    /// Intermarché Product. Read one Intermarché product for a chosen store. Pass an EAN or a product URL plus the shop id. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/intermarche/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1919,7 +4499,7 @@ public sealed partial class PiloterrClient
         CallAsync("intermarche_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Intermarché Search. Search Intermarché products for a store (shop_id). Try query=lait and shop_id=11301. 3 credits per call. Credit cost: 3 credits per call.
+    /// Intermarché Search. Search Intermarché groceries for one store. Pass a keyword and the shop id from the store finder, then page the aisle. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/intermarche/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1929,7 +4509,7 @@ public sealed partial class PiloterrClient
         CallAsync("intermarche_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Intersport Product. Read one Intersport product from its URL. You get price, brand, and the product details. Credit cost: 2 credits per call.
+    /// Intersport Product. Read one Intersport product from its URL. You get price, brand, and the product details. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/intersport/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1939,7 +4519,7 @@ public sealed partial class PiloterrClient
         CallAsync("intersport_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Intersport Search. Search Intersport by keyword and page the sports grid. Cards include title, price, and product link. Credit cost: 2 credits per call.
+    /// Intersport Search. Search Intersport by keyword and page the sports grid. Cards include title, price, and product link. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/intersport/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1949,7 +4529,7 @@ public sealed partial class PiloterrClient
         CallAsync("intersport_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// JamesEdition Property. Read one JamesEdition listing from its URL. Credit cost: 1 credit per call.
+    /// JamesEdition Property. Read one JamesEdition listing from its URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/jamesedition/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1959,7 +4539,7 @@ public sealed partial class PiloterrClient
         CallAsync("jamesedition_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// JamesEdition Search. Search JamesEdition luxury homes by keyword or by a results URL. Credit cost: 1 credit per call.
+    /// JamesEdition Search. Search JamesEdition luxury homes by keyword or by a results URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/jamesedition/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1969,7 +4549,47 @@ public sealed partial class PiloterrClient
         CallAsync("jamesedition_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Jobs. Poll the status, progress (0–100) and result of a job started with is_async=true. Polling is free. Poll until status is terminal: CompletedJob, Error, NotFound or BadRequest.
+    /// Jeune Afrique Article. Read one Jeune Afrique story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/jeuneafrique/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> JeuneafriqueArticleAsync(JeuneafriqueArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("jeuneafrique_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Jeune Afrique Search. List Jeune Afrique stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/jeuneafrique/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> JeuneafriqueSearchAsync(JeuneafriqueSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("jeuneafrique_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Jeuxvideo.com Article. Read one Jeuxvideo.com story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/jeuxvideo/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> JeuxvideoArticleAsync(JeuxvideoArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("jeuxvideo_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Jeuxvideo.com Search. List Jeuxvideo.com stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/jeuxvideo/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> JeuxvideoSearchAsync(JeuxvideoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("jeuxvideo_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Jobs. Poll the status, progress (0–100) and result of a job started with is_async=true. Credit cost: 0 credits per call (free of charge). Polling consumes no credits (the originating call is billed once, when the job completes, including a job ending in 404 unless the endpoint says a 404 is not billed). It does not count against your API key's request quotas and stays available once a quota is reached; it does count toward your rate limits.
     /// </summary>
     /// <remarks><c>GET /v1/jobs/{id}</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1979,7 +4599,67 @@ public sealed partial class PiloterrClient
         CallAsync("jobs", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Kick User Info. Retrieve complete public channel data from Kick including streamer profile, follower count, live status, and recent categories. Credit cost: 1 credit per call.
+    /// Jófogás Ad. Read one Jófogás ad, including its price, location, date, description, images, and seller. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/jofogas/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> JofogasAdAsync(JofogasAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("jofogas_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Jófogás Search. List Jófogás classifieds for a keyword or a search URL, with price, location, and the date the card publishes. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/jofogas/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> JofogasSearchAsync(JofogasSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("jofogas_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Joybuy Product. Extract one Joybuy product from its URL or SKU: price, currency, stock, images, GTIN, categories, specifications and delivery. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/joybuy/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> JoybuyProductAsync(JoybuyProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("joybuy_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Joybuy Search. Search Joybuy product cards from a keyword or a search URL. Returns the SKU, URL, price, currency, brand, stock, rating and pagination. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/joybuy/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> JoybuySearchAsync(JoybuySearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("joybuy_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// KFF Health News Article. Read one KFF Health News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/kffhealthnews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KffhealthnewsArticleAsync(KffhealthnewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("kffhealthnews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// KFF Health News Search. List KFF Health News stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/kffhealthnews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KffhealthnewsSearchAsync(KffhealthnewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("kffhealthnews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Kick User Info. Retrieve complete public channel data from Kick including streamer profile, follower count, live status, and recent categories. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/kick/user/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1989,7 +4669,7 @@ public sealed partial class PiloterrClient
         CallAsync("kick_user_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Kijiji Ad. Read one Kijiji ad from its id or URL. You get the asking price, the title, and the city. Credit cost: 1 credit per call.
+    /// Kijiji Ad. Read one Kijiji ad from its id or URL. You get the asking price, the title, and the city. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/kijiji/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -1999,7 +4679,7 @@ public sealed partial class PiloterrClient
         CallAsync("kijiji_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Kijiji Search. Search Kijiji with a results URL or a city and category. Language can be English or French. Page through classified ads. Credit cost: 1 credit per call.
+    /// Kijiji Search. Search Kijiji with a results URL or a city and category. Language can be English or French. Page through classified ads. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/kijiji/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2009,7 +4689,107 @@ public sealed partial class PiloterrClient
         CallAsync("kijiji_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Kroger Product. Read one Kroger product by UPC. The sheet uses the same default store as search. You get the shelf price and the previous price when Kroger shows one. Credit cost: 2 credits per call.
+    /// Kleinanzeigen Ad. Read one Kleinanzeigen ad, including its price, location, date, description, images, and seller. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/kleinanzeigen/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KleinanzeigenAdAsync(KleinanzeigenAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("kleinanzeigen_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Kleinanzeigen Search. List Kleinanzeigen classifieds for a keyword or a search URL, with price, location, and the date the card shows. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/kleinanzeigen/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KleinanzeigenSearchAsync(KleinanzeigenSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("kleinanzeigen_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Komplett Product. One product on komplett.no. query is the full product URL. Prices stay in NOK. iPhone 18 Pro 256GB burgundy is 15990 NOK, displayed 15 990,-, brand Apple, availability 20+ stk. på lager. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/komplett/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KomplettProductAsync(KomplettProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("komplett_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Komplett Search. Search komplett.no. query is a keyword such as iphone, or a full search URL. Prices stay in NOK. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/komplett/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KomplettSearchAsync(KomplettSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("komplett_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Korea Herald Article. Read one The Korea Herald story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/koreaherald/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KoreaheraldArticleAsync(KoreaheraldArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("koreaherald_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Korea Herald Search. List The Korea Herald stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/koreaherald/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KoreaheraldSearchAsync(KoreaheraldSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("koreaherald_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Kotaku Article. Read one Kotaku story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/kotaku/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KotakuArticleAsync(KotakuArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("kotaku_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Kotaku Search. List Kotaku stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/kotaku/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KotakuSearchAsync(KotakuSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("kotaku_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Krebs on Security Article. Read one Krebs on Security story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/krebs/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KrebsArticleAsync(KrebsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("krebs_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Krebs on Security Search. List Krebs on Security stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/krebs/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> KrebsSearchAsync(KrebsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("krebs_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Kroger Product. Read one Kroger product by UPC. The sheet uses the same default store as search. You get the shelf price and the previous price when Kroger shows one. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/kroger/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2019,7 +4799,7 @@ public sealed partial class PiloterrClient
         CallAsync("kroger_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Kroger Search. Search Kroger groceries by keyword and page the results. Prices come from the default pickup store returned in the response. A location id you pass is not applied. Credit cost: 2 credits per call.
+    /// Kroger Search. Search Kroger groceries by keyword and page the results. Prices come from the default pickup store returned in the response. A location id you pass is not applied. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/kroger/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2029,7 +4809,27 @@ public sealed partial class PiloterrClient
         CallAsync("kroger_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Lamudi Ad. Get a full Lamudi listing by URL: price, area, amenities, coordinates, images, and agent (browser rendering, 2 credits). Credit cost: 2 credits per call.
+    /// La Croix Article. Read one La Croix story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lacroix/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LacroixArticleAsync(LacroixArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lacroix_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// La Croix Search. List La Croix stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lacroix/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LacroixSearchAsync(LacroixSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lacroix_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Lamudi Ad. Get a full Lamudi listing by URL: price, area, amenities, coordinates, images, and agent (browser rendering, 200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/lamudi/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2039,7 +4839,7 @@ public sealed partial class PiloterrClient
         CallAsync("lamudi_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Lamudi Search. Search Lamudi Philippines and Indonesia listings. Pass a search URL in query, or use location and filters. Prices, area, rooms, tags, and pagination via browser rendering (2 credits). Credit cost: 2 credits per call.
+    /// Lamudi Search. Search Lamudi Philippines and Indonesia listings. Pass a search URL in query, or use location and filters. Prices, area, rooms, coordinates, tags, and pagination via browser rendering (200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/lamudi/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2049,7 +4849,47 @@ public sealed partial class PiloterrClient
         CallAsync("lamudi_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Leboncoin Ad. Extract full details from a Leboncoin ad including price, location, attributes, seller info, and images. Returns structured JSON by default, or raw HTML on demand. Credit cost: 1 credit per call.
+    /// Los Angeles Times Article. Read one Los Angeles Times story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/latimes/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LatimesArticleAsync(LatimesArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("latimes_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Los Angeles Times Search. List Los Angeles Times stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/latimes/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LatimesSearchAsync(LatimesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("latimes_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Launching Next Search. List Launching Next startups from a topic keyword or a listing page URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/launchingnext/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LaunchingnextSearchAsync(LaunchingnextSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("launchingnext_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Launching Next Startup. Fetch one Launching Next startup, including tagline, website, publish date, and screenshots. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/launchingnext/startup</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LaunchingnextStartupAsync(LaunchingnextStartupParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("launchingnext_startup", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Leboncoin Ad. Extract full details from a Leboncoin ad including price, location, attributes, seller info, and images. Returns structured JSON by default, or raw HTML on demand. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/leboncoin/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2059,7 +4899,7 @@ public sealed partial class PiloterrClient
         CallAsync("leboncoin_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Leboncoin Search. Scrape Leboncoin search results or category pages by URL, returning paginated listings with price, location, and attributes. Returns structured JSON. return_page_source is deprecated and returns 400. Credit cost: 1 credit per call.
+    /// Leboncoin Search. Scrape Leboncoin search results or category pages by URL, returning paginated listings with price, location, and attributes. Returns structured JSON. return_page_source is deprecated and returns 400. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/leboncoin/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2069,7 +4909,7 @@ public sealed partial class PiloterrClient
         CallAsync("leboncoin_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Leboncoin Search API. Search Leboncoin listings via structured POST API with advanced filters for category, location, price range, seller type, and sorting. Credit cost: 1 credit per call.
+    /// Leboncoin Search API. Search Leboncoin listings via structured POST API with advanced filters for category, location, price range, seller type, and sorting. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>POST /v2/leboncoin/search_api</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2079,7 +4919,67 @@ public sealed partial class PiloterrClient
         CallAsync("leboncoin_search_api", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Lenovo Product. Extract a Lenovo product page by URL: id, name, price, currency, availability, images, and description (browser rendering, 2 credits). Credit cost: 2 credits per call.
+    /// Le Figaro Article. Read one Le Figaro story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lefigaro/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LefigaroArticleAsync(LefigaroArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lefigaro_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Le Figaro Search. List Le Figaro stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lefigaro/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LefigaroSearchAsync(LefigaroSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lefigaro_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// LEGO Product. Read a LEGO set on www.lego.com, including the selling price and whether it can be added to the cart. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lego/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LegoProductAsync(LegoProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lego_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// LEGO Search. Search a LEGO shop on www.lego.com and return set cards with the selling price. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lego/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LegoSearchAsync(LegoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lego_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Le Monde Article. Read one Le Monde story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lemonde/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LemondeArticleAsync(LemondeArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lemonde_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Le Monde Search. List Le Monde stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lemonde/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LemondeSearchAsync(LemondeSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lemonde_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Lenovo Product. Extract a Lenovo product page by URL: id, name, price, currency, availability, images, and description (browser rendering, 200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/lenovo/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2089,7 +4989,7 @@ public sealed partial class PiloterrClient
         CallAsync("lenovo_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Lenovo Search. Search Lenovo products by keyword or listing URL. Returns product id, price, currency, series, and availability via browser rendering (2 credits). Credit cost: 2 credits per call.
+    /// Lenovo Search. Search Lenovo products by keyword or listing URL. Returns product id, price, currency, series, and availability via browser rendering (200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/lenovo/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2099,7 +4999,47 @@ public sealed partial class PiloterrClient
         CallAsync("lenovo_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Leroy Merlin Product. Live Leroy Merlin product detail for France and Romania from a URL or identifier: offers, currency, images, features and store context. Credit cost: 3 credits per call.
+    /// Le Parisien Article. Read one Le Parisien story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/leparisien/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LeparisienArticleAsync(LeparisienArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("leparisien_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Le Parisien Search. List Le Parisien stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/leparisien/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LeparisienSearchAsync(LeparisienSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("leparisien_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// L'Équipe Article. Read one L'Équipe story: headline, byline, timestamps, and paragraphs. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lequipe/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LequipeArticleAsync(LequipeArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lequipe_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// L'Équipe Search. List L'Équipe stories from the front page, a section URL, or a keyword. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lequipe/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LequipeSearchAsync(LequipeSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lequipe_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Leroy Merlin Product. Live Leroy Merlin product detail for France and Romania from a URL or identifier: offers, currency, images, features and store context. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/leroymerlin/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2109,7 +5049,7 @@ public sealed partial class PiloterrClient
         CallAsync("leroymerlin_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Leroy Merlin Search. Live Leroy Merlin search across France and Romania: title, URL, price, currency, brand, seller, rating and pagination. Credit cost: 3 credits per call.
+    /// Leroy Merlin Search. Live Leroy Merlin search across France and Romania: title, URL, price, currency, brand, seller, rating and pagination. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/leroymerlin/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2119,7 +5059,47 @@ public sealed partial class PiloterrClient
         CallAsync("leroymerlin_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Lidl Product. Lidl Product API: fetch full product page data from a Lidl URL or ERP id. Returns pricing, images, description, availability and category via Nuxt SSR parsing. Credit cost: 1 credit per call.
+    /// Les Echos Article. Read one Les Echos story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lesechos/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LesechosArticleAsync(LesechosArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lesechos_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Les Echos Search. List Les Echos stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lesechos/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LesechosSearchAsync(LesechosSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lesechos_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// L'Express Article. Read one L'Express story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lexpress/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LexpressArticleAsync(LexpressArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lexpress_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// L'Express Search. List L'Express stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lexpress/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LexpressSearchAsync(LexpressSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lexpress_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Lidl Product. Lidl Product API: fetch full product page data from a Lidl URL or ERP id. Returns pricing, images, description, availability and category via Nuxt SSR parsing. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/lidl/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2129,7 +5109,7 @@ public sealed partial class PiloterrClient
         CallAsync("lidl_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Lidl Search. Lidl Search API: search product listings by keyword or URL across Lidl online shops in 27 countries. Parses Nuxt SSR payload from HTML; returns prices, ratings, brand and pagination. Credit cost: 1 credit per call.
+    /// Lidl Search. Lidl Search API: search product listings by keyword or URL across Lidl online shops in 27 countries. Parses Nuxt SSR payload from HTML; returns prices, ratings, brand and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/lidl/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2139,7 +5119,7 @@ public sealed partial class PiloterrClient
         CallAsync("lidl_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Company Info. LinkedIn Company Info API. Fetch firmographics by LinkedIn slug, URL, company ID, or reverse domain lookup (guideflow.com). Industry, headcount, HQ, posts, and more. Credit cost: 1 credit per call.
+    /// LinkedIn Company Info. LinkedIn Company Info API. Fetch firmographics by LinkedIn slug, URL, company ID, or reverse domain lookup (guideflow.com). Industry, headcount, HQ, posts, and more. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/linkedin/company/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2149,7 +5129,7 @@ public sealed partial class PiloterrClient
         CallAsync("linkedin_company_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Job Count. Obtain real-time job counts on LinkedIn by industry, region, and role for strategic planning. Credit cost: 1 credit per call.
+    /// LinkedIn Job Count. Obtain real-time job counts on LinkedIn by industry, region, and role for strategic planning. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/linkedin/job/count</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2159,7 +5139,7 @@ public sealed partial class PiloterrClient
         CallAsync("linkedin_job_count", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Job Info. Dive into LinkedIn job data and trends for in-depth labor market insights. Credit cost: 1 credit per call.
+    /// LinkedIn Job Info. Dive into LinkedIn job data and trends for in-depth labor market insights. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/linkedin/job/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2169,7 +5149,7 @@ public sealed partial class PiloterrClient
         CallAsync("linkedin_job_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Job Search. Experience advanced job data extraction from LinkedIn, enhancing your recruitment strategy. Credit cost: 1 credit per call.
+    /// LinkedIn Job Search. Experience advanced job data extraction from LinkedIn, enhancing your recruitment strategy. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/linkedin/job/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2179,7 +5159,7 @@ public sealed partial class PiloterrClient
         CallAsync("linkedin_job_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Job Suggest. Get personalized job suggestions based on keywords or locations to streamline your job search. Credit cost: 1 credit per call.
+    /// LinkedIn Job Suggest. Get personalized job suggestions based on keywords or locations to streamline your job search. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/linkedin/job/suggest</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2189,7 +5169,7 @@ public sealed partial class PiloterrClient
         CallAsync("linkedin_job_suggest", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Post Info. Simplify LinkedIn post retrieval with our efficient API for enhanced content analysis. Credit cost: 1 credit per call.
+    /// LinkedIn Post Info. Simplify LinkedIn post retrieval with our efficient API for enhanced content analysis. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/linkedin/post/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2199,7 +5179,7 @@ public sealed partial class PiloterrClient
         CallAsync("linkedin_post_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Product Info. Gain competitive insights with detailed LinkedIn product information for strategic advantage. Credit cost: 1 credit per call.
+    /// LinkedIn Product Info. Gain competitive insights with detailed LinkedIn product information for strategic advantage. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/linkedin/product/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2209,7 +5189,7 @@ public sealed partial class PiloterrClient
         CallAsync("linkedin_product_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Profile Info. Streamline recruitment and business development by extracting valuable LinkedIn profile insights. Credit cost: 1 credit per call.
+    /// LinkedIn Profile Info. Streamline recruitment and business development by extracting valuable LinkedIn profile insights. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/linkedin/profile/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2219,7 +5199,7 @@ public sealed partial class PiloterrClient
         CallAsync("linkedin_profile_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Ad Library Ad. Get one LinkedIn Ad Library creative by URL or id: copy, CTA, payer, impressions, and targeting (2 credits). Credit cost: 2 credits per call.
+    /// LinkedIn Ad Library Ad. Get one LinkedIn Ad Library creative by URL or id: copy, CTA, payer, impressions, and targeting (200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/linkedinadlibrary/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2229,7 +5209,7 @@ public sealed partial class PiloterrClient
         CallAsync("linkedinadlibrary_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LinkedIn Ad Library Search. Search the LinkedIn Ad Library by advertiser, keyword, country, and date. Returns ad cards and pagination (2 credits). Credit cost: 2 credits per call.
+    /// LinkedIn Ad Library Search. Search the LinkedIn Ad Library by advertiser, keyword, country, and date. Returns ad cards and pagination (200 credits). Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/linkedinadlibrary/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2239,7 +5219,27 @@ public sealed partial class PiloterrClient
         CallAsync("linkedinadlibrary_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LoopNet Property. Read one LoopNet commercial listing from its URL. Credit cost: 1 credit per call.
+    /// L'Obs Article. Read one L'Obs story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lobs/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LobsArticleAsync(LobsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lobs_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// L'Obs Search. List L'Obs stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/lobs/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> LobsSearchAsync(LobsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("lobs_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// LoopNet Property. Read one LoopNet commercial listing from its URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/loopnet/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2249,7 +5249,7 @@ public sealed partial class PiloterrClient
         CallAsync("loopnet_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// LoopNet Search. Search LoopNet commercial listings by city or by a results URL. Credit cost: 1 credit per call.
+    /// LoopNet Search. Search LoopNet commercial listings by city or by a results URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/loopnet/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2259,7 +5259,27 @@ public sealed partial class PiloterrClient
         CallAsync("loopnet_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Maersk Tracking. Track a Maersk container or BOL: origin, destination, current milestone and full transport-plan events via browser rendering. Credit cost: 2 credits per call.
+    /// Macy's Product. Read a Macy's product from its URL or numeric id. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/macys/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MacysProductAsync(MacysProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("macys_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Macy's Search. Search Macy's by keyword or a macys.com URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/macys/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MacysSearchAsync(MacysSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("macys_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Maersk Tracking. Track a Maersk container or BOL: origin, destination, current milestone and full transport-plan events via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/maersk/tracking</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2269,7 +5289,27 @@ public sealed partial class PiloterrClient
         CallAsync("maersk_tracking", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ManoMano Product. Read a ManoMano product URL. The body is the product page: brand and seller are objects, and the current price is price.primary_price.amount_with_vat. Credit cost: 2 credits per call.
+    /// Mango Product. Fetch a Mango product by URL, including the selling price and sizes in stock. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/mango/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MangoProductAsync(MangoProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("mango_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Mango Search. Search Mango by keyword and return product cards with the current selling price. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/mango/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MangoSearchAsync(MangoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("mango_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// ManoMano Product. Read a ManoMano product URL. The body is the product page: brand and seller are objects, and the current price is price.primary_price.amount_with_vat. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/manomano/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2279,7 +5319,7 @@ public sealed partial class PiloterrClient
         CallAsync("manomano_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ManoMano Product Offer. List the other sellers for a ManoMano product id. Each offer adds price and price_display on top of the site offer. Credit cost: 1 credit per call.
+    /// ManoMano Product Offer. List the other sellers for a ManoMano product id. Each offer adds price and price_display on top of the site offer. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/manomano/product/offer</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2289,7 +5329,7 @@ public sealed partial class PiloterrClient
         CallAsync("manomano_product_offer", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ManoMano Search. Read a ManoMano category URL or keyword. Each card keeps the site fields and adds prices.main, brand_name, and image_fullpath. pagination.next is a boolean. Credit cost: 2 credits per call.
+    /// ManoMano Search. Read a ManoMano category URL or keyword. Each card keeps the site fields and adds prices.main, brand_name, and image_fullpath. pagination.next is a boolean. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/manomano/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2299,7 +5339,67 @@ public sealed partial class PiloterrClient
         CallAsync("manomano_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Mascus Ad. Get full details for a Mascus used equipment listing: specs, price, seller and description. Credit cost: 1 credit per call.
+    /// Marianne Article. Read one Marianne story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/marianne/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MarianneArticleAsync(MarianneArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("marianne_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Marianne Search. List Marianne stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/marianne/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MarianneSearchAsync(MarianneSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("marianne_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Marketing Dive Article. Read one Marketing Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/marketingdive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MarketingdiveArticleAsync(MarketingdiveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("marketingdive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Marketing Dive Search. List Marketing Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/marketingdive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MarketingdiveSearchAsync(MarketingdiveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("marketingdive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Marktplaats Ad. Fetch one Marktplaats ad as a flat object, with price, location, and the posted date when the page publishes it. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/marktplaats/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MarktplaatsAdAsync(MarktplaatsAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("marktplaats_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Marktplaats Search. List Marktplaats classifieds for a keyword or a search URL, with price, location, and the calendar date when the card prints one. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/marktplaats/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MarktplaatsSearchAsync(MarktplaatsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("marktplaats_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Mascus Ad. Get full details for a Mascus used equipment listing: specs, price, seller and description. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/mascus/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2309,7 +5409,7 @@ public sealed partial class PiloterrClient
         CallAsync("mascus_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Mascus Search. Search used equipment listings on Mascus from a category URL, with pagination that keeps country and category filters. Credit cost: 1 credit per call.
+    /// Mascus Search. Search used equipment listings on Mascus from a category URL, with pagination that keeps country and category filters. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/mascus/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2319,7 +5419,7 @@ public sealed partial class PiloterrClient
         CallAsync("mascus_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// MediaMarkt Product. Read one MediaMarkt product by id or product URL, in the region you choose. You get price, currency, EAN, and availability. Credit cost: 2 credits per call.
+    /// MediaMarkt Product. Read one MediaMarkt product by id or product URL, in the region you choose. You get price, currency, EAN, and availability. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/mediamarkt/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2329,7 +5429,7 @@ public sealed partial class PiloterrClient
         CallAsync("mediamarkt_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// MediaMarkt Search. Search a MediaMarkt shop by keyword. Set region for Switzerland, Germany, Austria, and the other MediaMarktSaturn countries, then page the results. Credit cost: 2 credits per call.
+    /// MediaMarkt Search. Search a MediaMarkt shop by keyword. Set region for Switzerland, Germany, Austria, and the other MediaMarktSaturn countries, then page the results. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/mediamarkt/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2339,7 +5439,67 @@ public sealed partial class PiloterrClient
         CallAsync("mediamarkt_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Micromania Product. Read one Micromania product from its URL or product id. You get the price, brand, EAN, platform, and stock. Credit cost: 2 credits per call.
+    /// Mekonomen Product. One car part from mekonomen.se. query is the full product URL. Prices stay in Swedish kronor. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/mekonomen/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MekonomenProductAsync(MekonomenProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("mekonomen_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Mekonomen Search. Car parts and accessories on mekonomen.se. query is a parts keyword such as oljefilter, or a full results URL. page starts at 1. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/mekonomen/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MekonomenSearchAsync(MekonomenSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("mekonomen_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Mercari Item. Retrieve one Mercari listing, including title, price, currency, photos, and the storefront region. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/mercari/item</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MercariItemAsync(MercariItemParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("mercari_item", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Mercari Search. Search Mercari listings and return titles, prices, photos, and the next page token. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/mercari/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MercariSearchAsync(MercariSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("mercari_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Microlaunch Product. Fetch one Microlaunch launch by URL or slug. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/microlaunch/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MicrolaunchProductAsync(MicrolaunchProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("microlaunch_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Microlaunch Search. Search Microlaunch launches by keyword or by a tag or listing URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/microlaunch/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MicrolaunchSearchAsync(MicrolaunchSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("microlaunch_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Micromania Product. Read one Micromania product from its URL or product id. You get the price, brand, EAN, platform, and stock. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/micromania/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2349,7 +5509,7 @@ public sealed partial class PiloterrClient
         CallAsync("micromania_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Micromania Search. Search Micromania for a keyword or a Search-Show URL. Each card has the product id, name, brand, EAN, price, and stock. Credit cost: 2 credits per call.
+    /// Micromania Search. Search Micromania for a keyword or a Search-Show URL. Each card has the product id, name, brand, EAN, price, and stock. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/micromania/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2359,7 +5519,17 @@ public sealed partial class PiloterrClient
         CallAsync("micromania_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Mobile Ad. Mobile Ad API. Fetch full car listing data from a mobile.de ad URL or numeric id. Returns pricing, specs, images and features via webunlocker. Credit cost: 3 credits per call.
+    /// Milanuncios Search. List Milanuncios classifieds for a keyword or a search URL, with price, location, and the published date. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/milanuncios/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MilanunciosSearchAsync(MilanunciosSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("milanuncios_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Mobile Ad. Mobile Ad API. Fetch full car listing data from a mobile.de ad URL or numeric id. Returns pricing, specs, images and features via webunlocker. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/mobile/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2369,7 +5539,7 @@ public sealed partial class PiloterrClient
         CallAsync("mobile_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Mobile Search. Mobile Search API. Same mobile.de inventory for every locale. locale sets the language label and ad links, not which cars are returned. (3 credits) Credit cost: 3 credits per call.
+    /// Mobile Search. Mobile Search API. Same mobile.de inventory for every locale. locale sets the language label and ad links, not which cars are returned. (300 credits) Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/mobile/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2379,7 +5549,27 @@ public sealed partial class PiloterrClient
         CallAsync("mobile_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Morele Product. Read one morele.net product page. Flat JSON with PLN price, EAN, specs, and availability. Credit cost: 1 credit per call.
+    /// Mongabay Article. Read one Mongabay story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/mongabay/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MongabayArticleAsync(MongabayArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("mongabay_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Mongabay Search. List Mongabay stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/mongabay/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MongabaySearchAsync(MongabaySearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("mongabay_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Morele Product. Read one morele.net product page. Flat JSON with PLN price, EAN, specs, and availability. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/morele/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2389,7 +5579,7 @@ public sealed partial class PiloterrClient
         CallAsync("morele_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Morele Search. Search morele.net by keyword or search URL. Returns product cards with PLN prices and pagination. Credit cost: 1 credit per call.
+    /// Morele Search. Search morele.net by keyword or search URL. Returns product cards with PLN prices and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/morele/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2399,7 +5589,47 @@ public sealed partial class PiloterrClient
         CallAsync("morele_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Mr.Bricolage Suggest. Live Mr.Bricolage product suggestions for a search keyword or EAN, including title, URL, image, price and currency. Credit cost: 3 credits per call.
+    /// Mother Jones Article. Read one Mother Jones story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/motherjones/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MotherjonesArticleAsync(MotherjonesArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("motherjones_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Mother Jones Search. List Mother Jones stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/motherjones/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MotherjonesSearchAsync(MotherjonesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("motherjones_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Motor1 Article. Read one Motor1 story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/motor1/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> Motor1ArticleAsync(Motor1ArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("motor1_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Motor1 Search. List Motor1 stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/motor1/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> Motor1SearchAsync(Motor1SearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("motor1_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Mr.Bricolage Suggest. Live Mr.Bricolage product suggestions for a search keyword or EAN, including title, URL, image, price and currency. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/mrbricolage/suggest</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2409,7 +5639,77 @@ public sealed partial class PiloterrClient
         CallAsync("mrbricolage_suggest", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Newegg Product. Read a Newegg product from an item number, catalog id, or URL. Returns price, specs, images, and seller. Credit cost: 2 credits per call.
+    /// MSC Search. Search MSC sailings on the country sites. locale selects the market. An empty query opens that market's search. A full URL must stay on the same host and on /search. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/msc/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MscSearchAsync(MscSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("msc_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Myntra Product. Read one Myntra product, including selling price, MRP, and the printed discount label. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/myntra/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MyntraProductAsync(MyntraProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("myntra_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Myntra Search. List Myntra products for a keyword or a search URL, with price and the printed discount label. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/myntra/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> MyntraSearchAsync(MyntraSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("myntra_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// National Mortgage News Article. Read one National Mortgage News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/nationalmortgagenews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NationalmortgagenewsArticleAsync(NationalmortgagenewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("nationalmortgagenews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// National Mortgage News Search. List National Mortgage News stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/nationalmortgagenews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NationalmortgagenewsSearchAsync(NationalmortgagenewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("nationalmortgagenews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// NBC News Article. Read one NBC News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/nbcnews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NbcnewsArticleAsync(NbcnewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("nbcnews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// NBC News Search. List NBC News stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/nbcnews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NbcnewsSearchAsync(NbcnewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("nbcnews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Newegg Product. Read a Newegg product from an item number, catalog id, or URL. Returns price, specs, images, and seller. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/newegg/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2419,7 +5719,7 @@ public sealed partial class PiloterrClient
         CallAsync("newegg_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Newegg Search. Search Newegg by keyword or search URL. Returns item numbers, dollar prices, stock, and pagination. Credit cost: 2 credits per call.
+    /// Newegg Search. Search Newegg by keyword or search URL. Returns item numbers, dollar prices, stock, and pagination. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/newegg/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2429,7 +5729,57 @@ public sealed partial class PiloterrClient
         CallAsync("newegg_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// North Data Company. North Data company profile: register, address, financials and history (1 credit). Credit cost: 1 credit per call.
+    /// News24 Article. Read one News24 story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/news24/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> News24ArticleAsync(News24ArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("news24_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// News24 Search. List News24 stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/news24/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> News24SearchAsync(News24SearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("news24_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Newsweek Article. Read one Newsweek story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/newsweek/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NewsweekArticleAsync(NewsweekArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("newsweek_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Newsweek Search. List Newsweek stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/newsweek/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NewsweekSearchAsync(NewsweekSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("newsweek_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Nike Product. Read a Nike product page. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/nike/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NikeProductAsync(NikeProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("nike_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// North Data Company. North Data company profile: register, address, financials and history (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/northdata/company</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2439,7 +5789,7 @@ public sealed partial class PiloterrClient
         CallAsync("northdata_company", parameters, options, cancellationToken);
 
     /// <summary>
-    /// North Data Search. Search North Data companies and people by name. Returns suggestion cards and pagination (1 credit). Credit cost: 1 credit per call.
+    /// North Data Search. Search North Data companies and people by name. Returns suggestion cards and pagination (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/northdata/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2449,7 +5799,47 @@ public sealed partial class PiloterrClient
         CallAsync("northdata_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// NPI Provider. Fetch one NPPES provider or organization by 10-digit NPI or provider-view URL, including addresses and taxonomies. Credit cost: 1 credit per call.
+    /// NOS Article. Read one NOS story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/nos/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NosArticleAsync(NosArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("nos_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// NOS Search. List NOS stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/nos/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NosSearchAsync(NosSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("nos_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Novethic Article. Read one Novethic story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/novethic/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NovethicArticleAsync(NovethicArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("novethic_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Novethic Search. List Novethic stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/novethic/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NovethicSearchAsync(NovethicSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("novethic_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// NPI Provider. Fetch one NPPES provider or organization by 10-digit NPI or provider-view URL, including addresses and taxonomies. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/npi/provider</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2459,7 +5849,7 @@ public sealed partial class PiloterrClient
         CallAsync("npi_provider", parameters, options, cancellationToken);
 
     /// <summary>
-    /// NPI Search. Search the NPPES NPI registry by person name, organization, or 10-digit NPI. With NPI-2, a text query is the organization name. total_results is null, and next is set only when the page is full. Credit cost: 1 credit per call.
+    /// NPI Search. Search the NPPES NPI registry by person name, organization, or 10-digit NPI. With NPI-2, a text query is the organization name. total_results is null, and next is set only when the page is full. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/npi/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2469,7 +5859,47 @@ public sealed partial class PiloterrClient
         CallAsync("npi_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Oceanio Search. Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people. Credit cost: 1 credit per call.
+    /// NPR Article. Read one NPR story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/npr/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NprArticleAsync(NprArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("npr_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// NPR Search. List NPR stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/npr/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NprSearchAsync(NprSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("npr_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// New York Post Article. Read one New York Post story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/nypost/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NypostArticleAsync(NypostArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("nypost_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// New York Post Search. List New York Post stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/nypost/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> NypostSearchAsync(NypostSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("nypost_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Oceanio Search. Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/oceanio/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2479,7 +5909,17 @@ public sealed partial class PiloterrClient
         CallAsync("oceanio_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// OLX Ad. Read one OLX ad from its id or URL. You get the asking price, the city, and the seller name. Credit cost: 1 credit per call.
+    /// OfferUp Search. List OfferUp classifieds for a keyword or a search URL, with price and location. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/offerup/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> OfferupSearchAsync(OfferupSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("offerup_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// OLX Ad. Read one OLX ad from its URL, including OLX Brazil. You get the price, the location, the seller, the attributes, and the Entrega Fácil and online payment flags. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/olx/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2489,17 +5929,7 @@ public sealed partial class PiloterrClient
         CallAsync("olx_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// OLX Product. Read one OLX ad from its id or URL. You get the asking price, the city, and the seller name. Credit cost: 1 credit per call.
-    /// </summary>
-    /// <remarks><c>GET / POST /v2/olx/product</c></remarks>
-    /// <param name="parameters">Endpoint parameters.</param>
-    /// <param name="options">Per-request options.</param>
-    /// <param name="cancellationToken">Cancels the request.</param>
-    public Task<ApiResponse> OlxProductAsync(OlxProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
-        CallAsync("olx_product", parameters, options, cancellationToken);
-
-    /// <summary>
-    /// OLX Search. Search OLX Brazil classifieds by keyword and get title, price, location, seller type, and condition as structured JSON in real time. Credit cost: 1 credit per call.
+    /// OLX Search. Search OLX by keyword in Brazil or seven other countries. Set region=br for OLX Brazil in reais, sort by newest, filter by price, Entrega Fácil or online payment. Region defaults to Poland. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/olx/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2509,7 +5939,47 @@ public sealed partial class PiloterrClient
         CallAsync("olx_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Oscaro Product. Oscaro Product API. Fetch full auto parts product data from an Oscaro product URL. Returns pricing, brand, reference, images and availability via browser rendering and JSON-LD parsing. Credit cost: 2 credits per call.
+    /// OpenHunts Product. Fetch one OpenHunts launch, including tagline, pricing, categories, platforms, and website. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/openhunts/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> OpenhuntsProductAsync(OpenhuntsProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("openhunts_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// OpenHunts Search. List OpenHunts launches for the current week, a category page, trending, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/openhunts/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> OpenhuntsSearchAsync(OpenhuntsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("openhunts_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Opisto Product. Extract one Opisto used part from its URL or id. Omitting region opens the French page. Pass es or it to open the same id on Spain or Italy. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/opisto/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> OpistoProductAsync(OpistoProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("opisto_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Opisto Search. Search Opisto used auto parts by keyword or search URL. Omitting region uses the French storefront. Pass es or it for Spain or Italy. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/opisto/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> OpistoSearchAsync(OpistoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("opisto_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Oscaro Product. Oscaro Product API. Fetch full auto parts product data from an Oscaro product URL. Returns pricing, brand, reference, images and availability via browser rendering and JSON-LD parsing. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/oscaro/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2519,7 +5989,7 @@ public sealed partial class PiloterrClient
         CallAsync("oscaro_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Oscaro Search. Oscaro Search API. Search auto parts by keyword, search URL or category listing on oscaro.com, oscaro.es and oscaro.pt. Returns prices and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Oscaro Search. Oscaro Search API. Search auto parts by keyword, search URL or category listing on oscaro.com, oscaro.es and oscaro.pt. Returns prices and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/oscaro/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2529,7 +5999,27 @@ public sealed partial class PiloterrClient
         CallAsync("oscaro_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Ovoko Ad. Extract an Ovoko listing from a SKU URL: price, currency, images, seller, quality, vehicle make, part numbers, and warranty. Credit cost: 1 credit per call.
+    /// Ouest-France Article. Read one Ouest-France story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/ouestfrance/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> OuestfranceArticleAsync(OuestfranceArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("ouestfrance_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Ouest-France Search. List Ouest-France stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/ouestfrance/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> OuestfranceSearchAsync(OuestfranceSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("ouestfrance_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Ovoko Ad. Extract an Ovoko or RRR.lt used-part listing from its URL: price, currency, stock status, images, warranty, OEM codes, donor vehicle and seller. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ovoko/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2539,7 +6029,7 @@ public sealed partial class PiloterrClient
         CallAsync("ovoko_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Ovoko Search. Search Ovoko used-parts listings from a search URL and retrieve title, price, OEM codes, seller, vehicle text, and pagination. Credit cost: 1 credit per call.
+    /// Ovoko Search. Search Ovoko and RRR.lt used auto parts by OEM number or keywords from a search URL: listing SKU, URL, price, currency, OEM codes, seller, vehicle and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ovoko/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2549,7 +6039,7 @@ public sealed partial class PiloterrClient
         CallAsync("ovoko_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Owler Company Info. Retrieve detailed company intelligence from Owler, including revenue, employee count, CEO info, competitors, funding, and industry sectors. Credit cost: 1 credit per call.
+    /// Owler Company Info. Retrieve detailed company intelligence from Owler, including revenue, employee count, CEO info, competitors, funding, and industry sectors. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/owler/company/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2559,7 +6049,7 @@ public sealed partial class PiloterrClient
         CallAsync("owler_company_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Owler Search. Search for companies on Owler by name or keyword, returning a list of matching companies with slugs, logos, domains, and profile URLs. Credit cost: 1 credit per call.
+    /// Owler Search. Search for companies on Owler by name or keyword, returning a list of matching companies with slugs, logos, domains, and profile URLs. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/owler/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2569,7 +6059,7 @@ public sealed partial class PiloterrClient
         CallAsync("owler_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// PagesJaunes Page Info. Retrieve detailed business information from a PagesJaunes page, including contact details, opening hours, services, payment methods, and SIREN number. Credit cost: 1 credit per call.
+    /// PagesJaunes Page Info. Retrieve detailed business information from a PagesJaunes page, including contact details, opening hours, services, payment methods, and SIREN number. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/pagesjaunes/page/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2579,7 +6069,7 @@ public sealed partial class PiloterrClient
         CallAsync("pagesjaunes_page_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// PagesJaunes Search. Search PagesJaunes for French local businesses by category and location, returning paginated results with contact details and ratings. Credit cost: 1 credit per call.
+    /// PagesJaunes Search. Search PagesJaunes for French local businesses by category and location, returning paginated results with contact details and ratings. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/pagesjaunes/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2589,7 +6079,7 @@ public sealed partial class PiloterrClient
         CallAsync("pagesjaunes_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Patreon Profile Info. Retrieve a Patreon creator profile with patron counts, membership tiers, campaign summary, and creator metadata. Credit cost: 1 credit per call.
+    /// Patreon Profile Info. Retrieve a Patreon creator profile with patron counts, membership tiers, campaign summary, and creator metadata. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/patreon/profile/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2599,7 +6089,7 @@ public sealed partial class PiloterrClient
         CallAsync("patreon_profile_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Patreon Search. Search Patreon creators by keyword and retrieve campaign cards with patron counts, post counts, and profile URLs. Credit cost: 1 credit per call.
+    /// Patreon Search. Search Patreon creators by keyword and retrieve campaign cards with patron counts, post counts, and profile URLs. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/patreon/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2609,7 +6099,47 @@ public sealed partial class PiloterrClient
         CallAsync("patreon_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// PetSmart Product. Read one PetSmart product URL, including the selected size, dollar price, flavor, and item number. Credit cost: 1 credit per call.
+    /// PC Gamer Article. Read one PC Gamer story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/pcgamer/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PcgamerArticleAsync(PcgamerArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("pcgamer_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// PC Gamer Search. List PC Gamer stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/pcgamer/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PcgamerSearchAsync(PcgamerSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("pcgamer_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Peerlist Launch. Fetch one Peerlist project from its URL, handle/project/slug, or a slug listed in the current Launchpad week. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/peerlist/launch</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PeerlistLaunchAsync(PeerlistLaunchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("peerlist_launch", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Peerlist Search. List Peerlist Launchpad projects from a week URL, a category URL, or a keyword that filters the current week. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/peerlist/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PeerlistSearchAsync(PeerlistSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("peerlist_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// PetSmart Product. Read one PetSmart product URL, including the selected size, dollar price, flavor, and item number. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/petsmart/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2619,7 +6149,7 @@ public sealed partial class PiloterrClient
         CallAsync("petsmart_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// PetSmart Search. Search PetSmart by keyword or search URL. Page through pet food, litter, and supplies with dollar prices. Credit cost: 1 credit per call.
+    /// PetSmart Search. Search PetSmart by keyword or search URL. Page through pet food, litter, and supplies with dollar prices. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/petsmart/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2629,7 +6159,7 @@ public sealed partial class PiloterrClient
         CallAsync("petsmart_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Picard Product. Picard Product API. Fetch full frozen food product data from a Picard URL or reference. Returns pricing, images, description, Nutri-Score, Planet-Score, breadcrumb and reviews. Credit cost: 1 credit per call.
+    /// Picard Product. Picard Product API. Fetch full frozen food product data from a Picard URL or reference. Returns pricing, images, description, Nutri-Score, Planet-Score, breadcrumb and reviews. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/picard/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2639,7 +6169,7 @@ public sealed partial class PiloterrClient
         CallAsync("picard_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Picard Search. Picard Search API. Search frozen food listings on picard.fr by keyword or URL. Parses SFCC Search-UpdateGrid HTML; returns prices, Nutri-Score, ratings and pagination. Credit cost: 1 credit per call.
+    /// Picard Search. Picard Search API. Search frozen food listings on picard.fr by keyword or URL. Parses SFCC Search-UpdateGrid HTML; returns prices, Nutri-Score, ratings and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/picard/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2649,7 +6179,7 @@ public sealed partial class PiloterrClient
         CallAsync("picard_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Pinterest User Info. Access Pinterest user profiles and analytics for targeted marketing and audience insights. Credit cost: 1 credit per call.
+    /// Pinterest User Info. Access Pinterest user profiles and analytics for targeted marketing and audience insights. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/pinterest/user/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2659,7 +6189,7 @@ public sealed partial class PiloterrClient
         CallAsync("pinterest_user_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// PitchBook Company Info. Get a PitchBook company profile: overview, funding, competitors and more via browser rendering. Credit cost: 2 credits per call.
+    /// PitchBook Company Info. Get a PitchBook company profile: overview, funding, competitors and more via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/pitchbook/company/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2669,7 +6199,7 @@ public sealed partial class PiloterrClient
         CallAsync("pitchbook_company_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// PitchBook Search. Search PitchBook for companies, news and profiles by keyword or search URL via browser rendering. Credit cost: 2 credits per call.
+    /// PitchBook Search. Search PitchBook for companies, news and profiles by keyword or search URL via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/pitchbook/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2679,7 +6209,7 @@ public sealed partial class PiloterrClient
         CallAsync("pitchbook_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Point.P Product. Point.P Product API: scrape live /p/ product pages from a full URL. Get title, images, EAN, pricing, specifications, and breadcrumbs as JSON via browser rendering. Credit cost: 2 credits per call.
+    /// Point.P Product. Point.P Product API: scrape live /p/ product pages from a full URL. Get title, images, EAN, pricing, specifications, and breadcrumbs as JSON via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/pointp/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2689,7 +6219,7 @@ public sealed partial class PiloterrClient
         CallAsync("pointp_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Point.P Search. Point.P Search API: search by keyword or URL and get building-material listings with prices, brands, ratings, units, and pagination as JSON via browser rendering. Credit cost: 2 credits per call.
+    /// Point.P Search. Point.P Search API: search by keyword or URL and get building-material listings with prices, brands, ratings, units, and pagination as JSON via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/pointp/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2699,7 +6229,47 @@ public sealed partial class PiloterrClient
         CallAsync("pointp_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// PR Newswire Article. Read one PR Newswire press release from its URL. Credit cost: 1 credit per call.
+    /// Polygon Article. Read one Polygon story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/polygon/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PolygonArticleAsync(PolygonArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("polygon_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Polygon Search. List Polygon stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/polygon/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PolygonSearchAsync(PolygonSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("polygon_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Poshmark Product. Get one Poshmark listing from its URL or listing id. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/poshmark/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PoshmarkProductAsync(PoshmarkProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("poshmark_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Poshmark Search. List Poshmark listings for a keyword or a search URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/poshmark/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PoshmarkSearchAsync(PoshmarkSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("poshmark_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// PR Newswire Article. Read one PR Newswire press release from its URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/prnewswire/article</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2709,7 +6279,7 @@ public sealed partial class PiloterrClient
         CallAsync("prnewswire_article", parameters, options, cancellationToken);
 
     /// <summary>
-    /// PR Newswire Search. Search PR Newswire press releases by keyword or by a news-search URL. Credit cost: 1 credit per call.
+    /// PR Newswire Search. Search PR Newswire press releases by keyword or by a news-search URL. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/prnewswire/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2719,7 +6289,7 @@ public sealed partial class PiloterrClient
         CallAsync("prnewswire_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ProductHunt Product Info. Retrieve product data from ProductHunt, including tagline, categories, screenshots, reviews rating, and social links. Credit cost: 1 credit per call.
+    /// ProductHunt Product Info. Retrieve product data from ProductHunt, including tagline, categories, screenshots, reviews rating, and social links. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/producthunt/product/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2729,7 +6299,27 @@ public sealed partial class PiloterrClient
         CallAsync("producthunt_product_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Proshop Product. Read one proshop.dk product page. Flat JSON with DKK price, EAN, specs, and stock text. Credit cost: 1 credit per call.
+    /// ProPublica Article. Read one ProPublica story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/propublica/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PropublicaArticleAsync(PropublicaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("propublica_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// ProPublica Search. List ProPublica stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/propublica/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PropublicaSearchAsync(PropublicaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("propublica_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Proshop Product. Read one proshop.dk product page. Flat JSON with DKK price, EAN, specs, and stock text. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/proshop/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2739,7 +6329,7 @@ public sealed partial class PiloterrClient
         CallAsync("proshop_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Proshop Search. Search proshop.dk by keyword or search URL. Returns product cards with DKK prices and pagination. Credit cost: 1 credit per call.
+    /// Proshop Search. Search proshop.dk by keyword or search URL. Returns product cards with DKK prices and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/proshop/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2749,7 +6339,47 @@ public sealed partial class PiloterrClient
         CallAsync("proshop_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Rappi Product. Fetch one Rappi Mexico product, including the primary store price and the other store offers. The primary price can differ from a search card. Credit cost: 1 credit per call.
+    /// Puma Product. Read a Puma product from France or the United States. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/puma/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PumaProductAsync(PumaProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("puma_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Puma Search. Search Puma in France or the United States. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/puma/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> PumaSearchAsync(PumaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("puma_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Quoka Ad. Read one Quoka ad, including its price, location, date, description, images, and seller. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/quoka/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> QuokaAdAsync(QuokaAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("quoka_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Quoka Search. List Quoka classifieds for a keyword or a search URL, with price, location, and the date the card shows. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/quoka/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> QuokaSearchAsync(QuokaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("quoka_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Rappi Product. Fetch one Rappi Mexico product, including the primary store price and the other store offers. The primary price can differ from a search card. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/rappi/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2759,7 +6389,7 @@ public sealed partial class PiloterrClient
         CallAsync("rappi_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Rappi Search. Search Rappi Mexico on rappi.com.mx. The city resolves to Mexico City. Each row is one store offer, and next is null. Credit cost: 1 credit per call.
+    /// Rappi Search. Search Rappi Mexico on rappi.com.mx. The city resolves to Mexico City. Each row is one store offer, and next is null. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/rappi/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2769,7 +6399,7 @@ public sealed partial class PiloterrClient
         CallAsync("rappi_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Rate My Professors Professor. Read one Rate My Professors profile, including difficulty and would-take-again when the page shows them. Credit cost: 2 credits per call.
+    /// Rate My Professors Professor. Read one Rate My Professors profile, including difficulty and would-take-again when the page shows them. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ratemyprofessors/professor</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2779,7 +6409,7 @@ public sealed partial class PiloterrClient
         CallAsync("ratemyprofessors_professor", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Rate My Professors Search. Search Rate My Professors by name. Cards include school, department, difficulty, and would-take-again when the card shows them. Credit cost: 2 credits per call.
+    /// Rate My Professors Search. Search Rate My Professors by name. Cards include school, department, difficulty, and would-take-again when the card shows them. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ratemyprofessors/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2789,7 +6419,7 @@ public sealed partial class PiloterrClient
         CallAsync("ratemyprofessors_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// realestate.com.au Search. Search realestate.com.au buy, rent, or sold results. A place such as Sydney, NSW defaults to homes for sale. Each card has price, address, rooms, and a property URL. Credit cost: 2 credits per call.
+    /// realestate.com.au Search. Search realestate.com.au buy, rent, or sold results. A place such as Sydney, NSW defaults to homes for sale. Each card has price, address, rooms, and a property URL. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/realestatecomau/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2799,7 +6429,7 @@ public sealed partial class PiloterrClient
         CallAsync("realestatecomau_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Realtor Property. Extract full property details from a Realtor.com listing URL, including price, specs, photos, agents, features, and location data. Credit cost: 2 credits per call.
+    /// Realtor Property. Extract full property details from a Realtor.com listing URL, including price, specs, photos, agents, features, and location data. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/realtor/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2809,7 +6439,7 @@ public sealed partial class PiloterrClient
         CallAsync("realtor_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Realtor Search. Search Realtor.com listings from a search URL and retrieve prices, beds, baths, sqft, photos, and property metadata. Credit cost: 2 credits per call.
+    /// Realtor Search. Search Realtor.com listings from a search URL and retrieve prices, beds, baths, sqft, photos, and property metadata. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/realtor/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2819,7 +6449,7 @@ public sealed partial class PiloterrClient
         CallAsync("realtor_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Redfin Property. Read one for-sale Redfin home. Pass the url from search, which already includes the market id. The response is a flat listing, the same fields as one search result. Credit cost: 1 credit per call.
+    /// Redfin Property. Read one for-sale Redfin home. Pass the url from search, which already includes the market id. The response is a flat listing, the same fields as one search result. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/redfin/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2829,7 +6459,7 @@ public sealed partial class PiloterrClient
         CallAsync("redfin_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Redfin Search. Search for-sale homes on Redfin from a city, neighborhood, or county link. Each listing url includes the market id to pass to the property endpoint. Credit cost: 1 credit per call.
+    /// Redfin Search. Search for-sale homes on Redfin from a city, neighborhood, or county link. Each listing url includes the market id to pass to the property endpoint. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/redfin/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2839,7 +6469,7 @@ public sealed partial class PiloterrClient
         CallAsync("redfin_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Reichelt Product. Read one reichelt.de product URL, including article number, EAN, and the euro price. Credit cost: 1 credit per call.
+    /// Reichelt Product. Read one reichelt.de product URL, including article number, EAN, and the euro price. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/reichelt/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2849,7 +6479,7 @@ public sealed partial class PiloterrClient
         CallAsync("reichelt_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Reichelt Search. Search reichelt.de by keyword or category. Euro prices are rebuilt from the number, including whole-euro amounts. Credit cost: 1 credit per call.
+    /// Reichelt Search. Search reichelt.de by keyword or category. Euro prices are rebuilt from the number, including whole-euro amounts. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/reichelt/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2859,7 +6489,127 @@ public sealed partial class PiloterrClient
         CallAsync("reichelt_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Reverb Product. Reverb Product API: fetch full listing data from a Reverb URL or listing id. Returns pricing, specs, images, description and shop info via browser rendering. Credit cost: 2 credits per call.
+    /// Reporterre Article. Read one Reporterre story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/reporterre/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ReporterreArticleAsync(ReporterreArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("reporterre_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Reporterre Search. List Reporterre stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/reporterre/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ReporterreSearchAsync(ReporterreSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("reporterre_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// la Repubblica Article. Read one la Repubblica story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/repubblica/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RepubblicaArticleAsync(RepubblicaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("repubblica_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// la Repubblica Search. List la Repubblica stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/repubblica/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RepubblicaSearchAsync(RepubblicaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("repubblica_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Responsible Statecraft Article. Read one Responsible Statecraft story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/responsiblestatecraft/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ResponsiblestatecraftArticleAsync(ResponsiblestatecraftArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("responsiblestatecraft_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Responsible Statecraft Search. List Responsible Statecraft stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/responsiblestatecraft/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ResponsiblestatecraftSearchAsync(ResponsiblestatecraftSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("responsiblestatecraft_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Restaurant Dive Article. Read one Restaurant Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/restaurantdive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RestaurantdiveArticleAsync(RestaurantdiveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("restaurantdive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Restaurant Dive Search. List Restaurant Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/restaurantdive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RestaurantdiveSearchAsync(RestaurantdiveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("restaurantdive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Retail Dive Article. Read one Retail Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/retaildive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RetaildiveArticleAsync(RetaildiveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("retaildive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Retail Dive Search. List Retail Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/retaildive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RetaildiveSearchAsync(RetaildiveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("retaildive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Reuters Article. Fetch one Reuters story, with the headline, dates, author, and paragraphs. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/reuters/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ReutersArticleAsync(ReutersArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("reuters_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Reuters Search. List Reuters stories for a keyword or a site-search URL, with the section and the time on the card. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/reuters/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ReutersSearchAsync(ReutersSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("reuters_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Reverb Product. Reverb Product API: fetch full listing data from a Reverb URL or listing id. Returns pricing, specs, images, description and shop info via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/reverb/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2869,7 +6619,7 @@ public sealed partial class PiloterrClient
         CallAsync("reverb_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Reverb Search. Reverb Search API: search music gear listings by keyword, query string or marketplace URL on Reverb. Returns prices, thumbnails and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Reverb Search. Reverb Search API: search music gear listings by keyword, query string or marketplace URL on Reverb. Returns prices, thumbnails and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/reverb/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2879,7 +6629,7 @@ public sealed partial class PiloterrClient
         CallAsync("reverb_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Rexel Product. Get a Rexel France product page: references, EAN, descriptions, images and specs via browser rendering. Credit cost: 2 credits per call.
+    /// Rexel Product. Get a Rexel France product page: references, EAN, descriptions, images and specs via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/rexel/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2889,7 +6639,7 @@ public sealed partial class PiloterrClient
         CallAsync("rexel_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Rexel Search. Search Rexel France by keyword, EAN or search URL. Returns product cards and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Rexel Search. Search Rexel France by keyword, EAN or search URL. Returns product cards and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/rexel/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2899,7 +6649,27 @@ public sealed partial class PiloterrClient
         CallAsync("rexel_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Rightmove Property. Read one Rightmove property from its URL or numeric id. The response is a flat object with price, tenure, floor area, stations, and the agent. Credit cost: 2 credits per call.
+    /// RFI Article. Read one RFI story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/rfi/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RfiArticleAsync(RfiArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("rfi_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// RFI Search. List RFI stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/rfi/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RfiSearchAsync(RfiSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("rfi_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Rightmove Property. Read one Rightmove property from its URL or numeric id. The response is a flat object with price, tenure, floor area, stations, and the agent. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/rightmove/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2909,7 +6679,7 @@ public sealed partial class PiloterrClient
         CallAsync("rightmove_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Rightmove Search. Search Rightmove by a UK place name or a search URL. Each card has a numeric price, a price label rebuilt from that number, the address, the agent, and a property URL. Credit cost: 2 credits per call.
+    /// Rightmove Search. Search Rightmove by a UK place name or a search URL. Each card has a numeric price, a price label rebuilt from that number, the address, the agent, and a property URL. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/rightmove/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2919,7 +6689,37 @@ public sealed partial class PiloterrClient
         CallAsync("rightmove_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// RS Online Product. Read one RS Online UK product URL, including the RS stock number, manufacturer part, and pound price. Credit cost: 2 credits per call.
+    /// Rock Paper Shotgun Article. Read one Rock Paper Shotgun story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/rockpapershotgun/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RockpapershotgunArticleAsync(RockpapershotgunArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("rockpapershotgun_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Rock Paper Shotgun Search. List Rock Paper Shotgun stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/rockpapershotgun/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RockpapershotgunSearchAsync(RockpapershotgunSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("rockpapershotgun_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Royal Caribbean Search. Search Royal Caribbean cruises in a country market and return itinerary cards with the average price per person. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/royalcaribbean/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RoyalcaribbeanSearchAsync(RoyalcaribbeanSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("royalcaribbean_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// RS Online Product. Read one RS Online UK product URL, including the RS stock number, manufacturer part, and pound price. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/rsonline/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2929,7 +6729,7 @@ public sealed partial class PiloterrClient
         CallAsync("rsonline_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// RS Online Search. Search RS Online UK by keyword or category. Pound prices keep the amount printed on the page. Credit cost: 2 credits per call.
+    /// RS Online Search. Search RS Online UK by keyword or category. Pound prices keep the amount printed on the page. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/rsonline/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2939,7 +6739,157 @@ public sealed partial class PiloterrClient
         CallAsync("rsonline_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// SEEK Job. Read one SEEK Australia job from its URL or numeric id. Credit cost: 2 credits per call.
+    /// RTBF Article. Read one RTBF story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/rtbf/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RtbfArticleAsync(RtbfArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("rtbf_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// RTBF Search. List RTBF stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/rtbf/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RtbfSearchAsync(RtbfSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("rtbf_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// RTS Article. Read one RTS story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/rts/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RtsArticleAsync(RtsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("rts_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// RTS Search. List RTS stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/rts/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RtsSearchAsync(RtsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("rts_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// RUSI Article. Read one RUSI story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/rusi/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RusiArticleAsync(RusiArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("rusi_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// RUSI Search. List RUSI stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/rusi/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> RusiSearchAsync(RusiSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("rusi_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SaaSHub Alternatives. List the alternatives SaaSHub shows for a product. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/saashub/alternatives</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SaashubAlternativesAsync(SaashubAlternativesParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("saashub_alternatives", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SaaSHub Product. Read one SaaSHub product, including its tagline, categories, features, and screenshots. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/saashub/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SaashubProductAsync(SaashubProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("saashub_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SaaSHub Search. Search SaaSHub software by keyword, slug, or product URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/saashub/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SaashubSearchAsync(SaashubSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("saashub_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// South China Morning Post Article. Read one South China Morning Post story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/scmp/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ScmpArticleAsync(ScmpArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("scmp_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// South China Morning Post Search. List South China Morning Post stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/scmp/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ScmpSearchAsync(ScmpSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("scmp_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SCOTUSblog Article. Read one SCOTUSblog story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/scotusblog/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ScotusblogArticleAsync(ScotusblogArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("scotusblog_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SCOTUSblog Search. List SCOTUSblog stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/scotusblog/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ScotusblogSearchAsync(ScotusblogSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("scotusblog_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SecurityWeek Article. Read one SecurityWeek story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/securityweek/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SecurityweekArticleAsync(SecurityweekArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("securityweek_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SecurityWeek Search. List SecurityWeek stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/securityweek/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SecurityweekSearchAsync(SecurityweekSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("securityweek_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SEEK Job. Read one SEEK Australia job from its URL or numeric id. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/seek/job</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2949,7 +6899,7 @@ public sealed partial class PiloterrClient
         CallAsync("seek_job", parameters, options, cancellationToken);
 
     /// <summary>
-    /// SEEK Search. Search SEEK Australia jobs by keyword or by a results URL. Credit cost: 2 credits per call.
+    /// SEEK Search. Search SEEK Australia jobs by keyword or by a results URL. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/seek/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2959,7 +6909,27 @@ public sealed partial class PiloterrClient
         CallAsync("seek_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// SeLoger Agency. Retrieve detailed profile information for a SeLoger real estate agency including contact details, ratings, reviews, and address. Credit cost: 2 credits per call.
+    /// Seeking Alpha Article. Read one Seeking Alpha story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/seekingalpha/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SeekingalphaArticleAsync(SeekingalphaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("seekingalpha_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Seeking Alpha Search. List Seeking Alpha stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/seekingalpha/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SeekingalphaSearchAsync(SeekingalphaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("seekingalpha_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SeLoger Agency. Retrieve detailed profile information for a SeLoger real estate agency including contact details, ratings, reviews, and address. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/seloger/agency</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2969,7 +6939,7 @@ public sealed partial class PiloterrClient
         CallAsync("seloger_agency", parameters, options, cancellationToken);
 
     /// <summary>
-    /// SeLoger Agency Rent. Retrieve paginated rental property listings published by a specific SeLoger agency using its numeric agency ID. Credit cost: 2 credits per call.
+    /// SeLoger Agency Rent. Retrieve paginated rental listings published by a SeLoger agency from its agency ID, profile URL or legacy numeric ID. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/seloger/agency/rent</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2979,7 +6949,7 @@ public sealed partial class PiloterrClient
         CallAsync("seloger_agency_rent", parameters, options, cancellationToken);
 
     /// <summary>
-    /// SeLoger Agency Sale. Retrieve paginated sale property listings published by a specific SeLoger agency using its numeric agency ID. Credit cost: 2 credits per call.
+    /// SeLoger Agency Sale. Retrieve paginated for-sale listings published by a SeLoger agency from its agency ID, profile URL or legacy numeric ID. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/seloger/agency/sale</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2989,7 +6959,7 @@ public sealed partial class PiloterrClient
         CallAsync("seloger_agency_sale", parameters, options, cancellationToken);
 
     /// <summary>
-    /// SeLoger Property. Efficiently extract detailed data from a SeLoger real estate listing including agency info, pricing, photos, description, and property criteria. Credit cost: 2 credits per call.
+    /// SeLoger Property. Efficiently extract detailed data from a SeLoger real estate listing including agency info, pricing, photos, description, and property criteria. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/seloger/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -2999,7 +6969,7 @@ public sealed partial class PiloterrClient
         CallAsync("seloger_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// SeLoger Search. Efficiently extract real estate listings from SeLoger search pages for market insights, property management, and investment analysis. Credit cost: 2 credits per call.
+    /// SeLoger Search. Efficiently extract real estate listings from SeLoger search pages for market insights, property management, and investment analysis. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/seloger/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3009,7 +6979,7 @@ public sealed partial class PiloterrClient
         CallAsync("seloger_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Sephora Product. Read one European Sephora product by id or product URL. Set region when you are not on the French shop. Credit cost: 2 credits per call.
+    /// Sephora Product. Read one European Sephora product by id or product URL. Set region when you are not on the French shop. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/sephora/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3019,7 +6989,7 @@ public sealed partial class PiloterrClient
         CallAsync("sephora_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Sephora Search. Search a European Sephora shop by keyword. Region defaults to France. Page through makeup and skincare cards. The US site is a different page and is not included. Credit cost: 2 credits per call.
+    /// Sephora Search. Search a European Sephora shop by keyword. Region defaults to France. Page through makeup and skincare cards. The US site is a different page and is not included. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/sephora/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3029,7 +6999,27 @@ public sealed partial class PiloterrClient
         CallAsync("sephora_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Shophouzz Product. Retrieve full product details from Shophouzz, including title, price, variants, images, vendor, and structured metadata. Credit cost: 1 credit per call.
+    /// SHEIN Product. Retrieve one SHEIN product, including price, images, sizes, and recent reviews. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/shein/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SheinProductAsync(SheinProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("shein_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SHEIN Search. List SHEIN products for a keyword or a search URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/shein/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SheinSearchAsync(SheinSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("shein_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Shophouzz Product. Retrieve full product details from Shophouzz, including title, price, variants, images, vendor, and structured metadata. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/shophouzz/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3039,7 +7029,7 @@ public sealed partial class PiloterrClient
         CallAsync("shophouzz_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Shopify Apps. Retrieve structured details about any Shopify App Store listing, including title, logo, screenshots, pricing plans, categories, and description. Credit cost: 1 credit per call.
+    /// Shopify Apps. Retrieve structured details about any Shopify App Store listing, including title, logo, screenshots, pricing plans, categories, and description. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/shopify/apps</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3049,7 +7039,7 @@ public sealed partial class PiloterrClient
         CallAsync("shopify_apps", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Shopify Catalog. List products from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice. Credit cost: 1 credit per call.
+    /// Shopify Catalog. List products from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/shopify/catalog</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3059,7 +7049,7 @@ public sealed partial class PiloterrClient
         CallAsync("shopify_catalog", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Shopify Collections. List collections from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice. Credit cost: 1 credit per call.
+    /// Shopify Collections. List collections from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/shopify/collections</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3069,7 +7059,7 @@ public sealed partial class PiloterrClient
         CallAsync("shopify_collections", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Shopify Product. Extract full product details from any Shopify store product page, including title, variants, pricing, images, inventory, and options. Credit cost: 1 credit per call.
+    /// Shopify Product. Extract full product details from any Shopify store product page, including title, variants, pricing, images, inventory, and options. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/shopify/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3079,7 +7069,27 @@ public sealed partial class PiloterrClient
         CallAsync("shopify_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// SimilarWeb Domain. Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources. Credit cost: 2 credits per call.
+    /// Sports Illustrated Article. Read one Sports Illustrated story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/si/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SiArticleAsync(SiArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("si_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Sports Illustrated Search. List Sports Illustrated stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/si/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SiSearchAsync(SiSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("si_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SimilarWeb Domain. Retrieve website traffic and engagement metrics for a domain from the public Similarweb page, including visits, bounce rate, rank, keywords, and traffic sources. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/similarweb/domain</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3089,7 +7099,7 @@ public sealed partial class PiloterrClient
         CallAsync("similarweb_domain", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Similarweb Search. Search the public Similarweb page for websites, companies, and mobile apps related to a keyword. Credit cost: 2 credits per call.
+    /// Similarweb Search. Search the public Similarweb page for websites, companies, and mobile apps related to a keyword. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/similarweb/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3099,7 +7109,67 @@ public sealed partial class PiloterrClient
         CallAsync("similarweb_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// SnapEDA Product. SnapEDA Product API: fetch full part page data from a SnapEDA URL or MPN/manufacturer slug. Returns CAD models, datasheet, RoHS, distributor pricing and availability via browser rendering. Credit cost: 2 credits per call.
+    /// Skruvat Product. One Skruvat product. query is the product URL, or a path when region is se, no, dk, or fi. The object is flat and uses the same fields as a search result. Prices stay in the shop currency. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/skruvat/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SkruvatProductAsync(SkruvatProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("skruvat_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Skruvat Search. Car parts search on Skruvat. query is a keyword such as oljefilter, or a search URL. region is se, no, dk, or fi. page starts at 1. Prices stay in the shop currency. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/skruvat/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SkruvatSearchAsync(SkruvatSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("skruvat_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Slate Article. Read one Slate story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/slate/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SlateArticleAsync(SlateArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("slate_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Slate Search. List Slate stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/slate/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SlateSearchAsync(SlateSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("slate_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Sydney Morning Herald Article. Read one Sydney Morning Herald story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/smh/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SmhArticleAsync(SmhArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("smh_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Sydney Morning Herald Search. List Sydney Morning Herald stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/smh/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SmhSearchAsync(SmhSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("smh_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// SnapEDA Product. SnapEDA Product API: fetch full part page data from a SnapEDA URL or MPN/manufacturer slug. Returns CAD models, datasheet, RoHS, distributor pricing and availability via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/snapeda/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3109,7 +7179,7 @@ public sealed partial class PiloterrClient
         CallAsync("snapeda_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// SnapEDA Search. SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Search (ex-SnapEDA). Returns MPN, manufacturer, pricing, CAD availability and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// SnapEDA Search. SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Search (ex-SnapEDA). Returns MPN, manufacturer, pricing, CAD availability and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/snapeda/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3119,7 +7189,37 @@ public sealed partial class PiloterrClient
         CallAsync("snapeda_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Starbucks Menu. Full Starbucks menu for one café, with the default-size price of each item. Prices use browser rendering. Credit cost: 3 credits per call.
+    /// Der Spiegel Article. Read one Der Spiegel story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/spiegel/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SpiegelArticleAsync(SpiegelArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("spiegel_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Der Spiegel Search. List Der Spiegel stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/spiegel/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SpiegelSearchAsync(SpiegelSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("spiegel_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Stadium Goods Product. Read a Stadium Goods product by handle or URL. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/stadiumgoods/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> StadiumgoodsProductAsync(StadiumgoodsProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("stadiumgoods_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Starbucks Menu. Full Starbucks menu for one café, with the default-size price of each item. Prices use browser rendering. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/starbucks/menu</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3129,7 +7229,7 @@ public sealed partial class PiloterrClient
         CallAsync("starbucks_menu", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Starbucks Product. One Starbucks item at one café, with a price for every size. Get the café from Search first. Prices use browser rendering. Credit cost: 3 credits per call.
+    /// Starbucks Product. One Starbucks item at one café, with a price for every size. Get the café from Search first. Prices use browser rendering. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/starbucks/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3139,7 +7239,7 @@ public sealed partial class PiloterrClient
         CallAsync("starbucks_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Starbucks Search. Nearest Starbucks cafés from coordinates or a store-locator URL. Returns address, hours, amenities, and the store number used by Menu and Product. Credit cost: 3 credits per call.
+    /// Starbucks Search. Nearest Starbucks cafés from coordinates or a store-locator URL. Returns address, hours, amenities, and the store number used by Menu and Product. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/starbucks/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3149,7 +7249,27 @@ public sealed partial class PiloterrClient
         CallAsync("starbucks_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Stats. Infrastructure health for an engine or endpoint over the last hour. Not scoped to your account or tenant. Enabled per account: HTTP 403 means contact support to activate it.
+    /// STAT News Article. Read one STAT News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/statnews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> StatnewsArticleAsync(StatnewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("statnews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// STAT News Search. List STAT News stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/statnews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> StatnewsSearchAsync(StatnewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("statnews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Stats. Infrastructure health for an engine or endpoint over the last hour. Not scoped to your account or tenant. Enabled per account: HTTP 403 means contact support to activate it. Credit cost: 0 credits per call (free of charge).
     /// </summary>
     /// <remarks><c>GET /v2/stats</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3159,7 +7279,27 @@ public sealed partial class PiloterrClient
         CallAsync("stats", parameters, options, cancellationToken);
 
     /// <summary>
-    /// StockX Product. Retrieve detailed product information from StockX, including market prices, bid/ask data, size variants, and product metadata. Credit cost: 2 credits per call.
+    /// Steam Product. Read a Steam app, including the base price and the other editions. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/steam/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SteamProductAsync(SteamProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("steam_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Steam Search. Search the Steam store and return priced game cards. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/steam/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SteamSearchAsync(SteamSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("steam_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// StockX Product. Retrieve detailed product information from StockX, including market prices, bid/ask data, size variants, and product metadata. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/stockx/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3169,7 +7309,7 @@ public sealed partial class PiloterrClient
         CallAsync("stockx_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// StockX Search. Search StockX for products by name, brand, SKU, or slug and receive a list of matching items with product IDs, slugs, images, and colorways. Credit cost: 2 credits per call.
+    /// StockX Search. Search StockX for products by name, brand, SKU, or slug and receive a list of matching items with product IDs, slugs, images, and colorways. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/stockx/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3179,7 +7319,7 @@ public sealed partial class PiloterrClient
         CallAsync("stockx_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// StockX Trends. Retrieve trending products on StockX by category, with options to sort by featured, most active, or release date. Credit cost: 2 credits per call.
+    /// StockX Trends. Retrieve trending products on StockX by category, with options to sort by featured, most active, or release date. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/stockx/trends</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3189,7 +7329,27 @@ public sealed partial class PiloterrClient
         CallAsync("stockx_trends", parameters, options, cancellationToken);
 
     /// <summary>
-    /// StubHub Event. Read one StubHub event from its URL or numeric id, including the lowest printed ticket price. Credit cost: 2 credits per call.
+    /// The Straits Times Article. Read one The Straits Times story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/straitstimes/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> StraitstimesArticleAsync(StraitstimesArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("straitstimes_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Straits Times Search. List The Straits Times stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/straitstimes/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> StraitstimesSearchAsync(StraitstimesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("straitstimes_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// StubHub Event. Read one StubHub event from its URL or numeric id, including the lowest printed ticket price. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/stubhub/event</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3199,7 +7359,7 @@ public sealed partial class PiloterrClient
         CallAsync("stubhub_event", parameters, options, cancellationToken);
 
     /// <summary>
-    /// StubHub Search. Search StubHub events by keyword or by a StubHub search URL. The response is the first embedded page. Credit cost: 1 credit per call.
+    /// StubHub Search. Search StubHub events by keyword or by a StubHub search URL. The response is the first embedded page. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/stubhub/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3209,7 +7369,67 @@ public sealed partial class PiloterrClient
         CallAsync("stubhub_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Target Product. Get a Target.com product page: price, description, images and variations via browser rendering. Credit cost: 2 credits per call.
+    /// Subito Ad. Read one Subito ad from its URL, including price, place, and the published timestamp. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/subito/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SubitoAdAsync(SubitoAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("subito_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Subito Search. List Subito classifieds for a keyword or a search URL, with price, place, and the published date. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/subito/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SubitoSearchAsync(SubitoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("subito_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Supply Chain Dive Article. Read one Supply Chain Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/supplychaindive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SupplychaindiveArticleAsync(SupplychaindiveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("supplychaindive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Supply Chain Dive Search. List Supply Chain Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/supplychaindive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> SupplychaindiveSearchAsync(SupplychaindiveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("supplychaindive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// There's An AI For That Search. Search There's An AI For That for AI tools on a task. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/taaft/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TaaftSearchAsync(TaaftSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("taaft_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// There's An AI For That Tool. Read one AI tool from There's An AI For That. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/taaft/tool</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TaaftToolAsync(TaaftToolParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("taaft_tool", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Target Product. Get a Target.com product page: price, description, images and variations via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/target/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3219,7 +7439,7 @@ public sealed partial class PiloterrClient
         CallAsync("target_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Target Search. Search Target.com by keyword or search URL. Returns product cards with price, rating and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Target Search. Search Target.com by keyword or search URL. Returns product cards with price, rating and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/target/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3229,7 +7449,7 @@ public sealed partial class PiloterrClient
         CallAsync("target_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// TDLR License. Fetch one TDLR license by detail id or SearchResultDetail URL, including status, subtype, DBA, and notes. Credit cost: 1 credit per call.
+    /// TDLR License. Fetch one TDLR license by detail id or SearchResultDetail URL, including status, subtype, DBA, and notes. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/tdlr/license</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3239,7 +7459,7 @@ public sealed partial class PiloterrClient
         CallAsync("tdlr_license", parameters, options, cancellationToken);
 
     /// <summary>
-    /// TDLR License Search. Search Texas TDLR licenses by name, city, county, or ZIP. license_type such as AIRREF is required for a useful search. 25 rows per page. Credit cost: 1 credit per call.
+    /// TDLR License Search. Search Texas TDLR licenses by name, city, county, or ZIP. license_type such as AIRREF is required for a useful search. 25 rows per page. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/tdlr/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3249,7 +7469,27 @@ public sealed partial class PiloterrClient
         CallAsync("tdlr_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// TED Notice. TED notice profile: buyer, lots, deadline, value and documents (1 credit). Credit cost: 1 credit per call.
+    /// TechCrunch Article. Read one TechCrunch story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/techcrunch/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TechcrunchArticleAsync(TechcrunchArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("techcrunch_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// TechCrunch Search. List TechCrunch stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/techcrunch/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TechcrunchSearchAsync(TechcrunchSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("techcrunch_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// TED Notice. TED notice profile: buyer, lots, deadline, value and documents (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ted/notice</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3259,7 +7499,7 @@ public sealed partial class PiloterrClient
         CallAsync("ted_notice", parameters, options, cancellationToken);
 
     /// <summary>
-    /// TED Search. Search TED procurement notices by keyword or filters. Returns notice cards and pagination (1 credit). Credit cost: 1 credit per call.
+    /// TED Search. Search TED procurement notices by keyword or filters. Returns notice cards and pagination (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ted/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3269,7 +7509,7 @@ public sealed partial class PiloterrClient
         CallAsync("ted_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Thalia Product. Read one Thalia product from its URL. You get price, author or brand, and the product details. Credit cost: 2 credits per call.
+    /// Thalia Product. Read one Thalia product from its URL. You get price, author or brand, and the product details. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/thalia/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3279,7 +7519,7 @@ public sealed partial class PiloterrClient
         CallAsync("thalia_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Thalia Search. Search Thalia by keyword and page books, media, and gifts. Cards include title, price, and the product link. Credit cost: 2 credits per call.
+    /// Thalia Search. Search Thalia by keyword and page books, media, and gifts. Cards include title, price, and the product link. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/thalia/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3289,7 +7529,67 @@ public sealed partial class PiloterrClient
         CallAsync("thalia_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// TheFork Restaurant. Extract a full TheFork restaurant profile from a restaurant page URL, including ratings, tags, photo gallery, opening hours, and AI review summaries via browser rendering. Credit cost: 2 credits per call.
+    /// Thansen Product. One car part from thansen.dk. query is the full product URL. Prices stay in Danish kroner. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/thansen/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThansenProductAsync(ThansenProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("thansen_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Thansen Search. Car parts and accessories on thansen.dk. query is a parts keyword such as oliefilter, or a full search URL. page starts at 1. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/thansen/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThansenSearchAsync(ThansenSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("thansen_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Conversation Article. Read one The Conversation story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/theconversation/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TheconversationArticleAsync(TheconversationArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("theconversation_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Conversation Search. List The Conversation stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/theconversation/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TheconversationSearchAsync(TheconversationSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("theconversation_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Diplomat Article. Read one The Diplomat story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/thediplomat/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThediplomatArticleAsync(ThediplomatArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("thediplomat_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Diplomat Search. List The Diplomat stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/thediplomat/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThediplomatSearchAsync(ThediplomatSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("thediplomat_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// TheFork Restaurant. Extract a full TheFork restaurant profile from a restaurant page URL, including ratings, tags, photo gallery, opening hours, and AI review summaries via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/thefork/restaurant</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3299,7 +7599,7 @@ public sealed partial class PiloterrClient
         CallAsync("thefork_restaurant", parameters, options, cancellationToken);
 
     /// <summary>
-    /// TheFork Search. Search TheFork restaurants from a full search or city URL and retrieve ratings, cuisine, prices, availability, review summaries, and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// TheFork Search. Search TheFork restaurants from a full search or city URL and retrieve ratings, cuisine, prices, availability, review summaries, and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/thefork/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3309,7 +7609,167 @@ public sealed partial class PiloterrClient
         CallAsync("thefork_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Thomasnet Company. Get a full Thomasnet supplier profile from a company URL, including contact details, product categories, and business information. Credit cost: 3 credits per call.
+    /// The Guardian Article. Read one The Guardian story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/theguardian/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TheguardianArticleAsync(TheguardianArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("theguardian_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Guardian Search. List The Guardian stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/theguardian/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TheguardianSearchAsync(TheguardianSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("theguardian_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Hacker News Article. Read one The Hacker News story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/thehackernews/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThehackernewsArticleAsync(ThehackernewsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("thehackernews_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Hacker News Search. List The Hacker News stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/thehackernews/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThehackernewsSearchAsync(ThehackernewsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("thehackernews_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Hill Article. Read one The Hill story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/thehill/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThehillArticleAsync(ThehillArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("thehill_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Hill Search. List The Hill stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/thehill/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThehillSearchAsync(ThehillSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("thehill_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Hindu Article. Read one The Hindu story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/thehindu/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThehinduArticleAsync(ThehinduArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("thehindu_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Hindu Search. List The Hindu stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/thehindu/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThehinduSearchAsync(ThehinduSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("thehindu_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Intercept Article. Read one The Intercept story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/theintercept/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TheinterceptArticleAsync(TheinterceptArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("theintercept_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Intercept Search. List The Intercept stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/theintercept/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TheinterceptSearchAsync(TheinterceptSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("theintercept_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Real Deal Article. Read one The Real Deal story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/therealdeal/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TherealdealArticleAsync(TherealdealArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("therealdeal_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Real Deal Search. List The Real Deal stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/therealdeal/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TherealdealSearchAsync(TherealdealSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("therealdeal_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Record Article. Read one The Record story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/therecord/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TherecordArticleAsync(TherecordArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("therecord_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Record Search. List The Record stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/therecord/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TherecordSearchAsync(TherecordSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("therecord_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Verge Article. Read one The Verge story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/theverge/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThevergeArticleAsync(ThevergeArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("theverge_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Verge Search. List The Verge stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/theverge/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ThevergeSearchAsync(ThevergeSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("theverge_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Thomasnet Company. Get a full Thomasnet supplier profile from a company URL, including contact details, product categories, and business information. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/thomasnet/company</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3319,7 +7779,7 @@ public sealed partial class PiloterrClient
         CallAsync("thomasnet_company", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Thomasnet Search. Search Thomasnet suppliers from a search or category URL and get company listings, filters, name suggestions, and pagination. Credit cost: 3 credits per call.
+    /// Thomasnet Search. Search Thomasnet suppliers from a search or category URL and get company listings, filters, name suggestions, and pagination. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/thomasnet/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3329,7 +7789,7 @@ public sealed partial class PiloterrClient
         CallAsync("thomasnet_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Ticketmaster Event. Fetch one Ticketmaster event from a slugged event URL. The slug is searched and the matching event id is returned with the venue address. Credit cost: 1 credit per call.
+    /// Ticketmaster Event. Fetch one Ticketmaster event from a slugged event URL. The slug is searched and the matching event id is returned with the venue address. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ticketmaster/event</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3339,7 +7799,7 @@ public sealed partial class PiloterrClient
         CallAsync("ticketmaster_event", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Ticketmaster Search. Search Ticketmaster events by keyword. Returns event cards, including Ticketweb partner rows, and pagination. Credit cost: 1 credit per call.
+    /// Ticketmaster Search. Search Ticketmaster events by keyword. Returns event cards, including Ticketweb partner rows, and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/ticketmaster/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3349,7 +7809,27 @@ public sealed partial class PiloterrClient
         CallAsync("ticketmaster_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// TikTok Top Ads Ad. Get one TikTok Creative Center Top Ad by URL or id: creative, landing page, CTR, and engagement (1 credit). Credit cost: 1 credit per call.
+    /// TikTok Post. One TikTok video. query is the full video URL, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. The response includes the description, author, cover, duration, music, and the counts the page publishes. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tiktok/post/info</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TiktokPostInfoAsync(TiktokPostInfoParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tiktok_post_info", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// TikTok User Info. One TikTok profile. query is a handle, @handle, or the profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is not a handle. The response includes the name, bio, website, followers, following, likes, and video count. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tiktok/user/info</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TiktokUserInfoAsync(TiktokUserInfoParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tiktok_user_info", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// TikTok Top Ads Ad. Get one TikTok Creative Center Top Ad by URL or id: creative, landing page, CTR, and engagement (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/tiktoktopads/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3359,7 +7839,7 @@ public sealed partial class PiloterrClient
         CallAsync("tiktoktopads_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// TikTok Top Ads Search. Search TikTok Creative Center Top Ads by region, objective, period, and keyword. Returns ad cards and pagination (1 credit). Credit cost: 1 credit per call.
+    /// TikTok Top Ads Search. Search TikTok Creative Center Top Ads by region, objective, period, and keyword. Returns ad cards and pagination (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/tiktoktopads/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3369,7 +7849,87 @@ public sealed partial class PiloterrClient
         CallAsync("tiktoktopads_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Trade-A-Plane Listing. Read one Trade-A-Plane aircraft listing from its URL. You get the asking price, the airframe details, and the seller. Credit cost: 2 credits per call.
+    /// Time Article. Read one Time story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/time/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TimeArticleAsync(TimeArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("time_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Time Search. List Time stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/time/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TimeSearchAsync(TimeSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("time_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Times of India Article. Read one The Times of India story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/timesofindia/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TimesofindiaArticleAsync(TimesofindiaArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("timesofindia_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Times of India Search. List The Times of India stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/timesofindia/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TimesofindiaSearchAsync(TimesofindiaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("timesofindia_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// TinyLaunch Product. Fetch one TinyLaunch launch, including description, maker, website, screenshots, and comments. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tinylaunch/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TinylaunchProductAsync(TinylaunchProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tinylaunch_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// TinyLaunch Search. List TinyLaunch launches for the current period, a past week, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tinylaunch/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TinylaunchSearchAsync(TinylaunchSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tinylaunch_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Tori Ad. One Tori classified. query is the full ad URL from a search result. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tori/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ToriAdAsync(ToriAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tori_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Tori Search. Tori classifieds search. query is a keyword such as pyora, or a results URL. page starts at 1. Tori, the Finnish general for-sale marketplace at /recommerce/forsale. Vehicle sections are not searched. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tori/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ToriSearchAsync(ToriSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tori_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Trade-A-Plane Listing. Read one Trade-A-Plane aircraft listing from its URL. You get the asking price, the airframe details, and the seller. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/tradeaplane/listing</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3379,7 +7939,7 @@ public sealed partial class PiloterrClient
         CallAsync("tradeaplane_listing", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Trade-A-Plane Search. Search Trade-A-Plane aircraft listings by keyword and page the results. Cards include title, price, and the listing link. Credit cost: 2 credits per call.
+    /// Trade-A-Plane Search. Search Trade-A-Plane aircraft listings by keyword and page the results. Cards include title, price, and the listing link. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/tradeaplane/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3389,7 +7949,27 @@ public sealed partial class PiloterrClient
         CallAsync("tradeaplane_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Trustpilot Company Info. Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior. Credit cost: 1 credit per call.
+    /// Tradera Ad. One Tradera ad. query is the full item URL from search. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tradera/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TraderaAdAsync(TraderaAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tradera_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Tradera Search. Auctions and buy-now ads on tradera.com. query is a keyword such as lampa, or a full search URL. page starts at 1 and maps to paging. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tradera/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TraderaSearchAsync(TraderaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tradera_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Trustpilot Company Info. Retrieve Trustpilot company profile data, including trust score, star rating, categories, contact info, and review response behavior. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/trustpilot/company/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3399,7 +7979,87 @@ public sealed partial class PiloterrClient
         CallAsync("trustpilot_company_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Untappd Beer. Read one Untappd beer, including ABV, IBU, and brewery. Credit cost: 2 credits per call.
+    /// Tutti Ad. Read one Tutti ad, including price, location, and the published timestamp. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tutti/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TuttiAdAsync(TuttiAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tutti_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Tutti Search. List Tutti classifieds from a search URL, with price, location, and the published timestamp. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tutti/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TuttiSearchAsync(TuttiSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tutti_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// 2dehands Ad. Read one 2dehands ad, including its price, location, date, description, images, and seller. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tweedehands/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TweedehandsAdAsync(TweedehandsAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tweedehands_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// 2dehands Search. List 2dehands classifieds for a keyword or a search URL, with price, location, and the date the card shows. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/tweedehands/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> TweedehandsSearchAsync(TweedehandsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("tweedehands_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Uneed Alternatives. List the alternatives written up on an Uneed alternatives page. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/uneed/alternatives</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> UneedAlternativesAsync(UneedAlternativesParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("uneed_alternatives", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Uneed Product. Retrieve one Uneed product, including its description, maker, images, and similar products. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/uneed/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> UneedProductAsync(UneedProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("uneed_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Uneed Search. List Uneed products from the daily homepage or from a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/uneed/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> UneedSearchAsync(UneedSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("uneed_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Uniqlo Product. Read a Uniqlo product for the UK or France. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/uniqlo/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> UniqloProductAsync(UniqloProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("uniqlo_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Untappd Beer. Read one Untappd beer, including ABV, IBU, and brewery. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/untappd/beer</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3409,7 +8069,7 @@ public sealed partial class PiloterrClient
         CallAsync("untappd_beer", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Untappd Search. Search Untappd beers by keyword. Cards include brewery, ABV, and IBU. next is null when Untappd does not expose a next page. Credit cost: 2 credits per call.
+    /// Untappd Search. Search Untappd beers by keyword. Cards include brewery, ABV, and IBU. next is null when Untappd does not expose a next page. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/untappd/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3419,7 +8079,7 @@ public sealed partial class PiloterrClient
         CallAsync("untappd_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Upwork Freelancer. Upwork Freelancer API: fetch public freelancer profile data from a profile ID, username or URL. Returns bio, hourly rate, skills, ratings and agency info via browser rendering. Credit cost: 2 credits per call.
+    /// Upwork Freelancer. Upwork Freelancer API: fetch public freelancer profile data from a profile ID, username or URL. Returns bio, hourly rate, skills, ratings and agency info via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/upwork/freelancer</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3429,7 +8089,7 @@ public sealed partial class PiloterrClient
         CallAsync("upwork_freelancer", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Upwork Jobs. Upwork Jobs API: search freelance job listings by skill slug or URL. Returns budgets, skills, experience level and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Upwork Jobs. Upwork Jobs API: search freelance job listings by skill slug or URL. Returns budgets, skills, experience level and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/upwork/jobs</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3439,7 +8099,7 @@ public sealed partial class PiloterrClient
         CallAsync("upwork_jobs", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Upwork Services. Upwork Services API: browse Project Catalog listings by category slug or URL. Returns prices, product IDs and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Upwork Services. Upwork Services API: browse Project Catalog listings by category slug or URL. Returns prices, product IDs and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/upwork/services</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3449,7 +8109,7 @@ public sealed partial class PiloterrClient
         CallAsync("upwork_services", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Upwork Services Info. Upwork Services Info API: fetch Project Catalog product details from a product URL. Returns packages, pricing, seller, media and breadcrumbs via browser rendering. Credit cost: 2 credits per call.
+    /// Upwork Services Info. Upwork Services Info API: fetch Project Catalog product details from a product URL. Returns packages, pricing, seller, media and breadcrumbs via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/upwork/services/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3459,7 +8119,7 @@ public sealed partial class PiloterrClient
         CallAsync("upwork_services_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Usage. Retrieve real-time usage statistics and credit balance for your Piloterr account.
+    /// Usage. Retrieve real-time usage statistics and credit balance for your Piloterr account. Credit cost: 0 credits per call (free of charge).
     /// </summary>
     /// <remarks><c>GET /v2/usage</c></remarks>
     /// <param name="options">Per-request options.</param>
@@ -3468,7 +8128,7 @@ public sealed partial class PiloterrClient
         CallAsync("usage", null, options, cancellationToken);
 
     /// <summary>
-    /// USAspending Award. Fetch one US federal award by its generated id or by a usaspending.gov award URL. Amounts are a number plus a display string. Credit cost: 1 credit per call.
+    /// USAspending Award. Fetch one US federal award by its generated id or by a usaspending.gov award URL. Amounts are a number plus a display string. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/usaspending/award</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3478,7 +8138,7 @@ public sealed partial class PiloterrClient
         CallAsync("usaspending_award", parameters, options, cancellationToken);
 
     /// <summary>
-    /// USAspending Search. Search US federal awards by keyword. award_type selects one group: contract (default), grant, idv, or loan. Amounts are a number plus a display string. Credit cost: 1 credit per call.
+    /// USAspending Search. Search US federal awards by keyword. award_type selects one group: contract (default), grant, idv, or loan. Amounts are a number plus a display string. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/usaspending/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3488,7 +8148,107 @@ public sealed partial class PiloterrClient
         CallAsync("usaspending_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Vestiaire Collective Product. Fetch one Vestiaire Collective listing by product URL. The response is a flat object with price, size, condition, and seller. Credit cost: 2 credits per call.
+    /// USA Today Article. Read one USA Today story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/usatoday/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> UsatodayArticleAsync(UsatodayArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("usatoday_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// USA Today Search. List USA Today stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/usatoday/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> UsatodaySearchAsync(UsatodaySearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("usatoday_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Utility Dive Article. Read one Utility Dive story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/utilitydive/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> UtilitydiveArticleAsync(UtilitydiveArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("utilitydive_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Utility Dive Search. List Utility Dive stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/utilitydive/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> UtilitydiveSearchAsync(UtilitydiveSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("utilitydive_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// 20 Minutes Article. Read one 20 Minutes story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/20minutes/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> V20minutesArticleAsync(V20minutesArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("v_20minutes_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// 20 Minutes Search. List 20 Minutes stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/20minutes/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> V20minutesSearchAsync(V20minutesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("v_20minutes_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Variety Article. Read one Variety story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/variety/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VarietyArticleAsync(VarietyArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("variety_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Variety Search. List Variety stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/variety/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VarietySearchAsync(VarietySearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("variety_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Verkkokauppa Product. One product on verkkokauppa.com. query is the full product URL. Prices stay in EUR. Sony WH-1000XM6 is 339 EUR, displayed 339,00, brand Sony, sku 986497, availability in stock. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/verkkokauppa/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VerkkokauppaProductAsync(VerkkokauppaProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("verkkokauppa_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Verkkokauppa Search. Search verkkokauppa.com. query is a keyword such as sony, or a full search URL. Prices stay in EUR. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/verkkokauppa/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VerkkokauppaSearchAsync(VerkkokauppaSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("verkkokauppa_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Vestiaire Collective Product. Fetch one Vestiaire Collective listing by product URL. The response is a flat object with price, size, condition, and seller. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/vestiairecollective/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3498,7 +8258,7 @@ public sealed partial class PiloterrClient
         CallAsync("vestiairecollective_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Vestiaire Collective Search. Search Vestiaire Collective by keyword or catalog URL. Each card has brand, name, price, size, and a product link. Credit cost: 2 credits per call.
+    /// Vestiaire Collective Search. Search Vestiaire Collective by keyword or catalog URL. Each card has brand, name, price, size, and a product link. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/vestiairecollective/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3508,7 +8268,37 @@ public sealed partial class PiloterrClient
         CallAsync("vestiairecollective_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Vinted Item. Fetch a Vinted listing by item URL or numeric ID. Parses the public item page (Next.js payload), returns a normalized snake_case object with photos, attributes, shipping, pricing, and optional seller profile. Credit cost: 1 credit per call.
+    /// VG247 Article. Read one VG247 story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/vg247/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> Vg247ArticleAsync(Vg247ArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("vg247_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// VG247 Search. List VG247 stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/vg247/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> Vg247SearchAsync(Vg247SearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("vg247_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Viking Ocean Cruises Search. Search Viking ocean cruise itineraries by region or from a search URL. Each itinerary includes the route, the departure range, and the starting fare in US dollars. country, office, and currency on the URL leave the US catalog unchanged. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/vikingcruises/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VikingcruisesSearchAsync(VikingcruisesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("vikingcruises_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Vinted Item. Fetch a Vinted listing by item URL or numeric ID. Parses the public item page (Next.js payload), returns a normalized snake_case object with photos, attributes, shipping, pricing, and optional seller profile. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/vinted/item</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3518,7 +8308,7 @@ public sealed partial class PiloterrClient
         CallAsync("vinted_item", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Vinted Search. Search Vinted second-hand listings by keyword or catalog URL across vinted.fr, vinted.com and other domains. Returns results and pagination. Credit cost: 1 credit per call.
+    /// Vinted Search. Search Vinted second-hand listings by keyword or catalog URL across vinted.fr, vinted.com and other domains. Returns results and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/vinted/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3528,7 +8318,7 @@ public sealed partial class PiloterrClient
         CallAsync("vinted_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Vinted User Info. Retrieve public Vinted seller profile by member URL or user ID. Returns the raw /api/v2/users/{id} object: login, photo, feedback stats, followers, verification, bundle discounts, and listing counts. Credit cost: 1 credit per call.
+    /// Vinted User Info. Retrieve public Vinted seller profile by member URL or user ID. Returns the raw /api/v2/users/{id} object: login, photo, feedback stats, followers, verification, bundle discounts, and listing counts. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/vinted/user/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3538,7 +8328,47 @@ public sealed partial class PiloterrClient
         CallAsync("vinted_user_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Viva Real Property. Read one Viva Real property from its URL. The price follows the operation of that URL, so a sale link stays a sale price. Credit cost: 1 credit per call.
+    /// Virgin Voyages Sailing. Fetch one Virgin Voyages itinerary. Returns the from-price, the ships, and every departure on that itinerary. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/virginvoyages/sailing</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VirginvoyagesSailingAsync(VirginvoyagesSailingParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("virginvoyages_sailing", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Virgin Voyages Search. Search Virgin Voyages departures on the voyage planner. Each page returns 20 sailings, with the ship, dates, departure port, and the per-sailor price. A keyword such as Caribbean filters before paging. Pass currency as USD, GBP, AUD, CAD,… Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/virginvoyages/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VirginvoyagesSearchAsync(VirginvoyagesSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("virginvoyages_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Vivanuncios Ad. Read one Vivanuncios listing from its URL. Returns the price, the covered area, the address and the full listing text. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/vivanuncios/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VivanunciosAdAsync(VivanunciosAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("vivanuncios_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Vivanuncios Search. Search Vivanuncios listings by place or results URL. Returns price, location, area and pagination. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/vivanuncios/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VivanunciosSearchAsync(VivanunciosSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("vivanuncios_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Viva Real Property. Read one Viva Real property from its URL. The price follows the operation of that URL, so a sale link stays a sale price. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/vivareal/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3548,7 +8378,7 @@ public sealed partial class PiloterrClient
         CallAsync("vivareal_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Viva Real Search. Search Viva Real by city and operation, sale or rent. Page with pagina. Development cards and 'from' prices are left out. Credit cost: 1 credit per call.
+    /// Viva Real Search. Search Viva Real by city and operation, sale or rent. Page with pagina. Development cards and 'from' prices are left out. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/vivareal/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3558,7 +8388,47 @@ public sealed partial class PiloterrClient
         CallAsync("vivareal_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Walmart Product. Extract full Walmart product page (PDP) data from a /ip/ URL: pricing, ratings, images, fulfillment, specs, badges, and availability via browser rendering. Credit cost: 2 credits per call.
+    /// Vox Article. Read one Vox story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/vox/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VoxArticleAsync(VoxArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("vox_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Vox Search. List Vox stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/vox/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> VoxSearchAsync(VoxSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("vox_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Wallapop Ad. Read one Wallapop ad from its URL, including price, city, and the modification time the page publishes. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/wallapop/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WallapopAdAsync(WallapopAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("wallapop_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Wallapop Search. List Wallapop classifieds for a keyword or a search URL, with the title, link, and price shown on each card. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/wallapop/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WallapopSearchAsync(WallapopSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("wallapop_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Walmart Product. Walmart product by URL or item id. Returns price, specifications, images, fulfillment options, seller offers, and a review summary. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/walmart/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3568,7 +8438,17 @@ public sealed partial class PiloterrClient
         CallAsync("walmart_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Walmart Search. Scrape Walmart.com search result pages from a full URL and retrieve product cards with pricing, ratings, availability, and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Walmart Reviews. Walmart reviews by item id or URL. Returns the star breakdown, highlighted reviews, mentions, and one page of customer reviews. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/walmart/reviews</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WalmartReviewsAsync(WalmartReviewsParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("walmart_reviews", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Walmart Search. Search Walmart by keyword or search URL. Returns product cards with offer price, unit price, rating, seller, shipping flags, and pagination. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/walmart/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3578,7 +8458,17 @@ public sealed partial class PiloterrClient
         CallAsync("walmart_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Walmart Suggest. Get Walmart.com search autocomplete suggestions for a keyword via browser rendering, with optional US ZIP code localization. Credit cost: 2 credits per call.
+    /// Walmart Seller. Walmart seller by catalog id or URL. Returns the seller profile and one page of that seller's products. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/walmart/seller</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WalmartSellerAsync(WalmartSellerParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("walmart_seller", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Walmart Suggest. Get Walmart.com search autocomplete suggestions for a keyword via browser rendering, with optional US ZIP code localization. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/walmart/suggest</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3588,7 +8478,47 @@ public sealed partial class PiloterrClient
         CallAsync("walmart_suggest", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Website Antibot. Detect which anti-bot protection protects a website before you scrape. Get the vendor, confidence level, and matching clues from a single URL check. Credit cost: 1 credit per call.
+    /// War on the Rocks Article. Read one War on the Rocks story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/warontherocks/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WarontherocksArticleAsync(WarontherocksArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("warontherocks_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// War on the Rocks Search. List War on the Rocks stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/warontherocks/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WarontherocksSearchAsync(WarontherocksSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("warontherocks_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Washington Post Article. Read one The Washington Post story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/washingtonpost/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WashingtonpostArticleAsync(WashingtonpostArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("washingtonpost_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// The Washington Post Search. List The Washington Post stories from the front page, a section URL, or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/washingtonpost/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WashingtonpostSearchAsync(WashingtonpostSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("washingtonpost_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Website Antibot. Detect which anti-bot protection protects a website before you scrape. Get the vendor, confidence level, and matching clues from a single URL check. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET /v2/website/antibot</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3598,7 +8528,7 @@ public sealed partial class PiloterrClient
         CallAsync("website_antibot", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Website Crawler. Fetch public pages with fast HTTP crawling (no JavaScript). Best first choice for static or server-rendered HTML; use Rendering or WebUnlocker when JS or anti-bot blocks you. Credit cost: 1 credit per call.
+    /// Website Crawler. Fetch public pages with fast HTTP crawling (no JavaScript). Best first choice for static or server-rendered HTML; use Rendering or WebUnlocker when JS or anti-bot blocks you. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/website/crawler</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3608,7 +8538,7 @@ public sealed partial class PiloterrClient
         CallAsync("website_crawler", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Website Email Phone Extractor. Extract emails and phone numbers from websites for comprehensive contact details, including social media profiles across 12+ platforms. Credit cost: 1 credit per call.
+    /// Website Email Phone Extractor. Extract emails and phone numbers from websites for comprehensive contact details, including social media profiles across 12+ platforms. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/website/email_phone_extractor</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3618,7 +8548,7 @@ public sealed partial class PiloterrClient
         CallAsync("website_email_phone_extractor", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Website Rendering. Render JavaScript-heavy pages in a headless browser and return post-render HTML. Use when Crawler returns empty DOM; escalate to WebUnlocker if bot protection blocks the session. Credit cost: 2 credits per call.
+    /// Website Rendering. Render JavaScript-heavy pages in a headless browser and return post-render HTML. Use when Crawler returns empty DOM; escalate to WebUnlocker if bot protection blocks the session. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/website/rendering</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3628,7 +8558,7 @@ public sealed partial class PiloterrClient
         CallAsync("website_rendering", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Website Screenshot. Browser-like Screenshot API that captures webpages as PNG/JPEG/WebP or PDF for previews, QA, reporting, monitoring, and archiving no headless setup. Credit cost: 2 credits per call.
+    /// Website Screenshot. Browser-like Screenshot API that captures webpages as PNG/JPEG/WebP or PDF for previews, QA, reporting, monitoring, and archiving no headless setup. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/website/screenshot</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3638,7 +8568,7 @@ public sealed partial class PiloterrClient
         CallAsync("website_screenshot", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Website Technology. Identify the technologies behind any website CMS, frameworks, analytics, CDN, hosting, and more, for competitive market analysis and technological insight. Credit cost: 1 credit per call.
+    /// Website Technology. Identify the technologies behind any website CMS, frameworks, analytics, CDN, hosting, and more, for competitive market analysis and technological insight. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/website/technology</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3648,7 +8578,7 @@ public sealed partial class PiloterrClient
         CallAsync("website_technology", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Website WebUnlocker. Bypass advanced anti-bot systems (Cloudflare, DataDome, Akamai, PerimeterX) on whitelisted domains. Combines browser rendering and unlock tooling; use after Crawler and Rendering fail. Credit cost: 3 credits per call.
+    /// Website WebUnlocker. Bypass advanced anti-bot systems (Cloudflare, DataDome, Akamai, PerimeterX) on whitelisted domains. Combines browser rendering and unlock tooling; use after Crawler and Rendering fail. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/website/webunlocker</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3658,7 +8588,7 @@ public sealed partial class PiloterrClient
         CallAsync("website_webunlocker", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Weibo Post Info. Retrieve one public Weibo post by post id, including text, images, publish time, engagement counts, and author profile. Credit cost: 2 credits per call.
+    /// Weibo Post Info. Retrieve one public Weibo post by post id, including text, images, publish time, engagement counts, and author profile. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/weibo/post/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3668,7 +8598,7 @@ public sealed partial class PiloterrClient
         CallAsync("weibo_post_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Weibo Search. Search public Weibo posts by keywords. Each post includes the author, text, publish time, engagement counts, image, and video link. Credit cost: 2 credits per call.
+    /// Weibo Search. Search public Weibo posts by keywords. Each post includes the author, text, publish time, engagement counts, image, and video link. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/weibo/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3678,7 +8608,7 @@ public sealed partial class PiloterrClient
         CallAsync("weibo_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Welcome to the Jungle Company. Welcome to the Jungle company profile: headcount, offices, sectors and website (1 credit). Credit cost: 1 credit per call.
+    /// Welcome to the Jungle Company. Welcome to the Jungle company profile: headcount, offices, sectors and website (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/welcometothejungle/company</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3688,7 +8618,7 @@ public sealed partial class PiloterrClient
         CallAsync("welcometothejungle_company", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Welcome to the Jungle Search. Search Welcome to the Jungle jobs. Returns offer cards and pagination (1 credit). Credit cost: 1 credit per call.
+    /// Welcome to the Jungle Search. Search Welcome to the Jungle jobs. Returns offer cards and pagination (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/welcometothejungle/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3698,7 +8628,7 @@ public sealed partial class PiloterrClient
         CallAsync("welcometothejungle_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Wellfound Company Info. Retrieve startup and company data from Wellfound (formerly AngelList), including description, funding, team size, hiring status, and social links. Credit cost: 1 credit per call.
+    /// Wellfound Company Info. Retrieve startup and company data from Wellfound (formerly AngelList), including description, funding, team size, hiring status, and social links. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/wellfound/company/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3708,7 +8638,67 @@ public sealed partial class PiloterrClient
         CallAsync("wellfound_company_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// X Post Info (twitter). X Post Info API: fetch public tweet data (text, likes, retweets, views, media) from a status URL or tweet ID via browser rendering. Credit cost: 2 credits per call.
+    /// Whatnot Product. Get one Whatnot listing, including price, seller, and the created date when the page prints one. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/whatnot/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WhatnotProductAsync(WhatnotProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("whatnot_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Whatnot Search. List Whatnot live shows and product listings for a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/whatnot/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WhatnotSearchAsync(WhatnotSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("whatnot_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Willhaben Ad. Read one willhaben ad, including its price, location, published date, description, images, and seller. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/willhaben/ad</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WillhabenAdAsync(WillhabenAdParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("willhaben_ad", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Willhaben Search. List willhaben classifieds for a keyword or a search URL, with price, location, and the date the card publishes. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/willhaben/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WillhabenSearchAsync(WillhabenSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("willhaben_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Worten Product. Read one Worten Portugal product from its URL. Returns the brand, the stock, the GTIN, and the printed discount. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/worten/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WortenProductAsync(WortenProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("worten_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Worten Search. Search Worten Portugal by keyword or search URL. Returns the current price, the struck price, and the printed discount. Credit cost: 200 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/worten/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> WortenSearchAsync(WortenSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("worten_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// X Post Info (twitter). X Post Info API: fetch public tweet data (text, likes, retweets, views, media) from a status URL or tweet ID via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/x/post/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3718,7 +8708,7 @@ public sealed partial class PiloterrClient
         CallAsync("x_post_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// X Profile Info (twitter). X Profile Info API: fetch public X/Twitter profile data (bio, followers, verification, avatars) from a username or URL via browser rendering. Credit cost: 2 credits per call.
+    /// X Profile Info (twitter). X Profile Info API: fetch public X/Twitter profile data (bio, followers, verification, avatars) from a username or URL via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/x/profile/info</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3728,7 +8718,7 @@ public sealed partial class PiloterrClient
         CallAsync("x_profile_info", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Yahoo Search. Query Yahoo via API and retrieve structured organic results with country and language. Credit cost: 1 credit per call.
+    /// Yahoo Search. Query Yahoo via API and retrieve structured organic results with country and language. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/yahoo/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3738,7 +8728,47 @@ public sealed partial class PiloterrClient
         CallAsync("yahoo_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Yellowpages Business. Extract a full Yellow Pages business profile from a listing URL, including phone, website, categories, and ratings via browser rendering. Credit cost: 2 credits per call.
+    /// Yahoo Finance Article. Read one Yahoo Finance story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/yahoofinance/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> YahoofinanceArticleAsync(YahoofinanceArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("yahoofinance_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Yahoo Finance Search. List Yahoo Finance stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/yahoofinance/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> YahoofinanceSearchAsync(YahoofinanceSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("yahoofinance_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Yahoo Sports Article. Read one Yahoo Sports story: headline, byline, timestamps, and paragraphs. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/yahoosports/article</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> YahoosportsArticleAsync(YahoosportsArticleParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("yahoosports_article", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Yahoo Sports Search. List Yahoo Sports stories from the front page or a keyword. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/yahoosports/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> YahoosportsSearchAsync(YahoosportsSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("yahoosports_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Yellowpages Business. Extract a full Yellow Pages business profile from a listing URL, including phone, website, categories, and ratings via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/yellowpages/business</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3748,7 +8778,7 @@ public sealed partial class PiloterrClient
         CallAsync("yellowpages_business", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Yellowpages Search. Search Yellow Pages businesses from a full search URL and retrieve names, phones, addresses, ratings, opening hours, and pagination via browser rendering. Credit cost: 2 credits per call.
+    /// Yellowpages Search. Search Yellow Pages businesses from a full search URL and retrieve names, phones, addresses, ratings, opening hours, and pagination via browser rendering. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/yellowpages/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3758,7 +8788,7 @@ public sealed partial class PiloterrClient
         CallAsync("yellowpages_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Yelp Business. Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status. Credit cost: 2 credits per call.
+    /// Yelp Business. Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/yelp/business</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3768,7 +8798,7 @@ public sealed partial class PiloterrClient
         CallAsync("yelp_business", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Yelp Reviews. Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos. Credit cost: 2 credits per call.
+    /// Yelp Reviews. Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/yelp/reviews</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3778,7 +8808,7 @@ public sealed partial class PiloterrClient
         CallAsync("yelp_reviews", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Yelp Search. Search Yelp by keyword and location and retrieve paginated business cards with ratings, categories, photos, and sponsored flags. Credit cost: 2 credits per call.
+    /// Yelp Search. Search Yelp by keyword and location and retrieve paginated business cards with ratings, categories, photos, and sponsored flags. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/yelp/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3788,7 +8818,27 @@ public sealed partial class PiloterrClient
         CallAsync("yelp_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zap Imóveis Ad. Get a full Zap Imóveis listing by URL: price, IPTU, features, coordinates, images, and publisher (1 credit). Credit cost: 1 credit per call.
+    /// Zalando Product. Read a Zalando product page. The shop and the currency follow the URL host. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/zalando/product</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ZalandoProductAsync(ZalandoProductParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("zalando_product", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Zalando Search. Search a Zalando country shop. region is the host suffix (at, be, bg, ch, co.uk, cz, de, dk, ee, es, fi, fr, gr, hr, hu, ie, it, lt, lu, lv, nl, no, pl, pt, ro, se, si, sk). A keyword opens that shop. A full URL keeps its host. Credit cost: 100 credits per call.
+    /// </summary>
+    /// <remarks><c>GET / POST /v2/zalando/search</c></remarks>
+    /// <param name="parameters">Endpoint parameters.</param>
+    /// <param name="options">Per-request options.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    public Task<ApiResponse> ZalandoSearchAsync(ZalandoSearchParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
+        CallAsync("zalando_search", parameters, options, cancellationToken);
+
+    /// <summary>
+    /// Zap Imóveis Ad. Get a full Zap Imóveis listing by URL: price, IPTU, features, coordinates, images, and publisher (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zapimoveis/ad</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3798,7 +8848,7 @@ public sealed partial class PiloterrClient
         CallAsync("zapimoveis_ad", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zap Imóveis Search. Search Zap Imóveis listings by city or search URL. Returns prices, IPTU, condominium fees, rooms, and pagination (1 credit). Credit cost: 1 credit per call.
+    /// Zap Imóveis Search. Search Zap Imóveis listings by city or search URL. Returns prices, IPTU, condominium fees, rooms, and pagination (100 credits). Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zapimoveis/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3808,7 +8858,7 @@ public sealed partial class PiloterrClient
         CallAsync("zapimoveis_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zazzle Product. Fetch one Zazzle product by its product URL or by a slug that ends in the numeric product id. Credit cost: 2 credits per call.
+    /// Zazzle Product. Fetch one Zazzle product by its product URL or by a slug that ends in the numeric product id. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zazzle/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3818,7 +8868,7 @@ public sealed partial class PiloterrClient
         CallAsync("zazzle_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zazzle Search. Search Zazzle products by keyword. page maps to the pg parameter. Prices are a number plus a display string. Credit cost: 1 credit per call.
+    /// Zazzle Search. Search Zazzle products by keyword. page maps to the pg parameter. Prices are a number plus a display string. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zazzle/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3828,7 +8878,7 @@ public sealed partial class PiloterrClient
         CallAsync("zazzle_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zillow Property. Extract full property details from a Zillow homedetails URL, including specs, photos, schools, tax history, and agent attribution. Credit cost: 3 credits per call.
+    /// Zillow Property. Extract full property details from a Zillow homedetails URL, including specs, photos, schools, tax history, and agent attribution. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zillow/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3838,7 +8888,7 @@ public sealed partial class PiloterrClient
         CallAsync("zillow_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zillow Search. Search Zillow listings from a search or map URL and retrieve prices, beds, baths, coordinates, and listing status. Credit cost: 3 credits per call.
+    /// Zillow Search. Search Zillow listings from a search or map URL and retrieve prices, beds, baths, coordinates, and listing status. Credit cost: 300 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zillow/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3848,7 +8898,7 @@ public sealed partial class PiloterrClient
         CallAsync("zillow_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ZonaProp Property. Read one ZonaProp listing from its URL. You get the asking price in USD or ARS, the address, and the publisher. Credit cost: 2 credits per call.
+    /// ZonaProp Property. Read one ZonaProp listing from its URL. You get the asking price in USD or ARS, the address, and the publisher. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zonaprop/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3858,7 +8908,7 @@ public sealed partial class PiloterrClient
         CallAsync("zonaprop_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// ZonaProp Search. Search ZonaProp for apartments or houses in an Argentine city. Page with pagina. A few featured ads can repeat. Development projects priced 'from' are left out. Credit cost: 2 credits per call.
+    /// ZonaProp Search. Search ZonaProp for apartments or houses in an Argentine city. Page with pagina. A few featured ads can repeat. Development projects priced 'from' are left out. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zonaprop/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3868,7 +8918,7 @@ public sealed partial class PiloterrClient
         CallAsync("zonaprop_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zoopla Property. Extract full property details from a Zoopla listing URL, including price, specs, photo gallery, EPC rating, coordinates, and agent data. Credit cost: 2 credits per call.
+    /// Zoopla Property. Extract full property details from a Zoopla listing URL, including price, specs, photo gallery, EPC rating, coordinates, and agent data. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zoopla/property</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3878,7 +8928,7 @@ public sealed partial class PiloterrClient
         CallAsync("zoopla_property", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zoopla Search. Search Zoopla listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Credit cost: 2 credits per call.
+    /// Zoopla Search. Search Zoopla listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zoopla/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3888,7 +8938,7 @@ public sealed partial class PiloterrClient
         CallAsync("zoopla_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zooplus Product. Read one Zooplus product by id or URL, in the region of that shop. Variants keep their own price and EAN. Credit cost: 1 credit per call.
+    /// Zooplus Product. Read one Zooplus product by id or URL, in the region of that shop. Variants keep their own price and EAN. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zooplus/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3898,7 +8948,7 @@ public sealed partial class PiloterrClient
         CallAsync("zooplus_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zooplus Search. Search a Zooplus country shop by keyword. Region defaults to France. Page through food, litter, and accessory cards with local prices. Credit cost: 1 credit per call.
+    /// Zooplus Search. Search a Zooplus country shop by keyword. Region defaults to France. Page through food, litter, and accessory cards with local prices. Credit cost: 100 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zooplus/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3908,7 +8958,7 @@ public sealed partial class PiloterrClient
         CallAsync("zooplus_search", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zoro Product. Get a Zoro product page: title, brand, USD price, Zoro number, manufacturer number, images, and specifications. Credit cost: 2 credits per call.
+    /// Zoro Product. Get a Zoro product page: title, brand, USD price, Zoro number, manufacturer number, images, and specifications. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zoro/product</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>
@@ -3918,7 +8968,7 @@ public sealed partial class PiloterrClient
         CallAsync("zoro_product", parameters, options, cancellationToken);
 
     /// <summary>
-    /// Zoro Search. Search Zoro by keyword or category URL. Returns product cards with USD price, brand, Zoro number, and pagination. Credit cost: 2 credits per call.
+    /// Zoro Search. Search Zoro by keyword or category URL. Returns product cards with USD price, brand, Zoro number, and pagination. Credit cost: 200 credits per call.
     /// </summary>
     /// <remarks><c>GET / POST /v2/zoro/search</c></remarks>
     /// <param name="parameters">Endpoint parameters.</param>

@@ -4,7 +4,7 @@
     <AssemblyName>Piloterr</AssemblyName>
     <RootNamespace>Piloterr</RootNamespace>
     <PackageId>Piloterr</PackageId>
-    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionPrefix>0.2.0</VersionPrefix>
     <Title>Piloterr .NET SDK</Title>
     <Authors>Piloterr</Authors>
     <Company>Piloterr</Company>

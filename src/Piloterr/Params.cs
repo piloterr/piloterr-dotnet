@@ -7,6 +7,82 @@
 namespace Piloterr;
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/abcnetau/article</c>.
+/// </summary>
+public sealed class AbcnetauArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// ABC News Australia article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/abcnetau/search</c>.
+/// </summary>
+public sealed class AbcnetauSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a ABC News Australia URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/aboutyou/product</c>.
 /// </summary>
 public sealed class AboutyouProductParams : IPiloterrParams
@@ -200,6 +276,311 @@ public sealed class ActionSearchParams : IPiloterrParams
         yield return new("region", Region);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/actuenvironnement/article</c>.
+/// </summary>
+public sealed class ActuenvironnementArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Actu-Environnement article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/actuenvironnement/search</c>.
+/// </summary>
+public sealed class ActuenvironnementSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Actu-Environnement URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/adidas/product</c>.
+/// </summary>
+public sealed class AdidasProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// adidas.fr product URL (/{slug}/{id}.html).
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store. fr is adidas.fr. Default: "fr".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/adidas/search</c>.
+/// </summary>
+public sealed class AdidasSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or an adidas.fr search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store. fr is the French adidas.fr store. Default: "fr".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Overrides start on a search URL.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed search. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/aeromotors/product</c>.
+/// </summary>
+public sealed class AeromotorsProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full aeromotors.fi product URL. Example: https://aeromotors.fi/tuote/2990402/80303-fae Default: "https://aeromotors.fi/tuote/2990402/80303-fae".
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed part. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/aeromotors/search</c>.
+/// </summary>
+public sealed class AeromotorsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Parts keyword or an aeromotors.fi search URL. Example: bosch Default: "bosch".
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 1
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed parts. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/aida/search</c>.
+/// </summary>
+public sealed class AidaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Optional. A finder URL on aida.de. Example: https://www.aida.de/finden?duration=1-5&amp;sortCriteria=DepartureDate&amp;sortDirection=Asc. Empty uses that short-cruise departure search.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Optional. Page number starting at 1. Replaces p on the finder URL. Defaults to 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -583,6 +964,82 @@ public sealed class AliexpressStoreProductParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/aljazeera/article</c>.
+/// </summary>
+public sealed class AljazeeraArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Al Jazeera article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/aljazeera/search</c>.
+/// </summary>
+public sealed class AljazeeraSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Al Jazeera URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/allegro/product</c>.
 /// </summary>
 public sealed class AllegroProductParams : IPiloterrParams
@@ -629,6 +1086,82 @@ public sealed class AllegroSearchParams : IPiloterrParams
 
     /// <summary>
     /// Page number for keyword searches (default 1).
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/almonitor/article</c>.
+/// </summary>
+public sealed class AlmonitorArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Al-Monitor article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/almonitor/search</c>.
+/// </summary>
+public sealed class AlmonitorSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Al-Monitor URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
     /// </summary>
     public double? Page { get; init; }
 
@@ -864,6 +1397,94 @@ public sealed class ApartmentsSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/apotea/product</c>.
+/// </summary>
+public sealed class ApoteaProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full apotea.se product URL. Example: https://www.apotea.se/alvedon-filmdragerad-tablett-500-mg-20-st
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/apotea/search</c>.
+/// </summary>
+public sealed class ApoteaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a full apotea.se search URL. Example: alvedon
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Apotea renders one page, so page 2 is 404. Example: 1
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/argenprop/property</c>.
 /// </summary>
 public sealed class ArgenpropPropertyParams : IPiloterrParams
@@ -962,7 +1583,7 @@ public sealed class ArgosProductParams : IPiloterrParams
     public required string Query { get; init; }
 
     /// <summary>
-    /// When true, return raw HTML.
+    /// When true, return raw HTML as {"result": "..."}.
     /// </summary>
     public bool? ReturnPageSource { get; init; }
 
@@ -1033,6 +1654,82 @@ public sealed class ArgosSearchParams : IPiloterrParams
         yield return new("query", Query);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/arstechnica/article</c>.
+/// </summary>
+public sealed class ArstechnicaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Ars Technica article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/arstechnica/search</c>.
+/// </summary>
+public sealed class ArstechnicaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Ars Technica URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -1116,6 +1813,182 @@ public sealed class ArxivSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/asahi/article</c>.
+/// </summary>
+public sealed class AsahiArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Asahi Shimbun article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/asahi/search</c>.
+/// </summary>
+public sealed class AsahiSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Asahi Shimbun URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/asos/product</c>.
+/// </summary>
+public sealed class AsosProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// ASOS product URL (/prd/{id}) or a numeric product id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store used when query is a numeric id. fr (default), gb, uk, es, de, au, dk, it, nl, pl, us, se. A full URL keeps its own store. Default: "fr".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/asos/search</c>.
+/// </summary>
+public sealed class AsosSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or an ASOS search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store. fr (default), es, de, au, dk, it, nl, pl, us, se. gb and uk are the UK store with no path prefix. Default: "fr".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Overrides the page already present in a search URL.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed search. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/auchan/product</c>.
 /// </summary>
 public sealed class AuchanProductParams : IPiloterrParams
@@ -1162,6 +2035,82 @@ public sealed class AuchanSearchParams : IPiloterrParams
 
     /// <summary>
     /// Page number for paginated search results. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/autoblog/article</c>.
+/// </summary>
+public sealed class AutoblogArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Autoblog article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/autoblog/search</c>.
+/// </summary>
+public sealed class AutoblogSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Autoblog URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
     /// </summary>
     public double? Page { get; init; }
 
@@ -1242,7 +2191,7 @@ public sealed class AutodocProductRelatedParams : IPiloterrParams
     public required double MakerId { get; init; }
 
     /// <summary>
-    /// Required. pkw (passenger cars) or lkw (commercial). Must match the compatibility row. Default: "pkw".
+    /// Required. pkw (passenger cars) or lkw (commercial). Must match the compatibility row.
     /// </summary>
     public required string VehicleType { get; init; }
 
@@ -1639,6 +2588,234 @@ public sealed class AutotraderSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/bbc/article</c>.
+/// </summary>
+public sealed class BbcArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// BBC article URL from search, for example https://www.bbc.com/news/articles/cmkgk17zkgqeo.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bbc/search</c>.
+/// </summary>
+public sealed class BbcSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a BBC section URL, or empty for the BBC News front.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number for a keyword search. Starts at 1. Example: 2. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bellingcat/article</c>.
+/// </summary>
+public sealed class BellingcatArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Bellingcat article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bellingcat/search</c>.
+/// </summary>
+public sealed class BellingcatSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Bellingcat URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/benzinga/article</c>.
+/// </summary>
+public sealed class BenzingaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Benzinga article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/benzinga/search</c>.
+/// </summary>
+public sealed class BenzingaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Benzinga URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/bestbuy/product</c>.
 /// </summary>
 public sealed class BestbuyProductParams : IPiloterrParams
@@ -1786,6 +2963,152 @@ public sealed class BestbuySearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/betalist/search</c>.
+/// </summary>
+public sealed class BetalistSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A keyword or a BetaList listing URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/betalist/startup</c>.
+/// </summary>
+public sealed class BetalistStartupParams : IPiloterrParams
+{
+    /// <summary>
+    /// A BetaList startup slug or profile URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bfmtv/article</c>.
+/// </summary>
+public sealed class BfmtvArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// BFM Économie article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bfmtv/search</c>.
+/// </summary>
+public sealed class BfmtvSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a BFM Économie URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/bhphotovideo/product</c>.
 /// </summary>
 public sealed class BhphotovideoProductParams : IPiloterrParams
@@ -1874,6 +3197,258 @@ public sealed class BhphotovideoSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/bigmat/product</c>.
+/// </summary>
+public sealed class BigmatProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full product URL on a BigMat country site
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Ignored when query is a URL. The country is read from the host.
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// Return the page HTML on crawled sites. Spain and Portugal return 400.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bigmat/search</c>.
+/// </summary>
+public sealed class BigmatSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product keyword. Example: ciment
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// fr, be, it, es, pt, or cz. Default fr. Default: "fr".
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Spain and Portugal return 20 products per page and publish total_results.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML on crawled sites. Spain and Portugal return 400.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bild/article</c>.
+/// </summary>
+public sealed class BildArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Bild article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bild/search</c>.
+/// </summary>
+public sealed class BildSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Bild URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/billboard/article</c>.
+/// </summary>
+public sealed class BillboardArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Billboard article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/billboard/search</c>.
+/// </summary>
+public sealed class BillboardSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Billboard URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/bing/search</c>.
 /// </summary>
 public sealed class BingSearchParams : IPiloterrParams
@@ -1944,6 +3519,82 @@ public sealed class BingSearchParams : IPiloterrParams
         yield return new("lon", Lon);
         yield return new("mkt", Mkt);
         yield return new("cc", Cc);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/biopharmadive/article</c>.
+/// </summary>
+public sealed class BiopharmadiveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// BioPharma Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/biopharmadive/search</c>.
+/// </summary>
+public sealed class BiopharmadiveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a BioPharma Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -2042,6 +3693,334 @@ public sealed class BitibaSearchParams : IPiloterrParams
     {
         yield return new("query", Query);
         yield return new("region", Region);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bland/ad</c>.
+/// </summary>
+public sealed class BlandAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full bland.is ad URL. Example: https://www.bland.is/til-solu/raftaeki/simar-og-fylgihlutir/iphone-17/5307471/
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed object
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bland/search</c>.
+/// </summary>
+public sealed class BlandSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a bland.is search URL. Example: iphone
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed object
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bleacherreport/article</c>.
+/// </summary>
+public sealed class BleacherreportArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Bleacher Report article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bleacherreport/search</c>.
+/// </summary>
+public sealed class BleacherreportSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Bleacher Report URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bleepingcomputer/article</c>.
+/// </summary>
+public sealed class BleepingcomputerArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// BleepingComputer article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bleepingcomputer/search</c>.
+/// </summary>
+public sealed class BleepingcomputerSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a BleepingComputer URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/blocket/ad</c>.
+/// </summary>
+public sealed class BlocketAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full ad URL. Example: https://www.blocket.se/recommerce/forsale/item/28139555
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed ad
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/blocket/search</c>.
+/// </summary>
+public sealed class BlocketSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a full results URL. Example: cykel
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
@@ -2151,6 +4130,728 @@ public sealed class BolSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/booking/attraction/info</c>.
+/// </summary>
+public sealed class BookingAttractionInfoParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. Attraction URL under /attractions/, not a search-results URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Default en-gb.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Default USD.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("language", Language);
+        yield return new("currency", Currency);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/booking/attraction/search</c>.
+/// </summary>
+public sealed class BookingAttractionSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. City name or attractions search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Default en-gb.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Default USD.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Optional. Default 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("language", Language);
+        yield return new("currency", Currency);
+        yield return new("page", Page);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/booking/car/search</c>.
+/// </summary>
+public sealed class BookingCarSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. City name or a Booking cars URL. The value sent is the city or the page URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Send only together with drop_off.
+    /// </summary>
+    public string? PickUp { get; init; }
+
+    /// <summary>
+    /// Optional. Required only when pick_up is set, and it must be after pick_up.
+    /// </summary>
+    public string? DropOff { get; init; }
+
+    /// <summary>
+    /// Optional. Default en-gb.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Default USD.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Optional. Default 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("pick_up", PickUp);
+        yield return new("drop_off", DropOff);
+        yield return new("language", Language);
+        yield return new("currency", Currency);
+        yield return new("page", Page);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/booking/destination/countries</c>.
+/// </summary>
+public sealed class BookingDestinationCountriesParams : IPiloterrParams
+{
+    /// <summary>
+    /// Optional. Default en-gb.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Default 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("language", Language);
+        yield return new("page", Page);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/booking/destination/info</c>.
+/// </summary>
+public sealed class BookingDestinationInfoParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. Country, region, city, district, landmark or airport URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Default en-gb.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Default 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("language", Language);
+        yield return new("page", Page);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/booking/flight/search</c>.
+/// </summary>
+public sealed class BookingFlightSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. IATA pair, or a Booking flights URL. The value sent is the code or the page URL, not an API URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. YYYY-MM-DD. Omit it: the route page still returns fares. If both dates are set, return_date must be after depart.
+    /// </summary>
+    public string? Depart { get; init; }
+
+    /// <summary>
+    /// Optional. YYYY-MM-DD. Omit it for the route fares or a one-way hint. Must be after depart when both are set.
+    /// </summary>
+    public string? ReturnDate { get; init; }
+
+    /// <summary>
+    /// Optional. Default 1. Default: 1.
+    /// </summary>
+    public double? Adults { get; init; }
+
+    /// <summary>
+    /// Optional. Default en-gb.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Default USD.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Optional. Default 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("depart", Depart);
+        yield return new("return_date", ReturnDate);
+        yield return new("adults", Adults);
+        yield return new("language", Language);
+        yield return new("currency", Currency);
+        yield return new("page", Page);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/booking/hotel/info</c>.
+/// </summary>
+public sealed class BookingHotelInfoParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. Full https://www.booking.com/hotel/{country}/{slug} URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Optional. Send only together with check_out.
+    /// </summary>
+    public string? CheckIn { get; init; }
+
+    /// <summary>
+    /// Optional. Required only when check_in is set.
+    /// </summary>
+    public string? CheckOut { get; init; }
+
+    /// <summary>
+    /// Optional. Default 2. Default: 2.
+    /// </summary>
+    public double? Adults { get; init; }
+
+    /// <summary>
+    /// Optional. Default 0. Default: 0.
+    /// </summary>
+    public double? Children { get; init; }
+
+    /// <summary>
+    /// Optional.
+    /// </summary>
+    public string? ChildrenAges { get; init; }
+
+    /// <summary>
+    /// Optional. Default 1. Default: 1.
+    /// </summary>
+    public double? Rooms { get; init; }
+
+    /// <summary>
+    /// Optional. Default en-gb.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Default USD.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("check_in", CheckIn);
+        yield return new("check_out", CheckOut);
+        yield return new("adults", Adults);
+        yield return new("children", Children);
+        yield return new("children_ages", ChildrenAges);
+        yield return new("rooms", Rooms);
+        yield return new("language", Language);
+        yield return new("currency", Currency);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/booking/hotel/reviews</c>.
+/// </summary>
+public sealed class BookingHotelReviewsParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. Hotel URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Default en-gb.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Default 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("language", Language);
+        yield return new("page", Page);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/booking/hotel/search</c>.
+/// </summary>
+public sealed class BookingHotelSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. City name such as Paris, or a Booking city or search URL. A hotel page URL belongs on hotel info.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Optional. YYYY-MM-DD. Send it only together with check_out, otherwise the API returns 400.
+    /// </summary>
+    public string? CheckIn { get; init; }
+
+    /// <summary>
+    /// Optional. YYYY-MM-DD. Required only when check_in is set, and it must be after check_in.
+    /// </summary>
+    public string? CheckOut { get; init; }
+
+    /// <summary>
+    /// Optional. Default 2. Default: 2.
+    /// </summary>
+    public double? Adults { get; init; }
+
+    /// <summary>
+    /// Optional. Default 0. Default: 0.
+    /// </summary>
+    public double? Children { get; init; }
+
+    /// <summary>
+    /// Optional. One age per child. If children is set and this is empty, each child is 8.
+    /// </summary>
+    public string? ChildrenAges { get; init; }
+
+    /// <summary>
+    /// Optional. Default 1. Default: 1.
+    /// </summary>
+    public double? Rooms { get; init; }
+
+    /// <summary>
+    /// Optional. Default en-gb. Unknown code returns 400.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Default USD. Must be 3 letters or the API returns 400.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Optional. Default 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Optional. 0 to 10.
+    /// </summary>
+    public string? MinScore { get; init; }
+
+    /// <summary>
+    /// Optional. 1-5 or any.
+    /// </summary>
+    public string? Stars { get; init; }
+
+    /// <summary>
+    /// Optional. hotels, apartments, hostels, villas, resorts, holiday homes.
+    /// </summary>
+    public string? PropertyType { get; init; }
+
+    /// <summary>
+    /// Optional. price, review_score, distance, class.
+    /// </summary>
+    public string? SortBy { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("check_in", CheckIn);
+        yield return new("check_out", CheckOut);
+        yield return new("adults", Adults);
+        yield return new("children", Children);
+        yield return new("children_ages", ChildrenAges);
+        yield return new("rooms", Rooms);
+        yield return new("language", Language);
+        yield return new("currency", Currency);
+        yield return new("page", Page);
+        yield return new("min_score", MinScore);
+        yield return new("stars", Stars);
+        yield return new("property_type", PropertyType);
+        yield return new("sort_by", SortBy);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/booking/location/search</c>.
+/// </summary>
+public sealed class BookingLocationSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. Place name or a Booking URL. A city URL is read as the place name.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Default en-gb.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter market code. The value sent is the code, for example ar. It does not change the proxy. Booking sets the cookie explicit_language_preference and the Accept-Language header. If language is empty, this also sets the page language. A URL in query is not rewritten. Any other code re…
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("language", Language);
+        yield return new("country", Country);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/boulanger/product</c>.
 /// </summary>
 public sealed class BoulangerProductParams : IPiloterrParams
@@ -2239,29 +4940,54 @@ public sealed class BoulangerSearchParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/brave/search</c>.
+/// Parameters for <c>GET / POST /v2/boursier/article</c>.
 /// </summary>
-public sealed class BraveSearchParams : IPiloterrParams
+public sealed class BoursierArticleParams : IPiloterrParams
 {
     /// <summary>
-    /// The search query to execute on Brave Search. Supports all standard Brave search operators.
+    /// Boursier.com article URL.
     /// </summary>
     public required string Query { get; init; }
 
     /// <summary>
-    /// Page number of results to retrieve. Used for pagination. Default: 1.
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/boursier/search</c>.
+/// </summary>
+public sealed class BoursierSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Boursier.com URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
     /// </summary>
     public double? Page { get; init; }
-
-    /// <summary>
-    /// Country code, for example us, fr, gb, de. Default: "us".
-    /// </summary>
-    public string? Gl { get; init; }
-
-    /// <summary>
-    /// Language code, for example en, fr, de. Default: "en".
-    /// </summary>
-    public string? Hl { get; init; }
 
     /// <summary>
     /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
@@ -2283,8 +5009,381 @@ public sealed class BraveSearchParams : IPiloterrParams
     {
         yield return new("query", Query);
         yield return new("page", Page);
-        yield return new("gl", Gl);
-        yield return new("hl", Hl);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/boursorama/article</c>.
+/// </summary>
+public sealed class BoursoramaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Boursorama article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/boursorama/search</c>.
+/// </summary>
+public sealed class BoursoramaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Boursorama URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/brave/search</c>.
+/// </summary>
+public sealed class BraveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// The search query to execute on Brave Search. Supports all standard Brave search operators.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number of results to retrieve. Used for pagination. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/breakingdefense/article</c>.
+/// </summary>
+public sealed class BreakingdefenseArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Breaking Defense article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/breakingdefense/search</c>.
+/// </summary>
+public sealed class BreakingdefenseSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Breaking Defense URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bricklink/product</c>.
+/// </summary>
+public sealed class BricklinkProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Catalog URL or an item number such as 75192-1.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the catalog HTML instead of the parsed item. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/bricklink/search</c>.
+/// </summary>
+public sealed class BricklinkSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a BrickLink search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// set, part, minifig, book, gear, instruction, or box.
+    /// </summary>
+    public string? ItemType { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the fetched body instead of the parsed listing. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("item_type", ItemType);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/brickwatch/search</c>.
+/// </summary>
+public sealed class BrickwatchSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or an en-FR Brickwatch search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed search. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/brickwatch/set</c>.
+/// </summary>
+public sealed class BrickwatchSetParams : IPiloterrParams
+{
+    /// <summary>
+    /// en-FR Brickwatch set URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed set. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -2437,6 +5536,375 @@ public sealed class BricoramaSearchParams : IPiloterrParams
     {
         yield return new("query", Query);
         yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/businessinsider/article</c>.
+/// </summary>
+public sealed class BusinessinsiderArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Business Insider article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/businessinsider/search</c>.
+/// </summary>
+public sealed class BusinessinsiderSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Business Insider URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/canarymedia/article</c>.
+/// </summary>
+public sealed class CanarymediaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Canary Media article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/canarymedia/search</c>.
+/// </summary>
+public sealed class CanarymediaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Canary Media URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/capital/article</c>.
+/// </summary>
+public sealed class CapitalArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Capital article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/capital/search</c>.
+/// </summary>
+public sealed class CapitalSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Capital URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/capterra/reviews</c>.
+/// </summary>
+public sealed class CapterraReviewsParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product URL or numeric product id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed reviews
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/capterra/search</c>.
+/// </summary>
+public sealed class CapterraSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Category slug or category URL. Example: project-management-software
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/carnival/search</c>.
+/// </summary>
+public sealed class CarnivalSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Carnival cruise search URL. Empty loads https://www.carnival.com/cruise-search. Filter query params such as dest and port are kept.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Only page 1 is a rendered document. A higher page returns 404.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// When true, return the rendered HTML as {"result": "..."} instead of JSON.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -2637,12 +6105,12 @@ public sealed class CastoramaSearchParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/cdiscount/product</c>.
+/// Parameters for <c>GET / POST /v2/cbsnews/article</c>.
 /// </summary>
-public sealed class CdiscountProductParams : IPiloterrParams
+public sealed class CbsnewsArticleParams : IPiloterrParams
 {
     /// <summary>
-    /// Full Cdiscount product page URL.
+    /// CBS News article URL from search.
     /// </summary>
     public required string Query { get; init; }
 
@@ -2665,6 +6133,170 @@ public sealed class CdiscountProductParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cbsnews/search</c>.
+/// </summary>
+public sealed class CbsnewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a CBS News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cbssports/article</c>.
+/// </summary>
+public sealed class CbssportsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// CBS Sports article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cbssports/search</c>.
+/// </summary>
+public sealed class CbssportsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a CBS Sports URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cdiscount/product</c>.
+/// </summary>
+public sealed class CdiscountProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Cdiscount product page URL, a dp.aspx?sku= URL, or the sku itself.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Short product name used in the Cdiscount sku, such as geb. Sent with ean.
+    /// </summary>
+    public string? Name { get; init; }
+
+    /// <summary>
+    /// EAN barcode. With name, the scraper calls https://www.cdiscount.com/dp.aspx?sku={name}{ean}.
+    /// </summary>
+    public string? Ean { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("name", Name);
+        yield return new("ean", Ean);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -2735,6 +6367,59 @@ public sealed class CdiscountSearchParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/celebritycruises/search</c>.
+/// </summary>
+public sealed class CelebritycruisesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A Celebrity Cruises listing URL, or a filter such as destination:CARIB. Empty returns 400. A URL on another host returns 400. A keyword such as Bahamas keeps only cards whose title, ship, departure port, or ports mention that word. The listing page itself ignores search=.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Result page. The listing renders the first batch, so 1 is the only page that returns sailings. Any other positive page returns 404. Zero or a negative value returns 400.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Market for the listing. en_US is the United States listing and the default. en_AU, en_CA, en_GB, en_IE, and nl_NL switch country and currency on www.celebritycruises.com. An unknown value returns 400. A URL that already sets country, or a path such as /aus/en/cruises, is left as given. Default: "en_US".
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Return the rendered HTML instead of the parsed sailings.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("locale", Locale);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -2817,6 +6502,234 @@ public sealed class CentrisSearchParams : IPiloterrParams
         yield return new("query", Query);
         yield return new("page", Page);
         yield return new("language", Language);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cfnewsimmo/article</c>.
+/// </summary>
+public sealed class CfnewsimmoArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// CFNEWS Immo article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cfnewsimmo/search</c>.
+/// </summary>
+public sealed class CfnewsimmoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a CFNEWS Immo URL.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cfodive/article</c>.
+/// </summary>
+public sealed class CfodiveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// CFO Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cfodive/search</c>.
+/// </summary>
+public sealed class CfodiveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a CFO Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/challenges/article</c>.
+/// </summary>
+public sealed class ChallengesArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Challenges article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/challenges/search</c>.
+/// </summary>
+public sealed class ChallengesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Challenges URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -2924,6 +6837,302 @@ public sealed class ChewySearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/chrono24/product</c>.
+/// </summary>
+public sealed class Chrono24ProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Chrono24 listing URL containing --id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the rendered HTML instead of the parsed listing. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/chrono24/search</c>.
+/// </summary>
+public sealed class Chrono24SearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page, starting at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// 30, 60, or 120. Default: 60.
+    /// </summary>
+    public double? PageSize { get; init; }
+
+    /// <summary>
+    /// relevance, price_asc, price_desc, age_desc, or age_asc. Default: "relevance".
+    /// </summary>
+    public string? SortBy { get; init; }
+
+    /// <summary>
+    /// USD, EUR, or GBP. Default: "USD".
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Chrono24 locale, for example en_US or fr_FR. Default: "en_US".
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Maximum listing age in days. 0 means no limit. Default: 0.
+    /// </summary>
+    public double? MaxAgeInDays { get; init; }
+
+    /// <summary>
+    /// Brand label or id. Comma-separated for several.
+    /// </summary>
+    public string? Manufacturer { get; init; }
+
+    /// <summary>
+    /// Model label or id. Submariner sends ids 1 and 838.
+    /// </summary>
+    public string? Model { get; init; }
+
+    /// <summary>
+    /// Reference added to the keyword.
+    /// </summary>
+    public string? ReferenceNumber { get; init; }
+
+    /// <summary>
+    /// Case material label or id.
+    /// </summary>
+    public string? CaseMaterial { get; init; }
+
+    /// <summary>
+    /// Case diameter label or id.
+    /// </summary>
+    public string? CaseDiameter { get; init; }
+
+    /// <summary>
+    /// Dial color label or id.
+    /// </summary>
+    public string? DialColor { get; init; }
+
+    /// <summary>
+    /// Bracelet material label or id.
+    /// </summary>
+    public string? BraceletMaterial { get; init; }
+
+    /// <summary>
+    /// Bracelet color label or id.
+    /// </summary>
+    public string? BraceletColor { get; init; }
+
+    /// <summary>
+    /// Clasp material label or id.
+    /// </summary>
+    public string? ClaspMaterial { get; init; }
+
+    /// <summary>
+    /// Style label or id.
+    /// </summary>
+    public string? Styles { get; init; }
+
+    /// <summary>
+    /// Other attribute label or id.
+    /// </summary>
+    public string? OtherAttributes { get; init; }
+
+    /// <summary>
+    /// Specials label or id.
+    /// </summary>
+    public string? Specials { get; init; }
+
+    /// <summary>
+    /// used or new, or the Chrono24 id.
+    /// </summary>
+    public string? UsedOrNew { get; init; }
+
+    /// <summary>
+    /// Year, or several years separated by commas.
+    /// </summary>
+    public string? Year { get; init; }
+
+    /// <summary>
+    /// Seller country code or label.
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Minimum price in the selected currency.
+    /// </summary>
+    public string? PriceFrom { get; init; }
+
+    /// <summary>
+    /// Maximum price in the selected currency.
+    /// </summary>
+    public string? PriceTo { get; init; }
+
+    /// <summary>
+    /// Return the rendered HTML instead of the parsed object. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("page_size", PageSize);
+        yield return new("sort_by", SortBy);
+        yield return new("currency", Currency);
+        yield return new("language", Language);
+        yield return new("max_age_in_days", MaxAgeInDays);
+        yield return new("manufacturer", Manufacturer);
+        yield return new("model", Model);
+        yield return new("reference_number", ReferenceNumber);
+        yield return new("case_material", CaseMaterial);
+        yield return new("case_diameter", CaseDiameter);
+        yield return new("dial_color", DialColor);
+        yield return new("bracelet_material", BraceletMaterial);
+        yield return new("bracelet_color", BraceletColor);
+        yield return new("clasp_material", ClaspMaterial);
+        yield return new("styles", Styles);
+        yield return new("other_attributes", OtherAttributes);
+        yield return new("specials", Specials);
+        yield return new("used_or_new", UsedOrNew);
+        yield return new("year", Year);
+        yield return new("country", Country);
+        yield return new("price_from", PriceFrom);
+        yield return new("price_to", PriceTo);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/clarin/article</c>.
+/// </summary>
+public sealed class ClarinArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Clarín article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/clarin/search</c>.
+/// </summary>
+public sealed class ClarinSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Clarín URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/clearedjobs/job</c>.
 /// </summary>
 public sealed class ClearedjobsJobParams : IPiloterrParams
@@ -2970,6 +7179,386 @@ public sealed class ClearedjobsSearchParams : IPiloterrParams
 
     /// <summary>
     /// Optional. Only page 1 is available. Example: 1. page=2 returns 404. pagination.next is always null.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/climatehome/article</c>.
+/// </summary>
+public sealed class ClimatehomeArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Climate Home News article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/climatehome/search</c>.
+/// </summary>
+public sealed class ClimatehomeSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Climate Home News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cna/article</c>.
+/// </summary>
+public sealed class CnaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// CNA article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cna/search</c>.
+/// </summary>
+public sealed class CnaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a CNA URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cnbc/article</c>.
+/// </summary>
+public sealed class CnbcArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// CNBC article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cnbc/search</c>.
+/// </summary>
+public sealed class CnbcSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a CNBC URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cnn/article</c>.
+/// </summary>
+public sealed class CnnArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// CNN article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cnn/search</c>.
+/// </summary>
+public sealed class CnnSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a CNN URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cointelegraph/article</c>.
+/// </summary>
+public sealed class CointelegraphArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Cointelegraph article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cointelegraph/search</c>.
+/// </summary>
+public sealed class CointelegraphSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Cointelegraph URL.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
     /// </summary>
     public double? Page { get; init; }
 
@@ -3123,6 +7712,94 @@ public sealed class CoolblueSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/coolshop/product</c>.
+/// </summary>
+public sealed class CoolshopProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full coolshop.is product URL. Example: https://www.coolshop.is/vara/lego-lego-iconic-festive-gingerbread-house-40809/23T87K/
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/coolshop/search</c>.
+/// </summary>
+public sealed class CoolshopSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product keywords or a coolshop.is search URL. Example: lego
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. The shop returns the first screen. Example: 1
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/copart/lot</c>.
 /// </summary>
 public sealed class CopartLotParams : IPiloterrParams
@@ -3214,6 +7891,135 @@ public sealed class CopartSearchParams : IPiloterrParams
     {
         yield return new("query", Query);
         yield return new("region", Region);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/corriere/article</c>.
+/// </summary>
+public sealed class CorriereArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Corriere della Sera article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/corriere/search</c>.
+/// </summary>
+public sealed class CorriereSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Corriere della Sera URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/costacrociere/search</c>.
+/// </summary>
+public sealed class CostacrociereSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Optional. A keyword such as Savona or Southampton, or a listing URL on costacrociere.it. A port name prefers the embark port. If that market has no departure from the port, the match can be a call. The UK index has no Southampton embarkation, so Southampton matches the call at Southampton | London…
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Market index. One of de_AT, de_DE, en_GB, en_US, es_ES, fr_FR, it_IT, nl_NL. Default it_IT. Default: "it_IT".
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Each page has 20 sailings. Below 1 returns 400. Past the last page returns 404.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the index payload instead of the parsed sailings.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("locale", Locale);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
@@ -3316,6 +8122,152 @@ public sealed class CostcoSearchParams : IPiloterrParams
         yield return new("region", Region);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/courthousenews/article</c>.
+/// </summary>
+public sealed class CourthousenewsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Courthouse News article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/courthousenews/search</c>.
+/// </summary>
+public sealed class CourthousenewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Courthouse News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/craigslist/ad</c>.
+/// </summary>
+public sealed class CraigslistAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Craigslist ad URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/craigslist/search</c>.
+/// </summary>
+public sealed class CraigslistSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Craigslist search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -3439,7 +8391,7 @@ public sealed class CrunchbaseFundingRoundParams : IPiloterrParams
 public sealed class CrunchbaseFundingRoundsParams : IPiloterrParams
 {
     /// <summary>
-    /// Filter funding rounds announced within the last N days. Default: 1.
+    /// Filter funding rounds announced within the last N days. Default: 0.
     /// </summary>
     public double? DaysSinceAnnouncement { get; init; }
 
@@ -3633,6 +8585,474 @@ public sealed class CulturaSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/cyberscoop/article</c>.
+/// </summary>
+public sealed class CyberscoopArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// CyberScoop article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cyberscoop/search</c>.
+/// </summary>
+public sealed class CyberscoopSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a CyberScoop URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cybersecuritydive/article</c>.
+/// </summary>
+public sealed class CybersecuritydiveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Cybersecurity Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/cybersecuritydive/search</c>.
+/// </summary>
+public sealed class CybersecuritydiveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Cybersecurity Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/daft/property</c>.
+/// </summary>
+public sealed class DaftPropertyParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full daft.ie property URL, the url field from a search result
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed property
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/daft/search</c>.
+/// </summary>
+public sealed class DaftSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Location slug or a daft.ie results URL. Example: dublin
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// sale, rent, share, new, commercial_sale, or commercial_rent. Default sale. Ignored when query is a URL. Default: "sale".
+    /// </summary>
+    public string? Section { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("section", Section);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/dailydev/post</c>.
+/// </summary>
+public sealed class DailydevPostParams : IPiloterrParams
+{
+    /// <summary>
+    /// A daily.dev post URL, slug, or id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/dailydev/search</c>.
+/// </summary>
+public sealed class DailydevSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A keyword or a daily.dev tag, source, or squad URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/dailymaverick/article</c>.
+/// </summary>
+public sealed class DailymaverickArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Daily Maverick article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/dailymaverick/search</c>.
+/// </summary>
+public sealed class DailymaverickSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Daily Maverick URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/darkreading/article</c>.
+/// </summary>
+public sealed class DarkreadingArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Dark Reading article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/darkreading/search</c>.
+/// </summary>
+public sealed class DarkreadingSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Dark Reading URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/darty/product</c>.
 /// </summary>
 public sealed class DartyProductParams : IPiloterrParams
@@ -3731,6 +9151,240 @@ public sealed class DatasetsLinkedinCompanyParams : IPiloterrParams
     /// <inheritdoc />
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/dba/ad</c>.
+/// </summary>
+public sealed class DbaAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full ad URL. Example: https://www.dba.dk/recommerce/forsale/item/26892479
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed ad
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/dba/search</c>.
+/// </summary>
+public sealed class DbaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a full results URL. Example: cykel
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/deadline/article</c>.
+/// </summary>
+public sealed class DeadlineArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Deadline article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/deadline/search</c>.
+/// </summary>
+public sealed class DeadlineSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Deadline URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/dealseek/deal</c>.
+/// </summary>
+public sealed class DealseekDealParams : IPiloterrParams
+{
+    /// <summary>
+    /// Deal URL or ASIN.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/dealseek/search</c>.
+/// </summary>
+public sealed class DealseekSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a DealSeek listing URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -3838,6 +9492,753 @@ public sealed class DecathlonSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/decrypt/article</c>.
+/// </summary>
+public sealed class DecryptArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Decrypt article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/decrypt/search</c>.
+/// </summary>
+public sealed class DecryptSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Decrypt URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/defensenews/article</c>.
+/// </summary>
+public sealed class DefensenewsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Defense News article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/defensenews/search</c>.
+/// </summary>
+public sealed class DefensenewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Defense News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/democracynow/article</c>.
+/// </summary>
+public sealed class DemocracynowArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Democracy Now article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/democracynow/search</c>.
+/// </summary>
+public sealed class DemocracynowSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Democracy Now URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/depop/product</c>.
+/// </summary>
+public sealed class DepopProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// A depop.com /products/{slug}/ URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/depop/search</c>.
+/// </summary>
+public sealed class DepopSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a depop.com search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Location: au, ca, de, fr, gb, ie, it, nz, or us. Default fr. Default: "fr".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Only page 1 is served. A higher page returns 400.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed cards. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/despegar/ad</c>.
+/// </summary>
+public sealed class DespegarAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. Full Despegar detail URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Default es-AR. Aliases: es, en, pt, ar.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Three letters, for example ARS. Used only when the page does not show a currency.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter site code, for example ar. A full URL in query is left unchanged.
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("language", Language);
+        yield return new("currency", Currency);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/despegar/flight/search</c>.
+/// </summary>
+public sealed class DespegarFlightSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// IATA pair, city pair, or a Despegar flights URL. The value sent is the code or the page URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. YYYY-MM-DD, today or later. Checked only. The fares still come from the route page. A past date returns 400.
+    /// </summary>
+    public string? Depart { get; init; }
+
+    /// <summary>
+    /// Optional. Send it only together with depart. It must be after depart. It does not switch the page to a dated shop search.
+    /// </summary>
+    public string? ReturnDate { get; init; }
+
+    /// <summary>
+    /// Optional. Must be at least 1. The route page does not filter by passenger count.
+    /// </summary>
+    public double? Adults { get; init; }
+
+    /// <summary>
+    /// Optional. Default es-AR. Aliases: es, en, pt, ar.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Three letters. Used when a fare card does not show a currency. Fallback USD.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the locale. A full URL in query is left unchanged. Any other code returns 400.
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("depart", Depart);
+        yield return new("return_date", ReturnDate);
+        yield return new("adults", Adults);
+        yield return new("language", Language);
+        yield return new("currency", Currency);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/despegar/hotel/rooms</c>.
+/// </summary>
+public sealed class DespegarHotelRoomsParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. Despegar detail URL, or the numeric hotel id. The value sent is the URL or the id, not an API URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Required when query is a hotel id. YYYY-MM-DD, today or later. Send it with check_out.
+    /// </summary>
+    public string? CheckIn { get; init; }
+
+    /// <summary>
+    /// Required when query is a hotel id. YYYY-MM-DD, after check_in.
+    /// </summary>
+    public string? CheckOut { get; init; }
+
+    /// <summary>
+    /// Optional. Default 2. Used when query is a hotel id. The detail URL already contains the occupancy. Default: 2.
+    /// </summary>
+    public double? Adults { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter site code, for example ar. It does not change the proxy and does not rewrite a detail URL. When query is only a hotel id, ar uses despegar.com.ar and mx uses despegar.com.mx. Any other code returns 400.
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("check_in", CheckIn);
+        yield return new("check_out", CheckOut);
+        yield return new("adults", Adults);
+        yield return new("country", Country);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/despegar/location/search</c>.
+/// </summary>
+public sealed class DespegarLocationSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. Place name, or a Despegar results URL. The value sent is the name or the page URL, not an API URL. A results URL is reduced to the place id in the path. A detail URL with only a hotel number returns 400.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Default es-AR. Aliases: es, en, pt, ar. Unknown code returns 400.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the locale. A full URL in query is left unchanged. Any other code returns 400.
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("language", Language);
+        yield return new("country", Country);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/despegar/search</c>.
+/// </summary>
+public sealed class DespegarSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. City name, or a Despegar accommodations URL. The value sent is the city or the page URL, not an API URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. YYYY-MM-DD, today or later. Send it only together with check_out.
+    /// </summary>
+    public string? CheckIn { get; init; }
+
+    /// <summary>
+    /// Optional. Must be after check_in when both are set.
+    /// </summary>
+    public string? CheckOut { get; init; }
+
+    /// <summary>
+    /// Optional. Default 2. Must be at least 1. Default: 2.
+    /// </summary>
+    public double? Adults { get; init; }
+
+    /// <summary>
+    /// Optional. Default 0. Default: 0.
+    /// </summary>
+    public double? Children { get; init; }
+
+    /// <summary>
+    /// Optional. Comma-separated ages, one per child. If children is set and this is empty, each child is 8.
+    /// </summary>
+    public string? ChildrenAges { get; init; }
+
+    /// <summary>
+    /// Optional. Keep hotels whose star count is exactly this value: 1, 2, 3, 4 or 5. Empty keeps every hotel on the page.
+    /// </summary>
+    public string? Stars { get; init; }
+
+    /// <summary>
+    /// Optional. Three letters, for example ARS. Used only when the card does not show a currency. It is not added to the URL. Prices on despegar.com.ar are usually ARS.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Optional. price, review_score, or rating. Empty keeps the page order. Other values are ignored.
+    /// </summary>
+    public string? SortBy { get; init; }
+
+    /// <summary>
+    /// Optional. Keep only the first N hotels of this page. Empty returns the full page, up to 21. There is no default of 20.
+    /// </summary>
+    public double? MaxResults { get; init; }
+
+    /// <summary>
+    /// Optional. Page number. Despegar returns up to 21 hotels per page. Default 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Optional. Default es-AR. Aliases: es, en, pt, ar. Unknown code returns 400. If set, it wins over the locale implied by country.
+    /// </summary>
+    public string? Language { get; init; }
+
+    /// <summary>
+    /// Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the locale. A full URL in query is left unchanged. Any other code returns 400.
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("check_in", CheckIn);
+        yield return new("check_out", CheckOut);
+        yield return new("adults", Adults);
+        yield return new("children", Children);
+        yield return new("children_ages", ChildrenAges);
+        yield return new("stars", Stars);
+        yield return new("currency", Currency);
+        yield return new("sort_by", SortBy);
+        yield return new("max_results", MaxResults);
+        yield return new("page", Page);
+        yield return new("language", Language);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/devhunt/product</c>.
+/// </summary>
+public sealed class DevhuntProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// A DevHunt tool URL or slug.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/devhunt/search</c>.
+/// </summary>
+public sealed class DevhuntSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A keyword, the DevHunt homepage, or a /tools/{category} URL. Page belongs on the URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/digikey/product</c>.
 /// </summary>
 public sealed class DigikeyProductParams : IPiloterrParams
@@ -3924,6 +10325,47 @@ public sealed class DigikeySearchParams : IPiloterrParams
     {
         yield return new("query", Query);
         yield return new("region", Region);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/dior/product</c>.
+/// </summary>
+public sealed class DiorProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Dior product URL on dior.com containing /products/. The locale is in the path.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the rendered HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
@@ -4248,6 +10690,76 @@ public sealed class DomaincomauSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/donedeal/ad</c>.
+/// </summary>
+public sealed class DonedealAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// DoneDeal ad URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/donedeal/search</c>.
+/// </summary>
+public sealed class DonedealSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a DoneDeal search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/duckduckgo/search</c>.
 /// </summary>
 public sealed class DuckduckgoSearchParams : IPiloterrParams
@@ -4294,6 +10806,82 @@ public sealed class DuckduckgoSearchParams : IPiloterrParams
         yield return new("page", Page);
         yield return new("gl", Gl);
         yield return new("hl", Hl);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/e360/article</c>.
+/// </summary>
+public sealed class E360ArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Yale Environment 360 article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/e360/search</c>.
+/// </summary>
+public sealed class E360SearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Yale Environment 360 URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -4487,7 +11075,7 @@ public sealed class EleclercProductParams : IPiloterrParams
     public required string Query { get; init; }
 
     /// <summary>
-    /// E.Leclerc store sign code. This selects that store's price and stock.
+    /// E.Leclerc store sign code. This selects that store's drive and click-and-collect price and stock, not the shelf price.
     /// </summary>
     public string? StoreId { get; init; }
 
@@ -4528,7 +11116,7 @@ public sealed class EleclercSearchParams : IPiloterrParams
     public required string Query { get; init; }
 
     /// <summary>
-    /// ID of a specific E.Leclerc store to search in.
+    /// E.Leclerc store sign code. It biases search toward that store.
     /// </summary>
     public string? StoreId { get; init; }
 
@@ -4593,6 +11181,416 @@ public sealed class EleclercSuggestParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/electrek/article</c>.
+/// </summary>
+public sealed class ElectrekArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Electrek article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/electrek/search</c>.
+/// </summary>
+public sealed class ElectrekSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Electrek URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/elkjop/product</c>.
+/// </summary>
+public sealed class ElkjopProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full product URL on elgiganten.dk, elgiganten.se, or elkjop.no. Default is empty, which is rejected. Example: https://www.elgiganten.dk/product/mobil-tablet-smartwatch/mobiltelefon/samsung-galaxy-a57-5g-smartphone-8128gb-marinebla/1059805
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default false. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/elkjop/search</c>.
+/// </summary>
+public sealed class ElkjopSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product keyword, or a full search URL on elgiganten.dk, elgiganten.se, or elkjop.no. Default is empty, which is rejected. Example: hovedtelefoner
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Shop region when query is a keyword: dk, se, or no. Default dk. A full URL selects its own shop. Example: dk Default: "dk".
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// Results page, starting at 1. Default is the first page, or the page already present in a search URL. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed results. Default false. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/elko/product</c>.
+/// </summary>
+public sealed class ElkoProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full elko.is product URL. Example: https://elko.is/vorur/apple-airpods-pro-3-406385/MFHP4ZMA
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/elko/search</c>.
+/// </summary>
+public sealed class ElkoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product keywords or an elko.is search URL. Example: iphone
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/elmundo/article</c>.
+/// </summary>
+public sealed class ElmundoArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// El Mundo article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/elmundo/search</c>.
+/// </summary>
+public sealed class ElmundoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a El Mundo URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/elpais/article</c>.
+/// </summary>
+public sealed class ElpaisArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// El País article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/elpais/search</c>.
+/// </summary>
+public sealed class ElpaisSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a El País URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -4710,6 +11708,504 @@ public sealed class EmailVerifyParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/endclothing/product</c>.
+/// </summary>
+public sealed class EndclothingProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product URL or handle.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Path prefix used when query is a handle. gb is the default. A full URL keeps its own path. Default: "gb".
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("locale", Locale);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/endclothing/search</c>.
+/// </summary>
+public sealed class EndclothingSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or an END search URL with a locale prefix.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Path prefix. gb is the default. en-gb is accepted as gb. A full URL keeps its own prefix. Default: "gb".
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed search. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("locale", Locale);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/endpoints/article</c>.
+/// </summary>
+public sealed class EndpointsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Endpoints News article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/endpoints/search</c>.
+/// </summary>
+public sealed class EndpointsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Endpoints News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/epicgames/product</c>.
+/// </summary>
+public sealed class EpicgamesProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Game slug or an Epic Games Store product URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store path. en-US (default) or fr. A full store URL keeps its own locale. Default: "en-US".
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed game. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("locale", Locale);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/epicgames/search</c>.
+/// </summary>
+public sealed class EpicgamesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or an Epic Games Store browse URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store path. en-US (default) or fr. A full store URL keeps its own locale. Default: "en-US".
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed search. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("locale", Locale);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/etsy/listing</c>.
+/// </summary>
+public sealed class EtsyListingParams : IPiloterrParams
+{
+    /// <summary>
+    /// Etsy listing URL or numeric listing id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/etsy/search</c>.
+/// </summary>
+public sealed class EtsySearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, Etsy search URL, or shop URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/eurogamer/article</c>.
+/// </summary>
+public sealed class EurogamerArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Eurogamer article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/eurogamer/search</c>.
+/// </summary>
+public sealed class EurogamerSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Eurogamer URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/euronews/article</c>.
+/// </summary>
+public sealed class EuronewsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Euronews article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/euronews/search</c>.
+/// </summary>
+public sealed class EuronewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Euronews URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -5122,7 +12618,382 @@ public sealed class FashionphileSearchParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/finder/chewy-products</c>.
+/// Parameters for <c>GET / POST /v2/fastcompany/article</c>.
+/// </summary>
+public sealed class FastcompanyArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Fast Company article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/fastcompany/search</c>.
+/// </summary>
+public sealed class FastcompanySearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Fast Company URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/faz/article</c>.
+/// </summary>
+public sealed class FazArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Frankfurter Allgemeine article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/faz/search</c>.
+/// </summary>
+public sealed class FazSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Frankfurter Allgemeine URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/fazier/product</c>.
+/// </summary>
+public sealed class FazierProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// A Fazier launch slug or product URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/fazier/search</c>.
+/// </summary>
+public sealed class FazierSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A keyword, a date, or a Fazier listing URL. daily, today, yesterday, and weekly select a launch board.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>POST /v2/feedback</c>.
+/// </summary>
+public sealed class FeedbackParams : IPiloterrParams
+{
+    /// <summary>
+    /// What happened, what you expected instead, and how to reproduce it. Plain text.
+    /// </summary>
+    public required string Message { get; init; }
+
+    /// <summary>
+    /// A one-line summary. Defaults to the message's first line.
+    /// </summary>
+    public string? Title { get; init; }
+
+    /// <summary>
+    /// bug: an error or a crash; wrong_data / missing_data: the answer is wrong or incomplete; docs_mismatch: the API does not do what the docs say; friction: it works but is hard to use; feature_request: something you need. Allowed values: bug, wrong_data, missing_data, docs_mismatch, friction, feature_request, other. Default: "other".
+    /// </summary>
+    public string? Category { get; init; }
+
+    /// <summary>
+    /// How much it blocks you: critical, you cannot work at all; high, a main task fails; medium, a workaround exists; low, a detail. Allowed values: low, medium, high, critical. Default: "medium".
+    /// </summary>
+    public string? Severity { get; init; }
+
+    /// <summary>
+    /// The API path concerned, e.g. /v2/google/search. The query string is dropped.
+    /// </summary>
+    public string? Endpoint { get; init; }
+
+    /// <summary>
+    /// The id of a failed call or job, when you have one.
+    /// </summary>
+    public string? RequestId { get; init; }
+
+    /// <summary>
+    /// Who is reporting: your name, vendor, version and model.
+    /// </summary>
+    public IReadOnlyDictionary<string, object?>? Agent { get; init; }
+
+    /// <summary>
+    /// What you saw: the HTTP answer, the request you sent, a log, the steps to reproduce. Secrets are removed before it is stored.
+    /// </summary>
+    public IReadOnlyList<IReadOnlyDictionary<string, object?>>? Evidence { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("message", Message);
+        yield return new("title", Title);
+        yield return new("category", Category);
+        yield return new("severity", Severity);
+        yield return new("endpoint", Endpoint);
+        yield return new("request_id", RequestId);
+        yield return new("agent", Agent);
+        yield return new("evidence", Evidence);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/fiercepharma/article</c>.
+/// </summary>
+public sealed class FiercepharmaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Fierce Pharma article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/fiercepharma/search</c>.
+/// </summary>
+public sealed class FiercepharmaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Fierce Pharma URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET /v2/finder/chewy-products</c>.
 /// </summary>
 public sealed class FinderChewyProductsParams : IPiloterrParams
 {
@@ -5205,7 +13076,7 @@ public sealed class FinderChewyProductsParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/finder/eleclerc-stores</c>.
+/// Parameters for <c>GET /v2/finder/eleclerc-stores</c>.
 /// </summary>
 public sealed class FinderEleclercStoresParams : IPiloterrParams
 {
@@ -5240,7 +13111,7 @@ public sealed class FinderEleclercStoresParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/finder/google-countries</c>.
+/// Parameters for <c>GET /v2/finder/google-countries</c>.
 /// </summary>
 public sealed class FinderGoogleCountriesParams : IPiloterrParams
 {
@@ -5275,7 +13146,7 @@ public sealed class FinderGoogleCountriesParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/finder/google-languages</c>.
+/// Parameters for <c>GET /v2/finder/google-languages</c>.
 /// </summary>
 public sealed class FinderGoogleLanguagesParams : IPiloterrParams
 {
@@ -5310,7 +13181,7 @@ public sealed class FinderGoogleLanguagesParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/finder/google-locations</c>.
+/// Parameters for <c>GET /v2/finder/google-locations</c>.
 /// </summary>
 public sealed class FinderGoogleLocationsParams : IPiloterrParams
 {
@@ -5345,7 +13216,7 @@ public sealed class FinderGoogleLocationsParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/finder/leroymerlin-products</c>.
+/// Parameters for <c>GET /v2/finder/leroymerlin-products</c>.
 /// </summary>
 public sealed class FinderLeroymerlinProductsParams : IPiloterrParams
 {
@@ -5428,7 +13299,7 @@ public sealed class FinderLeroymerlinProductsParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/finder/leroymerlin-stores</c>.
+/// Parameters for <c>GET /v2/finder/leroymerlin-stores</c>.
 /// </summary>
 public sealed class FinderLeroymerlinStoresParams : IPiloterrParams
 {
@@ -5463,7 +13334,7 @@ public sealed class FinderLeroymerlinStoresParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/finder/linkedin-industries</c>.
+/// Parameters for <c>GET /v2/finder/linkedin-industries</c>.
 /// </summary>
 public sealed class FinderLinkedinIndustriesParams : IPiloterrParams
 {
@@ -5498,7 +13369,7 @@ public sealed class FinderLinkedinIndustriesParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/finder/mrbricolage-stores</c>.
+/// Parameters for <c>GET /v2/finder/mrbricolage-stores</c>.
 /// </summary>
 public sealed class FinderMrbricolageStoresParams : IPiloterrParams
 {
@@ -5526,6 +13397,94 @@ public sealed class FinderMrbricolageStoresParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/finn/ad</c>.
+/// </summary>
+public sealed class FinnAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full ad URL. Example: https://www.finn.no/recommerce/forsale/item/417198901
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed ad
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/finn/search</c>.
+/// </summary>
+public sealed class FinnSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a full results URL. Example: sykkel
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -5574,6 +13533,76 @@ public sealed class FiverrSearchParams : IPiloterrParams
 {
     /// <summary>
     /// A Fiverr search URL for gigs.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/flipkart/product</c>.
+/// </summary>
+public sealed class FlipkartProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Flipkart product URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/flipkart/search</c>.
+/// </summary>
+public sealed class FlipkartSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Flipkart search URL.
     /// </summary>
     public required string Query { get; init; }
 
@@ -5691,6 +13720,351 @@ public sealed class FnacSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/folha/article</c>.
+/// </summary>
+public sealed class FolhaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Folha de S.Paulo article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/folha/search</c>.
+/// </summary>
+public sealed class FolhaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Folha de S.Paulo URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/forbes/article</c>.
+/// </summary>
+public sealed class ForbesArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Forbes article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/forbes/search</c>.
+/// </summary>
+public sealed class ForbesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Forbes URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/foreignpolicy/article</c>.
+/// </summary>
+public sealed class ForeignpolicyArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Foreign Policy article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/foreignpolicy/search</c>.
+/// </summary>
+public sealed class ForeignpolicySearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Foreign Policy URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/forever21/product</c>.
+/// </summary>
+public sealed class Forever21ProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product handle, for example 01409115, or a forever21.com product URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the Shopify JSON instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/fortune/article</c>.
+/// </summary>
+public sealed class FortuneArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Fortune article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/fortune/search</c>.
+/// </summary>
+public sealed class FortuneSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Fortune URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/fotocasa/ad</c>.
 /// </summary>
 public sealed class FotocasaAdParams : IPiloterrParams
@@ -5773,6 +14147,234 @@ public sealed class FotocasaSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/foxnews/article</c>.
+/// </summary>
+public sealed class FoxnewsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Fox News article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/foxnews/search</c>.
+/// </summary>
+public sealed class FoxnewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Fox News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/france24/article</c>.
+/// </summary>
+public sealed class France24ArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// France 24 article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/france24/search</c>.
+/// </summary>
+public sealed class France24SearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a France 24 URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/franceinfo/article</c>.
+/// </summary>
+public sealed class FranceinfoArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// France Info article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/franceinfo/search</c>.
+/// </summary>
+public sealed class FranceinfoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a France Info URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/franchisedirect/franchise</c>.
 /// </summary>
 public sealed class FranchisedirectFranchiseParams : IPiloterrParams
@@ -5836,6 +14438,82 @@ public sealed class FranchisedirectSearchParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/freightwaves/article</c>.
+/// </summary>
+public sealed class FreightwavesArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// FreightWaves article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/freightwaves/search</c>.
+/// </summary>
+public sealed class FreightwavesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a FreightWaves URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -5924,6 +14602,94 @@ public sealed class FressnapfSearchParams : IPiloterrParams
         yield return new("query", Query);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/fromjapan/auction</c>.
+/// </summary>
+public sealed class FromjapanAuctionParams : IPiloterrParams
+{
+    /// <summary>
+    /// A From Japan Yahoo auction URL, or the auction id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Language when query is only an id. A URL already selects the language.
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("locale", Locale);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/fromjapan/search</c>.
+/// </summary>
+public sealed class FromjapanSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A keyword or a From Japan search URL. The URL keeps its filters and language.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Language storefront for a bare keyword. A URL already selects the language.
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Page number. The first page is 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("locale", Locale);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -6060,6 +14826,82 @@ public sealed class G2ProductInfoParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/gamekult/article</c>.
+/// </summary>
+public sealed class GamekultArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Gamekult article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/gamekult/search</c>.
+/// </summary>
+public sealed class GamekultSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Gamekult URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/github/user/info</c>.
 /// </summary>
 public sealed class GithubUserInfoParams : IPiloterrParams
@@ -6100,7 +14942,7 @@ public sealed class GithubUserInfoParams : IPiloterrParams
 public sealed class GlassdoorCompanyInfoParams : IPiloterrParams
 {
     /// <summary>
-    /// Company URL or employer id.\n\nExample:\n\n 1692882
+    /// Company URL or employer id.
     /// </summary>
     public required string Query { get; init; }
 
@@ -6141,7 +14983,7 @@ public sealed class GlassdoorCompanyInfoParams : IPiloterrParams
 public sealed class GlassdoorCompanySearchParams : IPiloterrParams
 {
     /// <summary>
-    /// Employer keyword, or a full Glassdoor autocomplete URL.\n\nExample:\n\n airbus
+    /// Employer keyword, or a full Glassdoor autocomplete URL.
     /// </summary>
     public required string Query { get; init; }
 
@@ -6182,7 +15024,7 @@ public sealed class GlassdoorCompanySearchParams : IPiloterrParams
 public sealed class GlassdoorJobInfoParams : IPiloterrParams
 {
     /// <summary>
-    /// Job listing URL or jl id.\n\nExample:\n\n 1010283388161
+    /// Job listing URL or jl id.
     /// </summary>
     public required string Query { get; init; }
 
@@ -6270,6 +15112,334 @@ public sealed class GlassdoorJobSearchParams : IPiloterrParams
         yield return new("page", Page);
         yield return new("sort_by", SortBy);
         yield return new("remote", Remote);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/globeandmail/article</c>.
+/// </summary>
+public sealed class GlobeandmailArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Globe and Mail article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/globeandmail/search</c>.
+/// </summary>
+public sealed class GlobeandmailSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Globe and Mail URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/globest/article</c>.
+/// </summary>
+public sealed class GlobestArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// GlobeSt article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/globest/search</c>.
+/// </summary>
+public sealed class GlobestSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a GlobeSt URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/goat/prices</c>.
+/// </summary>
+public sealed class GoatPricesParams : IPiloterrParams
+{
+    /// <summary>
+    /// Numeric GOAT product id, a slug, or a goat.com product URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// US, FR, or GB. GOAT still returns USD; the amount changes with the country. Default: "US".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Return the buy-bar JSON instead of the parsed sizes. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/goat/product</c>.
+/// </summary>
+public sealed class GoatProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// GOAT slug, or a goat.com product URL. The locale is the first path segment, for example /en-us/ or /fr-fr/.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the Next.js product JSON instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/goat/search</c>.
+/// </summary>
+public sealed class GoatSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Search text, for example jordan.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the suggestion JSON instead of the parsed cards. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/goat/trends</c>.
+/// </summary>
+public sealed class GoatTrendsParams : IPiloterrParams
+{
+    /// <summary>
+    /// Page number, starting at 1. Each page has 24 products. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// popular, relevance, recent, or release_date. recent and release_date keep footwear only. Default: "popular".
+    /// </summary>
+    public string? SortBy { get; init; }
+
+    /// <summary>
+    /// Return the search JSON instead of the parsed cards. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("page", Page);
+        yield return new("sort_by", SortBy);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -7346,6 +16516,158 @@ public sealed class GreenhouseSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/grist/article</c>.
+/// </summary>
+public sealed class GristArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Grist article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/grist/search</c>.
+/// </summary>
+public sealed class GristSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Grist URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/grocerydive/article</c>.
+/// </summary>
+public sealed class GrocerydiveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Grocery Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/grocerydive/search</c>.
+/// </summary>
+public sealed class GrocerydiveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Grocery Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/gsaelibrary/contract</c>.
 /// </summary>
 public sealed class GsaelibraryContractParams : IPiloterrParams
@@ -7409,6 +16731,720 @@ public sealed class GsaelibrarySearchParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/guloggratis/ad</c>.
+/// </summary>
+public sealed class GuloggratisAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full ad URL. Example: https://www.guloggratis.dk/annonce/725ecc01-5d7b-4020-b9fb-c3c0de7126f7/dame-cykel
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed ad
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/guloggratis/search</c>.
+/// </summary>
+public sealed class GuloggratisSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a full results URL. Example: cykel
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/gumtree/ad</c>.
+/// </summary>
+public sealed class GumtreeAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Gumtree ad URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/gumtree/search</c>.
+/// </summary>
+public sealed class GumtreeSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Gumtree search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/haaretz/article</c>.
+/// </summary>
+public sealed class HaaretzArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Haaretz article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/haaretz/search</c>.
+/// </summary>
+public sealed class HaaretzSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Haaretz URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hackernews/item</c>.
+/// </summary>
+public sealed class HackernewsItemParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. A numeric item id, or a news.ycombinator.com item URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hackernews/search</c>.
+/// </summary>
+public sealed class HackernewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. A keyword, the Hacker News front page, or an hn.algolia.com search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. Page number starting at 1. Defaults to 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hackernews/user</c>.
+/// </summary>
+public sealed class HackernewsUserParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. A username, or a news.ycombinator.com user URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/healthcaredive/article</c>.
+/// </summary>
+public sealed class HealthcarediveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Healthcare Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/healthcaredive/search</c>.
+/// </summary>
+public sealed class HealthcarediveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Healthcare Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hermes/product</c>.
+/// </summary>
+public sealed class HermesProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Hermès product URL on hermes.com containing /product/. The locale is in the path.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hindustantimes/article</c>.
+/// </summary>
+public sealed class HindustantimesArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Hindustan Times article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hindustantimes/search</c>.
+/// </summary>
+public sealed class HindustantimesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Hindustan Times URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hm/product</c>.
+/// </summary>
+public sealed class HmProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// H&amp;M product URL or an article code.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store used when query is an article code. fr_fr (default) or en_us. A full URL keeps its own locale. Default: "fr_fr".
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("locale", Locale);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hm/search</c>.
+/// </summary>
+public sealed class HmSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or an H&amp;M search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store locale. fr_fr (default) or en_us. A full URL keeps its own locale. Default: "fr_fr".
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed search. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("locale", Locale);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hollywoodreporter/article</c>.
+/// </summary>
+public sealed class HollywoodreporterArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Hollywood Reporter article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hollywoodreporter/search</c>.
+/// </summary>
+public sealed class HollywoodreporterSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Hollywood Reporter URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -7486,6 +17522,234 @@ public sealed class HomestraSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/housingwire/article</c>.
+/// </summary>
+public sealed class HousingwireArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// HousingWire article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/housingwire/search</c>.
+/// </summary>
+public sealed class HousingwireSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a HousingWire URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hrdive/article</c>.
+/// </summary>
+public sealed class HrdiveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// HR Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/hrdive/search</c>.
+/// </summary>
+public sealed class HrdiveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a HR Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/huffpost/article</c>.
+/// </summary>
+public sealed class HuffpostArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// HuffPost article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/huffpost/search</c>.
+/// </summary>
+public sealed class HuffpostSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a HuffPost URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/huggingface/model</c>.
 /// </summary>
 public sealed class HuggingfaceModelParams : IPiloterrParams
@@ -7549,6 +17813,94 @@ public sealed class HuggingfaceSearchParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/huuto/ad</c>.
+/// </summary>
+public sealed class HuutoAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full huuto.net ad URL. Example: https://www.huuto.net/kohteet/kiss-kirja/655226938
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed object
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/huuto/search</c>.
+/// </summary>
+public sealed class HuutoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a huuto.net search URL. Example: kirja
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed object
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -7743,6 +18095,82 @@ public sealed class IdealoSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/ign/article</c>.
+/// </summary>
+public sealed class IgnArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// IGN article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/ign/search</c>.
+/// </summary>
+public sealed class IgnSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a IGN URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/ikea/product</c>.
 /// </summary>
 public sealed class IkeaProductParams : IPiloterrParams
@@ -7818,7 +18246,7 @@ public sealed class IkeaSearchParams : IPiloterrParams
 public sealed class Immobilienscout24PropertyParams : IPiloterrParams
 {
     /// <summary>
-    /// The expose id, or the expose page URL. Default: "168052908".
+    /// The expose id, or the expose page URL.
     /// </summary>
     public required string Query { get; init; }
 
@@ -7859,7 +18287,7 @@ public sealed class Immobilienscout24PropertyParams : IPiloterrParams
 public sealed class Immobilienscout24SearchParams : IPiloterrParams
 {
     /// <summary>
-    /// Where to search. Default: "berlin/berlin".
+    /// Where to search.
     /// </summary>
     public required string Query { get; init; }
 
@@ -8341,6 +18769,152 @@ public sealed class IndeedJobSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/independent/article</c>.
+/// </summary>
+public sealed class IndependentArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Independent article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/independent/search</c>.
+/// </summary>
+public sealed class IndependentSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Independent URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/indiehackers/product</c>.
+/// </summary>
+public sealed class IndiehackersProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Indie Hackers product slug or product URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/indiehackers/search</c>.
+/// </summary>
+public sealed class IndiehackersSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, product slug, or the public products URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/inet/product</c>.
 /// </summary>
 public sealed class InetProductParams : IPiloterrParams
@@ -8422,6 +18996,310 @@ public sealed class InetSearchParams : IPiloterrParams
         yield return new("query", Query);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/inkstick/article</c>.
+/// </summary>
+public sealed class InkstickArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Inkstick article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/inkstick/search</c>.
+/// </summary>
+public sealed class InkstickSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Inkstick URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/inman/article</c>.
+/// </summary>
+public sealed class InmanArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Inman article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/inman/search</c>.
+/// </summary>
+public sealed class InmanSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Inman URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/inmuebles24/ad</c>.
+/// </summary>
+public sealed class Inmuebles24AdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Listing URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/inmuebles24/search</c>.
+/// </summary>
+public sealed class Inmuebles24SearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A place or a full inmuebles24.com results URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page from 1. Page 2 is sent as -pagina-2.html.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/insideclimatenews/article</c>.
+/// </summary>
+public sealed class InsideclimatenewsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Inside Climate News article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/insideclimatenews/search</c>.
+/// </summary>
+public sealed class InsideclimatenewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Inside Climate News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -8751,6 +19629,158 @@ public sealed class JameseditionSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/jeuneafrique/article</c>.
+/// </summary>
+public sealed class JeuneafriqueArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Jeune Afrique article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/jeuneafrique/search</c>.
+/// </summary>
+public sealed class JeuneafriqueSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Jeune Afrique URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/jeuxvideo/article</c>.
+/// </summary>
+public sealed class JeuxvideoArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Jeuxvideo.com article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/jeuxvideo/search</c>.
+/// </summary>
+public sealed class JeuxvideoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Jeuxvideo.com URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET /v1/jobs/{id}</c>.
 /// </summary>
 public sealed class JobsParams : IPiloterrParams
@@ -8764,6 +19794,252 @@ public sealed class JobsParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("id", Id);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/jofogas/ad</c>.
+/// </summary>
+public sealed class JofogasAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Ad URL ending in .htm.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/jofogas/search</c>.
+/// </summary>
+public sealed class JofogasSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Jófogás search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/joybuy/product</c>.
+/// </summary>
+public sealed class JoybuyProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product URL (/dp/{sku} or /dp/{slug}/{sku}) or a numeric SKU. A search URL returns 400. A bare SKU uses region (default fr). m.joybuy.* is read as www.joybuy.*.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Storefront when query is a bare SKU: fr (default), de, nl, be, lu, uk or gb. be and lu both use www.joybuy.nl. Ignored when query is a URL. Any other value returns 400.
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// When true, returns { "result": "&lt;html&gt;" } instead of the parsed JSON. Default false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/joybuy/search</c>.
+/// </summary>
+public sealed class JoybuySearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, or a full Joybuy search URL (/s?k=). A product URL returns 400. A keyword is searched on region (default fr). A full URL selects its own host and region is ignored. URL-encode this value when it contains ? or &amp;, or send it in a POST JSON body. Unencoded, everything after the first &amp; is dro…
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, from 1. Overrides a page already present in the search URL. Omit it to keep the URL page, or to request page 1 for a keyword.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Storefront for a keyword: fr (default), de, nl, be, lu, uk or gb. be and lu both use www.joybuy.nl. gb is the same storefront as uk. Ignored when query is a full URL. Any other value returns 400.
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// When true, returns { "result": "&lt;html&gt;" } instead of the parsed JSON. Default false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("region", Region);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/kffhealthnews/article</c>.
+/// </summary>
+public sealed class KffhealthnewsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// KFF Health News article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/kffhealthnews/search</c>.
+/// </summary>
+public sealed class KffhealthnewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a KFF Health News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
     }
 }
 
@@ -8891,6 +20167,392 @@ public sealed class KijijiSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/kleinanzeigen/ad</c>.
+/// </summary>
+public sealed class KleinanzeigenAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Ad URL or numeric ad id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/kleinanzeigen/search</c>.
+/// </summary>
+public sealed class KleinanzeigenSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Kleinanzeigen search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/komplett/product</c>.
+/// </summary>
+public sealed class KomplettProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full komplett.no product URL. Example: https://www.komplett.no/product/1343855/mobil-tablets-klokker/mobiltelefoner/iphone-18-pro-256gb-burgundy
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/komplett/search</c>.
+/// </summary>
+public sealed class KomplettSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a full komplett.no search URL. Example: iphone
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Komplett embeds only the first page, so page 2 is 404. Example: 1
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/koreaherald/article</c>.
+/// </summary>
+public sealed class KoreaheraldArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Korea Herald article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/koreaherald/search</c>.
+/// </summary>
+public sealed class KoreaheraldSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Korea Herald URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/kotaku/article</c>.
+/// </summary>
+public sealed class KotakuArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Kotaku article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/kotaku/search</c>.
+/// </summary>
+public sealed class KotakuSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Kotaku URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/krebs/article</c>.
+/// </summary>
+public sealed class KrebsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Krebs on Security article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/krebs/search</c>.
+/// </summary>
+public sealed class KrebsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Krebs on Security URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/kroger/product</c>.
 /// </summary>
 public sealed class KrogerProductParams : IPiloterrParams
@@ -8984,6 +20646,82 @@ public sealed class KrogerSearchParams : IPiloterrParams
         yield return new("page", Page);
         yield return new("location_id", LocationId);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lacroix/article</c>.
+/// </summary>
+public sealed class LacroixArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// La Croix article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lacroix/search</c>.
+/// </summary>
+public sealed class LacroixSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a La Croix URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -9127,6 +20865,152 @@ public sealed class LamudiSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/latimes/article</c>.
+/// </summary>
+public sealed class LatimesArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Los Angeles Times article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/latimes/search</c>.
+/// </summary>
+public sealed class LatimesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Los Angeles Times URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/launchingnext/search</c>.
+/// </summary>
+public sealed class LaunchingnextSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Topic keyword, or a Launching Next listing URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/launchingnext/startup</c>.
+/// </summary>
+public sealed class LaunchingnextStartupParams : IPiloterrParams
+{
+    /// <summary>
+    /// Launching Next startup URL, or slug/id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/leboncoin/ad</c>.
 /// </summary>
 public sealed class LeboncoinAdParams : IPiloterrParams
@@ -9238,6 +21122,258 @@ public sealed class LeboncoinSearchApiParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/lefigaro/article</c>.
+/// </summary>
+public sealed class LefigaroArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Le Figaro article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lefigaro/search</c>.
+/// </summary>
+public sealed class LefigaroSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Le Figaro URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lego/product</c>.
+/// </summary>
+public sealed class LegoProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product URL on a kept locale, a slug such as taj-mahal-21056, or a set number such as 21056.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Shop locale when query is a slug or a set number. One of: cs-cz, da-dk, de-at, de-ch, de-de, de-lu, en-at, en-au, en-be, en-ca, en-ch, en-cz, en-de, en-dk, en-ee, en-es, en-fi, en-fr, en-gb, en-gr, en-hu, en-ie, en-it, en-lt, en-lu, en-lv, en-mx, en-my, en-nl, en-no, en-nz, en-pl, en-pt, en-se, en-… Default: "fr-fr".
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// Return the rendered page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lego/search</c>.
+/// </summary>
+public sealed class LegoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, or a www.lego.com search URL on a kept locale.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Shop locale when query is a keyword. One of: cs-cz, da-dk, de-at, de-ch, de-de, de-lu, en-at, en-au, en-be, en-ca, en-ch, en-cz, en-de, en-dk, en-ee, en-es, en-fi, en-fr, en-gb, en-gr, en-hu, en-ie, en-it, en-lt, en-lu, en-lv, en-mx, en-my, en-nl, en-no, en-nz, en-pl, en-pt, en-se, en-sg, en-si, en… Default: "fr-fr".
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// Return the rendered page HTML instead of the parsed search. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("region", Region);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lemonde/article</c>.
+/// </summary>
+public sealed class LemondeArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Le Monde article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lemonde/search</c>.
+/// </summary>
+public sealed class LemondeSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Le Monde URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/lenovo/product</c>.
 /// </summary>
 public sealed class LenovoProductParams : IPiloterrParams
@@ -9307,6 +21443,158 @@ public sealed class LenovoSearchParams : IPiloterrParams
     {
         yield return new("query", Query);
         yield return new("locale", Locale);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/leparisien/article</c>.
+/// </summary>
+public sealed class LeparisienArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Le Parisien article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/leparisien/search</c>.
+/// </summary>
+public sealed class LeparisienSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Le Parisien URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lequipe/article</c>.
+/// </summary>
+public sealed class LequipeArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// L'Équipe article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lequipe/search</c>.
+/// </summary>
+public sealed class LequipeSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a L'Équipe URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -9419,6 +21707,158 @@ public sealed class LeroymerlinSearchParams : IPiloterrParams
         yield return new("page", Page);
         yield return new("store_id", StoreId);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lesechos/article</c>.
+/// </summary>
+public sealed class LesechosArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Les Echos article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lesechos/search</c>.
+/// </summary>
+public sealed class LesechosSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Les Echos URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lexpress/article</c>.
+/// </summary>
+public sealed class LexpressArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// L'Express article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lexpress/search</c>.
+/// </summary>
+public sealed class LexpressSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a L'Express URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -9724,7 +22164,7 @@ public sealed class LinkedinJobSearchParams : IPiloterrParams
     public string? CompanyId { get; init; }
 
     /// <summary>
-    /// Page number for paginating through results. Default is 1. Each page returns up to 25 job listings. Default: 1.
+    /// Page number. Default is 1. Default: 1.
     /// </summary>
     public double? Page { get; init; }
 
@@ -10020,6 +22460,82 @@ public sealed class LinkedinadlibrarySearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/lobs/article</c>.
+/// </summary>
+public sealed class LobsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// L'Obs article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/lobs/search</c>.
+/// </summary>
+public sealed class LobsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a L'Obs URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/loopnet/property</c>.
 /// </summary>
 public sealed class LoopnetPropertyParams : IPiloterrParams
@@ -10096,6 +22612,94 @@ public sealed class LoopnetSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/macys/product</c>.
+/// </summary>
+public sealed class MacysProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product URL on macys.com, or a numeric product id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/macys/search</c>.
+/// </summary>
+public sealed class MacysSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a macys.com URL. Another domain is rejected.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Page 2 uses /Pageindex/2. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed search. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/maersk/tracking</c>.
 /// </summary>
 public sealed class MaerskTrackingParams : IPiloterrParams
@@ -10129,6 +22733,100 @@ public sealed class MaerskTrackingParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/mango/product</c>.
+/// </summary>
+public sealed class MangoProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// A shop.mango.com product URL. The colour segment in the path selects the colour.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Unused when query is a full product URL. The URL path carries the region. Default: "fr".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/mango/search</c>.
+/// </summary>
+public sealed class MangoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a shop.mango.com search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store for a keyword. fr (default) is /fr/fr/search/femme. us is /us/en/search/women. gb and uk are /gb/en/search/women. A full URL keeps its own path. Default: "fr".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed search. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
         yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
@@ -10219,6 +22917,228 @@ public sealed class ManomanoSearchParams : IPiloterrParams
 {
     /// <summary>
     /// ManoMano category URL or keyword. A keyword is opened on manomano.fr.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/marianne/article</c>.
+/// </summary>
+public sealed class MarianneArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Marianne article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/marianne/search</c>.
+/// </summary>
+public sealed class MarianneSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Marianne URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/marketingdive/article</c>.
+/// </summary>
+public sealed class MarketingdiveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Marketing Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/marketingdive/search</c>.
+/// </summary>
+public sealed class MarketingdiveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Marketing Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/marktplaats/ad</c>.
+/// </summary>
+public sealed class MarktplaatsAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Ad URL or Marktplaats ad id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/marktplaats/search</c>.
+/// </summary>
+public sealed class MarktplaatsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Marktplaats search URL.
     /// </summary>
     public required string Query { get; init; }
 
@@ -10424,6 +23344,252 @@ public sealed class MediamarktSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/mekonomen/product</c>.
+/// </summary>
+public sealed class MekonomenProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full mekonomen.se product URL. Example: https://www.mekonomen.se/oljefilter-mahle-12669993 Default: "https://www.mekonomen.se/oljefilter-mahle-12669993".
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed part. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/mekonomen/search</c>.
+/// </summary>
+public sealed class MekonomenSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Parts keyword or a mekonomen.se search URL. Example: oljefilter Default: "oljefilter".
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 1
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed parts. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/mercari/item</c>.
+/// </summary>
+public sealed class MercariItemParams : IPiloterrParams
+{
+    /// <summary>
+    /// A Mercari item URL, or an item id together with region.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Storefront used when query is only an id. A URL already selects the region.
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/mercari/search</c>.
+/// </summary>
+public sealed class MercariSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A keyword or a Mercari search URL. The URL selects the storefront.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Storefront for a bare keyword. A URL already selects the region.
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// pageToken from pagination.next. Leave empty for the first page.
+    /// </summary>
+    public string? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/microlaunch/product</c>.
+/// </summary>
+public sealed class MicrolaunchProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// A Microlaunch launch URL or slug.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/microlaunch/search</c>.
+/// </summary>
+public sealed class MicrolaunchSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A keyword or a Microlaunch tag or listing URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/micromania/product</c>.
 /// </summary>
 public sealed class MicromaniaProductParams : IPiloterrParams
@@ -10505,6 +23671,41 @@ public sealed class MicromaniaSearchParams : IPiloterrParams
         yield return new("query", Query);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/milanuncios/search</c>.
+/// </summary>
+public sealed class MilanunciosSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Milanuncios search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -10612,6 +23813,82 @@ public sealed class MobileSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/mongabay/article</c>.
+/// </summary>
+public sealed class MongabayArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Mongabay article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/mongabay/search</c>.
+/// </summary>
+public sealed class MongabaySearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Mongabay URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/morele/product</c>.
 /// </summary>
 public sealed class MoreleProductParams : IPiloterrParams
@@ -10700,6 +23977,158 @@ public sealed class MoreleSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/motherjones/article</c>.
+/// </summary>
+public sealed class MotherjonesArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Mother Jones article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/motherjones/search</c>.
+/// </summary>
+public sealed class MotherjonesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Mother Jones URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/motor1/article</c>.
+/// </summary>
+public sealed class Motor1ArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Motor1 article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/motor1/search</c>.
+/// </summary>
+public sealed class Motor1SearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Motor1 URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/mrbricolage/suggest</c>.
 /// </summary>
 public sealed class MrbricolageSuggestParams : IPiloterrParams
@@ -10728,6 +24157,281 @@ public sealed class MrbricolageSuggestParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/msc/search</c>.
+/// </summary>
+public sealed class MscSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Empty opens the market search. A full https URL must stay on that market host and on a /search path. Any other value returns 400.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Result page, starting at 1. The site reads ?page=. Zero or a negative value returns 400.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Market when query is empty. en_US is the default. Also en_GB, fr_FR, de_DE, de_AT, es_ES and it_IT. A URL on another MSC host returns 400 when locale names a different market. An unknown value returns 400.
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Return the rendered HTML instead of the parsed listing.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("locale", Locale);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/myntra/product</c>.
+/// </summary>
+public sealed class MyntraProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Myntra product URL ending in /buy.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/myntra/search</c>.
+/// </summary>
+public sealed class MyntraSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Myntra search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/nationalmortgagenews/article</c>.
+/// </summary>
+public sealed class NationalmortgagenewsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// National Mortgage News article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/nationalmortgagenews/search</c>.
+/// </summary>
+public sealed class NationalmortgagenewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a National Mortgage News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/nbcnews/article</c>.
+/// </summary>
+public sealed class NbcnewsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// NBC News article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/nbcnews/search</c>.
+/// </summary>
+public sealed class NbcnewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a NBC News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -10815,6 +24519,199 @@ public sealed class NeweggSearchParams : IPiloterrParams
     {
         yield return new("query", Query);
         yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/news24/article</c>.
+/// </summary>
+public sealed class News24ArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// News24 article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/news24/search</c>.
+/// </summary>
+public sealed class News24SearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a News24 URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/newsweek/article</c>.
+/// </summary>
+public sealed class NewsweekArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Newsweek article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/newsweek/search</c>.
+/// </summary>
+public sealed class NewsweekSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Newsweek URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/nike/product</c>.
+/// </summary>
+public sealed class NikeProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Nike product URL whose path contains /t/.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
@@ -10915,6 +24812,158 @@ public sealed class NorthdataSearchParams : IPiloterrParams
         yield return new("query", Query);
         yield return new("countries", Countries);
         yield return new("domain", Domain);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/nos/article</c>.
+/// </summary>
+public sealed class NosArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// NOS article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/nos/search</c>.
+/// </summary>
+public sealed class NosSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a NOS URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/novethic/article</c>.
+/// </summary>
+public sealed class NovethicArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Novethic article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/novethic/search</c>.
+/// </summary>
+public sealed class NovethicSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Novethic URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
@@ -11053,12 +25102,199 @@ public sealed class NpiSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/npr/article</c>.
+/// </summary>
+public sealed class NprArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// NPR article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/npr/search</c>.
+/// </summary>
+public sealed class NprSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a NPR URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/nypost/article</c>.
+/// </summary>
+public sealed class NypostArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// New York Post article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/nypost/search</c>.
+/// </summary>
+public sealed class NypostSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a New York Post URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/oceanio/search</c>.
 /// </summary>
 public sealed class OceanioSearchParams : IPiloterrParams
 {
     /// <summary>
     /// Domain or company name.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/offerup/search</c>.
+/// </summary>
+public sealed class OfferupSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or an OfferUp search URL.
     /// </summary>
     public required string Query { get; init; }
 
@@ -11098,7 +25334,7 @@ public sealed class OlxAdParams : IPiloterrParams
     public required string Query { get; init; }
 
     /// <summary>
-    /// Ignored when query is a full URL. The host selects the country.
+    /// Ignored when query is a full URL. The host selects the country, for example br for olx.com.br.
     /// </summary>
     public string? Region { get; init; }
 
@@ -11135,12 +25371,89 @@ public sealed class OlxAdParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/olx/product</c>.
+/// Parameters for <c>GET / POST /v2/olx/search</c>.
 /// </summary>
-public sealed class OlxProductParams : IPiloterrParams
+public sealed class OlxSearchParams : IPiloterrParams
 {
     /// <summary>
-    /// Full URL of the OLX listing page to retrieve. Must be a valid olx.com.br listing URL. Example 1:
+    /// Keyword or OLX search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Country code. Default pl. Ignored when query is a full URL.
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// Page number from 1. Page 2 does not repeat page 1 listing ids.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// OLX Brazil only. Keep listings with one OLX Guarantee benefit. One value at a time.
+    /// </summary>
+    public string? Benefit { get; init; }
+
+    /// <summary>
+    /// Order of the results. newest puts the latest listings first. Empty keeps the OLX relevance order.
+    /// </summary>
+    public string? Sort { get; init; }
+
+    /// <summary>
+    /// Lowest price in the local currency. OLX Brazil filters whole reais, so decimals round down.
+    /// </summary>
+    public double? MinPrice { get; init; }
+
+    /// <summary>
+    /// Highest price in the local currency. OLX Brazil filters whole reais, so decimals round up. Must not be below min_price.
+    /// </summary>
+    public double? MaxPrice { get; init; }
+
+    /// <summary>
+    /// When true, return raw HTML.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("page", Page);
+        yield return new("benefit", Benefit);
+        yield return new("sort", Sort);
+        yield return new("min_price", MinPrice);
+        yield return new("max_price", MaxPrice);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/openhunts/product</c>.
+/// </summary>
+public sealed class OpenhuntsProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// An OpenHunts project URL or slug.
     /// </summary>
     public required string Query { get; init; }
 
@@ -11170,54 +25483,14 @@ public sealed class OlxProductParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/olx/search</c>.
+/// Parameters for <c>GET / POST /v2/openhunts/search</c>.
 /// </summary>
-public sealed class OlxSearchParams : IPiloterrParams
+public sealed class OpenhuntsSearchParams : IPiloterrParams
 {
     /// <summary>
-    /// Search keyword or phrase, as you would type it in the OLX search bar. Supports Portuguese terms for Brazilian inventory.
+    /// The OpenHunts homepage, a category URL, a trending URL, or a keyword.
     /// </summary>
     public required string Query { get; init; }
-
-    /// <summary>
-    /// OLX category slug to restrict results to a specific vertical. Common values:
-    /// </summary>
-    public string? Category { get; init; }
-
-    /// <summary>
-    /// Brazilian state abbreviation to filter results geographically.
-    /// </summary>
-    public string? State { get; init; }
-
-    /// <summary>
-    /// City slug to narrow results to a specific municipality. Use lowercase with hyphens.
-    /// </summary>
-    public string? City { get; init; }
-
-    /// <summary>
-    /// Minimum listing price in BRL.
-    /// </summary>
-    public double? MinPrice { get; init; }
-
-    /// <summary>
-    /// Maximum listing price in BRL.
-    /// </summary>
-    public double? MaxPrice { get; init; }
-
-    /// <summary>
-    /// Filter by seller type.
-    /// </summary>
-    public string? SellerType { get; init; }
-
-    /// <summary>
-    /// Sort order for results. Default: "relevance".
-    /// </summary>
-    public string? Sort { get; init; }
-
-    /// <summary>
-    /// Page number for paginated results. Default: 1. Default: 1.
-    /// </summary>
-    public double? Page { get; init; }
 
     /// <summary>
     /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
@@ -11238,14 +25511,106 @@ public sealed class OlxSearchParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
-        yield return new("category", Category);
-        yield return new("state", State);
-        yield return new("city", City);
-        yield return new("min_price", MinPrice);
-        yield return new("max_price", MaxPrice);
-        yield return new("seller_type", SellerType);
-        yield return new("sort", Sort);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/opisto/product</c>.
+/// </summary>
+public sealed class OpistoProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product URL or a numeric Opisto id. A search URL returns 400. A bare id uses region (default fr).
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Storefront when query is a bare id: fr (default), es or it. Ignored when query is a URL. Any other value returns 400.
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// When true, returns { "result": "&lt;html&gt;" } instead of the parsed JSON. Default false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/opisto/search</c>.
+/// </summary>
+public sealed class OpistoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, or a full Opisto search URL. A product URL returns 400. A keyword is searched on region (default fr). A full URL selects its own market and region is ignored. URL-encode this value when it contains ? or &amp;, or send it in a POST JSON body.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, from 1. Overrides the page already present in the path (page-2 or pagina-2). Omit it to keep the URL page, or to request page 1 for a keyword.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Storefront for a keyword: fr (default), es or it. Ignored when query is a full URL. Any other value returns 400.
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// When true, returns { "result": "&lt;html&gt;" } instead of the parsed JSON. Default false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("page", Page);
+        yield return new("region", Region);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -11347,12 +25712,88 @@ public sealed class OscaroSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/ouestfrance/article</c>.
+/// </summary>
+public sealed class OuestfranceArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Ouest-France article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/ouestfrance/search</c>.
+/// </summary>
+public sealed class OuestfranceSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Ouest-France URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/ovoko/ad</c>.
 /// </summary>
 public sealed class OvokoAdParams : IPiloterrParams
 {
     /// <summary>
-    /// Full Ovoko listing URL. The last path segment must be a SKU slug (example: qbb17557-95c827460c-porsche-macan-...) or a known product prefix.
+    /// Full Ovoko or RRR.lt listing URL, such as a Search results[].url. Ad does not search: an OEM number, a title or a SKU alone returns 400.
     /// </summary>
     public required string Query { get; init; }
 
@@ -11387,7 +25828,7 @@ public sealed class OvokoAdParams : IPiloterrParams
 public sealed class OvokoSearchParams : IPiloterrParams
 {
     /// <summary>
-    /// Full Ovoko search URL. Only search pages are accepted (not category, catalog, or offer pages).
+    /// Full Ovoko or RRR.lt search URL. Put the OEM number or keywords in q. A bare OEM number returns 400.
     /// </summary>
     public required string Query { get; init; }
 
@@ -11598,6 +26039,152 @@ public sealed class PatreonSearchParams : IPiloterrParams
 {
     /// <summary>
     /// Search keyword to find Patreon creators.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/pcgamer/article</c>.
+/// </summary>
+public sealed class PcgamerArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// PC Gamer article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/pcgamer/search</c>.
+/// </summary>
+public sealed class PcgamerSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a PC Gamer URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/peerlist/launch</c>.
+/// </summary>
+public sealed class PeerlistLaunchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A Peerlist project URL, handle/project/slug, or a project slug from the current Launchpad week.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/peerlist/search</c>.
+/// </summary>
+public sealed class PeerlistSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A keyword, or a Peerlist Launchpad URL. A keyword filters the current week. Put page on the URL.
     /// </summary>
     public required string Query { get; init; }
 
@@ -12014,6 +26601,152 @@ public sealed class PointpSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/polygon/article</c>.
+/// </summary>
+public sealed class PolygonArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Polygon article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/polygon/search</c>.
+/// </summary>
+public sealed class PolygonSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Polygon URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/poshmark/product</c>.
+/// </summary>
+public sealed class PoshmarkProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Listing URL or a 24-character listing id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/poshmark/search</c>.
+/// </summary>
+public sealed class PoshmarkSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Poshmark search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/prnewswire/article</c>.
 /// </summary>
 public sealed class PrnewswireArticleParams : IPiloterrParams
@@ -12125,6 +26858,82 @@ public sealed class ProducthuntProductInfoParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/propublica/article</c>.
+/// </summary>
+public sealed class PropublicaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// ProPublica article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/propublica/search</c>.
+/// </summary>
+public sealed class PropublicaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a ProPublica URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/proshop/product</c>.
 /// </summary>
 public sealed class ProshopProductParams : IPiloterrParams
@@ -12206,6 +27015,176 @@ public sealed class ProshopSearchParams : IPiloterrParams
         yield return new("query", Query);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/puma/product</c>.
+/// </summary>
+public sealed class PumaProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product URL on eu.puma.com or us.puma.com, or a style number such as 399781.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store country: fr (default) or us. Ignored when query is a full Puma URL. Default: "fr".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/puma/search</c>.
+/// </summary>
+public sealed class PumaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a search URL on eu.puma.com or us.puma.com.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Store country: fr (default) or us. Ignored when query is a full Puma URL. Default: "fr".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Page number. Only the first page exists. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/quoka/ad</c>.
+/// </summary>
+public sealed class QuokaAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Quoka ad URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/quoka/search</c>.
+/// </summary>
+public sealed class QuokaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Quoka search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -12670,6 +27649,462 @@ public sealed class ReicheltSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/reporterre/article</c>.
+/// </summary>
+public sealed class ReporterreArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Reporterre article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/reporterre/search</c>.
+/// </summary>
+public sealed class ReporterreSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Reporterre URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/repubblica/article</c>.
+/// </summary>
+public sealed class RepubblicaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// la Repubblica article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/repubblica/search</c>.
+/// </summary>
+public sealed class RepubblicaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a la Repubblica URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/responsiblestatecraft/article</c>.
+/// </summary>
+public sealed class ResponsiblestatecraftArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Responsible Statecraft article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/responsiblestatecraft/search</c>.
+/// </summary>
+public sealed class ResponsiblestatecraftSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Responsible Statecraft URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/restaurantdive/article</c>.
+/// </summary>
+public sealed class RestaurantdiveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Restaurant Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/restaurantdive/search</c>.
+/// </summary>
+public sealed class RestaurantdiveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Restaurant Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/retaildive/article</c>.
+/// </summary>
+public sealed class RetaildiveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Retail Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/retaildive/search</c>.
+/// </summary>
+public sealed class RetaildiveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Retail Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/reuters/article</c>.
+/// </summary>
+public sealed class ReutersArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Reuters story URL. The path ends with the filing day.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/reuters/search</c>.
+/// </summary>
+public sealed class ReutersSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Reuters site-search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number. Only page 1 is readable. The site turns results with a button, not a URL.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/reverb/product</c>.
 /// </summary>
 public sealed class ReverbProductParams : IPiloterrParams
@@ -12814,7 +28249,7 @@ public sealed class RexelSearchParams : IPiloterrParams
     public string? Page { get; init; }
 
     /// <summary>
-    /// When true, return rendered HTML instead of JSON.
+    /// When true, return the page HTML instead of JSON.
     /// </summary>
     public bool? ReturnPageSource { get; init; }
 
@@ -12839,6 +28274,82 @@ public sealed class RexelSearchParams : IPiloterrParams
         yield return new("query", Query);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/rfi/article</c>.
+/// </summary>
+public sealed class RfiArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// RFI article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/rfi/search</c>.
+/// </summary>
+public sealed class RfiSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a RFI URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -12925,6 +28436,135 @@ public sealed class RightmoveSearchParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/rockpapershotgun/article</c>.
+/// </summary>
+public sealed class RockpapershotgunArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Rock Paper Shotgun article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/rockpapershotgun/search</c>.
+/// </summary>
+public sealed class RockpapershotgunSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Rock Paper Shotgun URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/royalcaribbean/search</c>.
+/// </summary>
+public sealed class RoyalcaribbeanSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A royalcaribbean.com/cruises URL. Blank opens the market selected by locale.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Market. en_US (default), en_GB, en_AU, en_CA, en_IE, de_DE, fr_FR, it_IT, or nl_NL. Default: "en_US".
+    /// </summary>
+    public string? Locale { get; init; }
+
+    /// <summary>
+    /// Page number. The rendered listing is the first window of 10. A value above 1 returns 404.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the rendered HTML instead of the parsed search. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("locale", Locale);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
@@ -13022,6 +28662,567 @@ public sealed class RsonlineSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/rtbf/article</c>.
+/// </summary>
+public sealed class RtbfArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// RTBF article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/rtbf/search</c>.
+/// </summary>
+public sealed class RtbfSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a RTBF URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/rts/article</c>.
+/// </summary>
+public sealed class RtsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// RTS article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/rts/search</c>.
+/// </summary>
+public sealed class RtsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a RTS URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/rusi/article</c>.
+/// </summary>
+public sealed class RusiArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// RUSI article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/rusi/search</c>.
+/// </summary>
+public sealed class RusiSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a RUSI URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/saashub/alternatives</c>.
+/// </summary>
+public sealed class SaashubAlternativesParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product slug or SaaSHub URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/saashub/product</c>.
+/// </summary>
+public sealed class SaashubProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product slug or SaaSHub URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/saashub/search</c>.
+/// </summary>
+public sealed class SaashubSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, product slug, or SaaSHub URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/scmp/article</c>.
+/// </summary>
+public sealed class ScmpArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// South China Morning Post article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/scmp/search</c>.
+/// </summary>
+public sealed class ScmpSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a South China Morning Post URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/scotusblog/article</c>.
+/// </summary>
+public sealed class ScotusblogArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// SCOTUSblog article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/scotusblog/search</c>.
+/// </summary>
+public sealed class ScotusblogSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a SCOTUSblog URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/securityweek/article</c>.
+/// </summary>
+public sealed class SecurityweekArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// SecurityWeek article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/securityweek/search</c>.
+/// </summary>
+public sealed class SecurityweekSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a SecurityWeek URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/seek/job</c>.
 /// </summary>
 public sealed class SeekJobParams : IPiloterrParams
@@ -13098,12 +29299,88 @@ public sealed class SeekSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/seekingalpha/article</c>.
+/// </summary>
+public sealed class SeekingalphaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Seeking Alpha article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/seekingalpha/search</c>.
+/// </summary>
+public sealed class SeekingalphaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Seeking Alpha URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/seloger/agency</c>.
 /// </summary>
 public sealed class SelogerAgencyParams : IPiloterrParams
 {
     /// <summary>
-    /// A valid SeLoger agency profile URL.
+    /// A SeLoger agency profile URL (for example provider.profile_url from a search result), a SeLoger agency ID or a legacy numeric agency ID.
     /// </summary>
     public required string Query { get; init; }
 
@@ -13138,12 +29415,12 @@ public sealed class SelogerAgencyParams : IPiloterrParams
 public sealed class SelogerAgencyRentParams : IPiloterrParams
 {
     /// <summary>
-    /// A valid SeLoger agency ID.
+    /// The SeLoger agency to list, as one of:
     /// </summary>
     public required string Query { get; init; }
 
     /// <summary>
-    /// Page number for paginating through the agency's rental listings. Default: 1.
+    /// Page number, 20 listings per page. A page past the last one returns an empty results array. Default: 1.
     /// </summary>
     public double? Page { get; init; }
 
@@ -13179,12 +29456,12 @@ public sealed class SelogerAgencyRentParams : IPiloterrParams
 public sealed class SelogerAgencySaleParams : IPiloterrParams
 {
     /// <summary>
-    /// A valid SeLoger agency ID.
+    /// The SeLoger agency to list, as one of:
     /// </summary>
     public required string Query { get; init; }
 
     /// <summary>
-    /// Page number for paginating through the agency's sale listings. Default: 1.
+    /// Page number, 20 listings per page. A page past the last one returns an empty results array. Default: 1.
     /// </summary>
     public double? Page { get; init; }
 
@@ -13220,7 +29497,7 @@ public sealed class SelogerAgencySaleParams : IPiloterrParams
 public sealed class SelogerPropertyParams : IPiloterrParams
 {
     /// <summary>
-    /// A valid SeLoger property listing URL.
+    /// A SeLoger property listing URL, for example the url field of a search result whose portal is seloger.
     /// </summary>
     public required string Query { get; init; }
 
@@ -13261,7 +29538,7 @@ public sealed class SelogerPropertyParams : IPiloterrParams
 public sealed class SelogerSearchParams : IPiloterrParams
 {
     /// <summary>
-    /// A valid SeLoger search results URL. Any SeLoger search page URL with filters is supported: location, property type, price range, surface, and number of rooms can all be embedded in the URL.
+    /// A SeLoger search results URL. Run a search on seloger.com and copy the URL of the results page: location, property type, price, surface and rooms filters are all applied.
     /// </summary>
     public required string Query { get; init; }
 
@@ -13390,6 +29667,76 @@ public sealed class SephoraSearchParams : IPiloterrParams
         yield return new("region", Region);
         yield return new("page", Page);
         yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/shein/product</c>.
+/// </summary>
+public sealed class SheinProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// SHEIN product URL or goods id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/shein/search</c>.
+/// </summary>
+public sealed class SheinSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a SHEIN search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -13596,6 +29943,82 @@ public sealed class ShopifyProductParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/si/article</c>.
+/// </summary>
+public sealed class SiArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Sports Illustrated article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/si/search</c>.
+/// </summary>
+public sealed class SiSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Sports Illustrated URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/similarweb/domain</c>.
 /// </summary>
 public sealed class SimilarwebDomainParams : IPiloterrParams
@@ -13666,6 +30089,258 @@ public sealed class SimilarwebSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/skruvat/product</c>.
+/// </summary>
+public sealed class SkruvatProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product URL, or a path on the shop selected by region. Example: https://www.skruvat.se/reservdelar/filter-service/oljefilter/oljefilter-p1183559
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Shop country when query is a path: se, no, dk, or fi. Default se. Example: se Default: "se".
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/skruvat/search</c>.
+/// </summary>
+public sealed class SkruvatSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Part keyword or a Skruvat search URL. Example: oljefilter
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Shop country: se, no, dk, or fi. Default se. Example: se Default: "se".
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/slate/article</c>.
+/// </summary>
+public sealed class SlateArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Slate article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/slate/search</c>.
+/// </summary>
+public sealed class SlateSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Slate URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/smh/article</c>.
+/// </summary>
+public sealed class SmhArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Sydney Morning Herald article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/smh/search</c>.
+/// </summary>
+public sealed class SmhSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Sydney Morning Herald URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/snapeda/product</c>.
 /// </summary>
 public sealed class SnapedaProductParams : IPiloterrParams
@@ -13722,7 +30397,7 @@ public sealed class SnapedaSearchParams : IPiloterrParams
     public double? Page { get; init; }
 
     /// <summary>
-    /// When true, return the raw rendered HTML as {"result": "..."} instead of structured JSON. Defaults to false.
+    /// When true, return the raw search response as {"result": "..."} instead of structured JSON. Defaults to false.
     /// </summary>
     public bool? ReturnPageSource { get; init; }
 
@@ -13746,6 +30421,123 @@ public sealed class SnapedaSearchParams : IPiloterrParams
     {
         yield return new("query", Query);
         yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/spiegel/article</c>.
+/// </summary>
+public sealed class SpiegelArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Der Spiegel article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/spiegel/search</c>.
+/// </summary>
+public sealed class SpiegelSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Der Spiegel URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/stadiumgoods/product</c>.
+/// </summary>
+public sealed class StadiumgoodsProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product handle, for example 9060-triple-black-140077, or a stadiumgoods.com product URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the Shopify JSON instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
@@ -13901,6 +30693,82 @@ public sealed class StarbucksSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/statnews/article</c>.
+/// </summary>
+public sealed class StatnewsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// STAT News article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/statnews/search</c>.
+/// </summary>
+public sealed class StatnewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a STAT News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET /v2/stats</c>.
 /// </summary>
 public sealed class StatsParams : IPiloterrParams
@@ -13920,6 +30788,100 @@ public sealed class StatsParams : IPiloterrParams
     {
         yield return new("engine", Engine);
         yield return new("path", Path);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/steam/product</c>.
+/// </summary>
+public sealed class SteamProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// App id or a store.steampowered.com app URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional two-letter country code. us returns dollars and gb returns pounds.
+    /// </summary>
+    public string? Cc { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("cc", Cc);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/steam/search</c>.
+/// </summary>
+public sealed class SteamSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a store.steampowered.com search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional two-letter country code. us returns dollars and gb returns pounds.
+    /// </summary>
+    public string? Cc { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed JSON. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("cc", Cc);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
     }
 }
 
@@ -14022,7 +30984,7 @@ public sealed class StockxTrendsParams : IPiloterrParams
     public required string Query { get; init; }
 
     /// <summary>
-    /// Sort order for trending results. Default: "featured".
+    /// Sort order for trending results. Default: "release_date".
     /// </summary>
     public string? SortBy { get; init; }
 
@@ -14052,6 +31014,82 @@ public sealed class StockxTrendsParams : IPiloterrParams
         yield return new("query", Query);
         yield return new("sort_by", SortBy);
         yield return new("country", Country);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/straitstimes/article</c>.
+/// </summary>
+public sealed class StraitstimesArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Straits Times article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/straitstimes/search</c>.
+/// </summary>
+public sealed class StraitstimesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Straits Times URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -14128,6 +31166,222 @@ public sealed class StubhubSearchParams : IPiloterrParams
     {
         yield return new("query", Query);
         yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/subito/ad</c>.
+/// </summary>
+public sealed class SubitoAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Subito ad URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/subito/search</c>.
+/// </summary>
+public sealed class SubitoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Subito search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/supplychaindive/article</c>.
+/// </summary>
+public sealed class SupplychaindiveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Supply Chain Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/supplychaindive/search</c>.
+/// </summary>
+public sealed class SupplychaindiveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Supply Chain Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/taaft/search</c>.
+/// </summary>
+public sealed class TaaftSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or task URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/taaft/tool</c>.
+/// </summary>
+public sealed class TaaftToolParams : IPiloterrParams
+{
+    /// <summary>
+    /// Tool slug or tool URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -14315,6 +31569,82 @@ public sealed class TdlrSearchParams : IPiloterrParams
         yield return new("city", City);
         yield return new("county", County);
         yield return new("postal_code", PostalCode);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/techcrunch/article</c>.
+/// </summary>
+public sealed class TechcrunchArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// TechCrunch article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/techcrunch/search</c>.
+/// </summary>
+public sealed class TechcrunchSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a TechCrunch URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
         yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
@@ -14517,6 +31847,246 @@ public sealed class ThaliaSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/thansen/product</c>.
+/// </summary>
+public sealed class ThansenProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full thansen.dk product URL. Example: https://www.thansen.dk/bil/reservedele/oliefilter/oliefilter/n-241938308/pn-241184421 Default: "https://www.thansen.dk/bil/reservedele/oliefilter/oliefilter/n-241938308/pn-241184421".
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed part. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/thansen/search</c>.
+/// </summary>
+public sealed class ThansenSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Parts keyword or a thansen.dk search URL. Example: oliefilter Default: "oliefilter".
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 1
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed parts. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/theconversation/article</c>.
+/// </summary>
+public sealed class TheconversationArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Conversation article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/theconversation/search</c>.
+/// </summary>
+public sealed class TheconversationSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Conversation URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/thediplomat/article</c>.
+/// </summary>
+public sealed class ThediplomatArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Diplomat article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/thediplomat/search</c>.
+/// </summary>
+public sealed class ThediplomatSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Diplomat URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/thefork/restaurant</c>.
 /// </summary>
 public sealed class TheforkRestaurantParams : IPiloterrParams
@@ -14580,6 +32150,614 @@ public sealed class TheforkSearchParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/theguardian/article</c>.
+/// </summary>
+public sealed class TheguardianArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Guardian article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/theguardian/search</c>.
+/// </summary>
+public sealed class TheguardianSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Guardian URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/thehackernews/article</c>.
+/// </summary>
+public sealed class ThehackernewsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Hacker News article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/thehackernews/search</c>.
+/// </summary>
+public sealed class ThehackernewsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Hacker News URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/thehill/article</c>.
+/// </summary>
+public sealed class ThehillArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Hill article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/thehill/search</c>.
+/// </summary>
+public sealed class ThehillSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Hill URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/thehindu/article</c>.
+/// </summary>
+public sealed class ThehinduArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Hindu article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/thehindu/search</c>.
+/// </summary>
+public sealed class ThehinduSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Hindu URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/theintercept/article</c>.
+/// </summary>
+public sealed class TheinterceptArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Intercept article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/theintercept/search</c>.
+/// </summary>
+public sealed class TheinterceptSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Intercept URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/therealdeal/article</c>.
+/// </summary>
+public sealed class TherealdealArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Real Deal article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/therealdeal/search</c>.
+/// </summary>
+public sealed class TherealdealSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Real Deal URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/therecord/article</c>.
+/// </summary>
+public sealed class TherecordArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Record article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/therecord/search</c>.
+/// </summary>
+public sealed class TherecordSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Record URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/theverge/article</c>.
+/// </summary>
+public sealed class ThevergeArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Verge article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/theverge/search</c>.
+/// </summary>
+public sealed class ThevergeSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Verge URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -14733,6 +32911,88 @@ public sealed class TicketmasterSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/tiktok/post/info</c>.
+/// </summary>
+public sealed class TiktokPostInfoParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full video URL on tiktok.com, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. Default is empty, which is rejected. Example: https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed video. Default false. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/tiktok/user/info</c>.
+/// </summary>
+public sealed class TiktokUserInfoParams : IPiloterrParams
+{
+    /// <summary>
+    /// TikTok handle, @handle, or profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is rejected.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed profile. Default false. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/tiktoktopads/ad</c>.
 /// </summary>
 public sealed class TiktoktopadsAdParams : IPiloterrParams
@@ -14851,6 +33111,316 @@ public sealed class TiktoktopadsSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/time/article</c>.
+/// </summary>
+public sealed class TimeArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Time article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/time/search</c>.
+/// </summary>
+public sealed class TimeSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Time URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/timesofindia/article</c>.
+/// </summary>
+public sealed class TimesofindiaArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Times of India article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/timesofindia/search</c>.
+/// </summary>
+public sealed class TimesofindiaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Times of India URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/tinylaunch/product</c>.
+/// </summary>
+public sealed class TinylaunchProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// A TinyLaunch launch URL or id-slug.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/tinylaunch/search</c>.
+/// </summary>
+public sealed class TinylaunchSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A TinyLaunch homepage, a week archive URL, or a keyword.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/tori/ad</c>.
+/// </summary>
+public sealed class ToriAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full ad URL. Example: https://www.tori.fi/recommerce/forsale/item/48144933
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed ad
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/tori/search</c>.
+/// </summary>
+public sealed class ToriSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a full results URL. Example: pyora
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed listing
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/tradeaplane/listing</c>.
 /// </summary>
 public sealed class TradeaplaneListingParams : IPiloterrParams
@@ -14933,6 +33503,94 @@ public sealed class TradeaplaneSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/tradera/ad</c>.
+/// </summary>
+public sealed class TraderaAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full tradera.com ad URL. Example: https://www.tradera.com/item/340775/763632389/fonsterlampa-taklampa-med-dekorativ-led-lampa-och-massingsfargad-sockel
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed object
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/tradera/search</c>.
+/// </summary>
+public sealed class TraderaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a tradera.com search URL. Example: lampa
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed object
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/trustpilot/company/info</c>.
 /// </summary>
 public sealed class TrustpilotCompanyInfoParams : IPiloterrParams
@@ -14961,6 +33619,298 @@ public sealed class TrustpilotCompanyInfoParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/tutti/ad</c>.
+/// </summary>
+public sealed class TuttiAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Tutti ad URL or numeric listing id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/tutti/search</c>.
+/// </summary>
+public sealed class TuttiSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Tutti search URL. A bare keyword is accepted only when Tutti filters the page.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/tweedehands/ad</c>.
+/// </summary>
+public sealed class TweedehandsAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// 2dehands ad URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/tweedehands/search</c>.
+/// </summary>
+public sealed class TweedehandsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a 2dehands search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/uneed/alternatives</c>.
+/// </summary>
+public sealed class UneedAlternativesParams : IPiloterrParams
+{
+    /// <summary>
+    /// Alternatives page URL or slug.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/uneed/product</c>.
+/// </summary>
+public sealed class UneedProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Uneed product URL or slug.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/uneed/search</c>.
+/// </summary>
+public sealed class UneedSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Homepage URL for the products launching that day, or a keyword.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/uniqlo/product</c>.
+/// </summary>
+public sealed class UniqloProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product id such as E494543-000, or a uniqlo.com product URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// UK or FR. A URL on /uk/ or /fr/ selects the market itself. Default: "UK".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Return the commerce JSON instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("country", Country);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -15284,6 +34234,398 @@ public sealed class UsaspendingSearchParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/usatoday/article</c>.
+/// </summary>
+public sealed class UsatodayArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// USA Today article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/usatoday/search</c>.
+/// </summary>
+public sealed class UsatodaySearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a USA Today URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/utilitydive/article</c>.
+/// </summary>
+public sealed class UtilitydiveArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Utility Dive article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/utilitydive/search</c>.
+/// </summary>
+public sealed class UtilitydiveSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Utility Dive URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/20minutes/article</c>.
+/// </summary>
+public sealed class V20minutesArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// 20 Minutes article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/20minutes/search</c>.
+/// </summary>
+public sealed class V20minutesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a 20 Minutes URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/variety/article</c>.
+/// </summary>
+public sealed class VarietyArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Variety article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/variety/search</c>.
+/// </summary>
+public sealed class VarietySearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Variety URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/verkkokauppa/product</c>.
+/// </summary>
+public sealed class VerkkokauppaProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Full verkkokauppa.com product URL or numeric id. Example: https://www.verkkokauppa.com/fi/product/986497/Sony-WH-1000XM6-vastamelukuulokkeet-musta
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the shop payload instead of the parsed product. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/verkkokauppa/search</c>.
+/// </summary>
+public sealed class VerkkokauppaSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a full verkkokauppa.com search URL. Example: sony
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Example: 2
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the shop payload instead of the parsed listing. Example: false
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/vestiairecollective/product</c>.
 /// </summary>
 public sealed class VestiairecollectiveProductParams : IPiloterrParams
@@ -15341,6 +34683,129 @@ public sealed class VestiairecollectiveSearchParams : IPiloterrParams
 
     /// <summary>
     /// Default false. true replaces results and pagination with result, the rendered HTML.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/vg247/article</c>.
+/// </summary>
+public sealed class Vg247ArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// VG247 article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/vg247/search</c>.
+/// </summary>
+public sealed class Vg247SearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a VG247 URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/vikingcruises/search</c>.
+/// </summary>
+public sealed class VikingcruisesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A region such as Europe or North America, or a vikingcruises.com search URL. Empty returns 400. A URL on another host returns 400. A region is sent as Regions= on the ocean cruise search. country, office, and currency on the URL leave the US dollar catalog unchanged. The Find a Cruise URL with no r…
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Result page. The search payload is a single list, so 1 is the only page that returns itineraries. Any other positive page returns 404. Zero or a negative value returns 400.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the rendered HTML instead of the parsed itineraries.
     /// </summary>
     public bool? ReturnPageSource { get; init; }
 
@@ -15507,6 +34972,170 @@ public sealed class VintedUserInfoParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/virginvoyages/sailing</c>.
+/// </summary>
+public sealed class VirginvoyagesSailingParams : IPiloterrParams
+{
+    /// <summary>
+    /// Required. Itinerary URL, pre-checkout URL, package code such as 4NKW, or voyage id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Optional. USD, GBP, AUD, CAD, EUR, or NZD. Empty keeps the visitor market. Use the same value as on search. USD is en_US, GBP is en_GB, AUD is en_AU, CAD is en_CA, EUR is it_IT.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("currency", Currency);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/virginvoyages/search</c>.
+/// </summary>
+public sealed class VirginvoyagesSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Optional. Keyword such as Key West or Caribbean, a package code such as 4NKW, or a virginvoyages.com voyage planner URL. Caribbean matches the region even when the title does not say it. An itinerary URL belongs on the sailing endpoint.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Optional. Page number starting at 1. Each page returns 20 sailings. pagination.next points at the next page, or is null on the last page.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Optional. USD, GBP, AUD, CAD, EUR, or NZD. Empty keeps the visitor market. USD is en_US, GBP is en_GB, AUD is en_AU, CAD is en_CA, EUR is it_IT.
+    /// </summary>
+    public string? Currency { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("currency", Currency);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/vivanuncios/ad</c>.
+/// </summary>
+public sealed class VivanunciosAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Listing URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/vivanuncios/search</c>.
+/// </summary>
+public sealed class VivanunciosSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A place or a full vivanuncios.com.mx results URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page from 1. Replaces the trailing pN token, so p1 becomes p2.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/vivareal/property</c>.
 /// </summary>
 public sealed class VivarealPropertyParams : IPiloterrParams
@@ -15595,12 +35224,12 @@ public sealed class VivarealSearchParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/walmart/product</c>.
+/// Parameters for <c>GET / POST /v2/vox/article</c>.
 /// </summary>
-public sealed class WalmartProductParams : IPiloterrParams
+public sealed class VoxArticleParams : IPiloterrParams
 {
     /// <summary>
-    /// Full Walmart product page URL.
+    /// Vox article URL.
     /// </summary>
     public required string Query { get; init; }
 
@@ -15630,12 +35259,53 @@ public sealed class WalmartProductParams : IPiloterrParams
 }
 
 /// <summary>
-/// Parameters for <c>GET / POST /v2/walmart/search</c>.
+/// Parameters for <c>GET / POST /v2/vox/search</c>.
 /// </summary>
-public sealed class WalmartSearchParams : IPiloterrParams
+public sealed class VoxSearchParams : IPiloterrParams
 {
     /// <summary>
-    /// Full Walmart search results URL.
+    /// Keyword, a Vox URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/wallapop/ad</c>.
+/// </summary>
+public sealed class WallapopAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Wallapop item URL.
     /// </summary>
     public required string Query { get; init; }
 
@@ -15658,6 +35328,241 @@ public sealed class WalmartSearchParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/wallapop/search</c>.
+/// </summary>
+public sealed class WallapopSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Wallapop search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/walmart/product</c>.
+/// </summary>
+public sealed class WalmartProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Walmart product URL or numeric item id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// When true, return {"result": html} instead of the parsed product.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/walmart/reviews</c>.
+/// </summary>
+public sealed class WalmartReviewsParams : IPiloterrParams
+{
+    /// <summary>
+    /// Item id, product URL, or reviews URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Review sort.
+    /// </summary>
+    public string? Sort { get; init; }
+
+    /// <summary>
+    /// When true, return {"result": html} instead of the parsed reviews.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("sort", Sort);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/walmart/search</c>.
+/// </summary>
+public sealed class WalmartSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Walmart search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// When true, return {"result": html} instead of the parsed cards.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/walmart/seller</c>.
+/// </summary>
+public sealed class WalmartSellerParams : IPiloterrParams
+{
+    /// <summary>
+    /// Catalog seller id or seller URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Product sort.
+    /// </summary>
+    public string? Sort { get; init; }
+
+    /// <summary>
+    /// Attribute filter. Separate pairs with ||.
+    /// </summary>
+    public string? Facet { get; init; }
+
+    /// <summary>
+    /// When true, return {"result": html} instead of the parsed seller.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("sort", Sort);
+        yield return new("facet", Facet);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -15699,6 +35604,158 @@ public sealed class WalmartSuggestParams : IPiloterrParams
     {
         yield return new("query", Query);
         yield return new("zipcode", Zipcode);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/warontherocks/article</c>.
+/// </summary>
+public sealed class WarontherocksArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// War on the Rocks article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/warontherocks/search</c>.
+/// </summary>
+public sealed class WarontherocksSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a War on the Rocks URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/washingtonpost/article</c>.
+/// </summary>
+public sealed class WashingtonpostArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// The Washington Post article URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/washingtonpost/search</c>.
+/// </summary>
+public sealed class WashingtonpostSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a The Washington Post URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -15865,6 +35922,11 @@ public sealed class WebsiteRenderingParams : IPiloterrParams
     public double? Timeout { get; init; }
 
     /// <summary>
+    /// When true, return {"result": html} instead of the raw HTML string. A proxy error page is still an error and is not returned. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
     /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
     /// </summary>
     public string? Fields { get; init; }
@@ -15887,6 +35949,7 @@ public sealed class WebsiteRenderingParams : IPiloterrParams
         yield return new("wait_for", WaitFor);
         yield return new("block_ads", BlockAds);
         yield return new("timeout", Timeout);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -16384,6 +36447,228 @@ public sealed class WellfoundCompanyInfoParams : IPiloterrParams
 }
 
 /// <summary>
+/// Parameters for <c>GET / POST /v2/whatnot/product</c>.
+/// </summary>
+public sealed class WhatnotProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Listing URL or listing id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/whatnot/search</c>.
+/// </summary>
+public sealed class WhatnotSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a Whatnot search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/willhaben/ad</c>.
+/// </summary>
+public sealed class WillhabenAdParams : IPiloterrParams
+{
+    /// <summary>
+    /// Ad URL or numeric ad id.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/willhaben/search</c>.
+/// </summary>
+public sealed class WillhabenSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or a willhaben search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/worten/product</c>.
+/// </summary>
+public sealed class WortenProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Product URL from search.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/worten/search</c>.
+/// </summary>
+public sealed class WortenSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// A keyword or a full worten.pt search URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Page from 1. Page 2 is sent as page=2.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// pt. Default: "pt".
+    /// </summary>
+    public string? Country { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("country", Country);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
 /// Parameters for <c>GET / POST /v2/x/post/info</c>.
 /// </summary>
 public sealed class XPostInfoParams : IPiloterrParams
@@ -16512,6 +36797,158 @@ public sealed class YahooSearchParams : IPiloterrParams
         yield return new("page", Page);
         yield return new("gl", Gl);
         yield return new("hl", Hl);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/yahoofinance/article</c>.
+/// </summary>
+public sealed class YahoofinanceArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Yahoo Finance article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/yahoofinance/search</c>.
+/// </summary>
+public sealed class YahoofinanceSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Yahoo Finance URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/yahoosports/article</c>.
+/// </summary>
+public sealed class YahoosportsArticleParams : IPiloterrParams
+{
+    /// <summary>
+    /// Yahoo Sports article URL.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/yahoosports/search</c>.
+/// </summary>
+public sealed class YahoosportsSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword, a Yahoo Sports URL, or empty for the front page.
+    /// </summary>
+    public string? Query { get; init; }
+
+    /// <summary>
+    /// Page number. Starts at 1. Default: 1.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("page", Page);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
@@ -16693,6 +37130,100 @@ public sealed class YelpSearchParams : IPiloterrParams
     public IEnumerable<KeyValuePair<string, object?>> ToWire()
     {
         yield return new("query", Query);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/zalando/product</c>.
+/// </summary>
+public sealed class ZalandoProductParams : IPiloterrParams
+{
+    /// <summary>
+    /// Zalando product URL ending in .html. The shop and the currency follow the host.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed product. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("return_page_source", ReturnPageSource);
+        yield return new("fields", Fields);
+        yield return new("is_async", IsAsync);
+        yield return new("soft_fail", SoftFail);
+    }
+}
+
+/// <summary>
+/// Parameters for <c>GET / POST /v2/zalando/search</c>.
+/// </summary>
+public sealed class ZalandoSearchParams : IPiloterrParams
+{
+    /// <summary>
+    /// Keyword or Zalando catalogue URL. A keyword is searched on the region shop. A full URL keeps its host. .co.uk /catalogue/ is read as /catalog/.
+    /// </summary>
+    public required string Query { get; init; }
+
+    /// <summary>
+    /// Host suffix of the Zalando shop. A keyword opens www.zalando.{region} on that shop's catalogue path. A full URL keeps its host. One of at, be, bg, ch, co.uk, cz, de, dk, ee, es, fi, fr, gr, hr, hu, ie, it, lt, lu, lv, nl, no, pl, pt, ro, se, si, sk. Default: "fr".
+    /// </summary>
+    public string? Region { get; init; }
+
+    /// <summary>
+    /// Page number, starting at 1. Sent as p.
+    /// </summary>
+    public double? Page { get; init; }
+
+    /// <summary>
+    /// Return the page HTML instead of the parsed results. Default: false.
+    /// </summary>
+    public bool? ReturnPageSource { get; init; }
+
+    /// <summary>
+    /// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    /// </summary>
+    public string? Fields { get; init; }
+
+    /// <summary>
+    /// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+    /// </summary>
+    public bool? IsAsync { get; init; }
+
+    /// <summary>
+    /// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+    /// </summary>
+    public bool? SoftFail { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<KeyValuePair<string, object?>> ToWire()
+    {
+        yield return new("query", Query);
+        yield return new("region", Region);
+        yield return new("page", Page);
+        yield return new("return_page_source", ReturnPageSource);
         yield return new("fields", Fields);
         yield return new("is_async", IsAsync);
         yield return new("soft_fail", SoftFail);
